@@ -164,6 +164,7 @@ namespace Gooey
                     gameObjectChild.transform.SetParent(goo.RectTransform);
 
                     Goo child = gameObjectChild.AddComponent<Goo>();
+                    child.RectTransform.localScale = Vector3.one;
                     Selection.activeGameObject = gameObjectChild;
 
                     EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
