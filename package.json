@@ -1,0 +1,13 @@
+{
+    "name": "com.veryevildemons.gooey",
+    "version": "0.0.1",
+    "displayName": "Gooey",
+    "description": "A gooey UI tool for Unity",
+    "unity": "2021.3",
+    "author": 
+    {
+        "name": "Andrew Murdoch",
+        "email": "andrew@veryevildemons.com",
+        "url": "veryevildemons.com"
+    }
+}

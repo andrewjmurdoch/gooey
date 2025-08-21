@@ -1,0 +1,24 @@
+.toggle-button-pressed {
+    background-color: rgb(118, 130, 73);
+}
+
+.read-only {
+    opacity: 0.5;
+}
+
+.foldout-out {
+    background-image: resource('goo_icon_foldout_out');
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.foldout-in {
+    background-image: resource('goo_icon_foldout_in');
+}
+
+.chain-enabled {
+    background-image: resource('goo_icon_chain');
+}
+
+.chain-disabled {
+    background-image: resource('goo_icon_chain_disabled');
+}

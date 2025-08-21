@@ -1,0 +1,16 @@
+{
+    "name": "com.veryevildemons.Gooey.Editor",
+    "rootNamespace": "Gooey",
+    "references": [
+        "GUID:3a0c6030277639c45ae3c2ce2dff7492"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
