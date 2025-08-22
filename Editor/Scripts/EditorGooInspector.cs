@@ -11,9 +11,6 @@ namespace Gooey
 {
     public partial class EditorGoo : Editor
     {
-        public VisualTreeAsset VisualTreeAsset = null;
-        public VisualTreeAsset VisualTreeAssetParentless = null;
-
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
         private const string FOLDOUT_OUT           = "foldout-out";
         private const string FOLDOUT_IN            = "foldout-in";
@@ -143,8 +140,11 @@ namespace Gooey
         {
             Goo goo = target as Goo;
             VisualElement root = new VisualElement();
-            
-            if (VisualTreeAsset == null)
+
+            VisualTreeAsset inspectorDefault    = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
+            VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooParentless.uxml");
+
+            if (inspectorDefault == null)
             {
                 InspectorElement.FillDefaultInspector(root, serializedObject, this);
                 return root;
@@ -152,10 +152,10 @@ namespace Gooey
             
             if (goo.Parent == null)
             {
-                if (VisualTreeAssetParentless == null)
+                if (inspectorParentless == null)
                     return root;
 
-                VisualTreeAssetParentless.CloneTree(root);
+                inspectorParentless.CloneTree(root);
 
                 Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
                 buttonAddChildGoo.clicked += () =>
@@ -164,16 +164,18 @@ namespace Gooey
                     gameObjectChild.transform.SetParent(goo.RectTransform);
 
                     Goo child = gameObjectChild.AddComponent<Goo>();
-                    child.RectTransform.localScale = Vector3.one;
+                    child.RectTransform.localPosition = Vector3.zero;
+                    child.RectTransform.localScale    = Vector3.one;
                     Selection.activeGameObject = gameObjectChild;
 
-                    EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+                    if (!Application.isPlaying)
+                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
                 };
 
                 return root;
             }
 
-            VisualTreeAsset.CloneTree(root);
+            inspectorDefault.CloneTree(root);
 
             //CreateInspectorFoldout(root, "Transform"   , goo.Inspector.FoldoutTransform   , () => {  goo.Inspector.FoldoutTransform    = ! goo.Inspector.FoldoutTransform;   });
             CreateInspectorFoldout(root, "Pivot"       , goo.Inspector.FoldoutPivot       , () => {  goo.Inspector.FoldoutPivot        = ! goo.Inspector.FoldoutPivot;       });

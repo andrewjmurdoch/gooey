@@ -173,6 +173,9 @@ namespace Gooey
 
         public void Reset()
         {
+            RectTransform.localPosition   = Vector3.zero;
+            RectTransform.localScale      = Vector3.one;
+
             PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
             PositionHorizontalValue.Type  = ValueType.PERCENTAGE;
             PositionHorizontalValue.Float = 0;
