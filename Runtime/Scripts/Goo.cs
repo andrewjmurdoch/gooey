@@ -171,8 +171,6 @@ namespace Gooey
         public bool InPrefabMode => false;
 #endif
 
-
-
         public void Reset()
         {
             PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
@@ -209,8 +207,19 @@ namespace Gooey
         }
 
         #region Tick
+        public void Update()
+        {
+            if (Parent != null)
+                return;
+
+            Tick();
+        }
+
         public void Tick()
         {
+            if (!isActiveAndEnabled)
+                return;
+
             ValidateChildren();
             ValidateBoxCollider();
             ValidateBoxCollider2D();
@@ -235,7 +244,6 @@ namespace Gooey
             TickChildren();
 
             ReTickSize();
-
             TickBoxColliders();
         }
 
@@ -247,6 +255,7 @@ namespace Gooey
             RectTransform.anchorMin   = Vector3.zero;
             RectTransform.anchorMax   = Vector3.zero;
 
+            TickBoxColliders();
             TickChildren();
         }
 
