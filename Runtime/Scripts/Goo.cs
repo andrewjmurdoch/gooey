@@ -110,7 +110,8 @@ namespace Gooey
         public SizeChaining                 SizeChaining                      = SizeChaining.NONE;
 
         [Space(SPACER)]
-        public SizeConstraint               SizeConstraint                    = SizeConstraint.NONE;
+        public SizeConstraintHorizontal     SizeConstraintHorizontal          = SizeConstraintHorizontal.NONE;
+        public SizeConstraintVertical       SizeConstraintVertical            = SizeConstraintVertical  .NONE;
 
         [Space(SPACER)]
         public Layout                       LayoutHorizontal                  = Layout.NONE;
@@ -916,13 +917,15 @@ namespace Gooey
         #region Constraint
         private void TickConstraintSize()
         {
-            switch (SizeConstraint)
+            if (    SizeConstraintHorizontal != SizeConstraintHorizontal.NONE
+                 && SizeConstraintVertical   != SizeConstraintVertical  .NONE)
             {
-                case SizeConstraint.NONE: return;
-                case SizeConstraint.HORIZONTAL: TickConstraintSizeHorizontal(); break;
-                case SizeConstraint.VERTICAL  : TickConstraintSizeVertical  (); break;
-                case SizeConstraint.BOTH      : TickConstraintSizeBoth      (); break;
+                TickConstraintSizeBoth();
+                return;
             }
+
+            if (SizeConstraintHorizontal != SizeConstraintHorizontal.NONE) TickConstraintSizeHorizontal();
+            if (SizeConstraintVertical   != SizeConstraintVertical  .NONE) TickConstraintSizeVertical  ();
         }
 
         private void TickConstraintSizeBoth()
@@ -985,7 +988,22 @@ namespace Gooey
             float scaleTop    = Mathf.Max(0f, 1f - (outwithTop    / pivotToTop   .magnitude));
             float scaleBottom = Mathf.Max(0f, 1f - (outwithBottom / pivotToBottom.magnitude));
 
-            float scale = Mathf.Min(scaleRight, scaleLeft, scaleTop, scaleBottom);
+            float scaleHorizontal = Mathf.Min(scaleLeft, scaleRight);
+            float scaleVertical   = Mathf.Min(scaleTop , scaleBottom);
+
+            switch (SizeConstraintHorizontal)
+            {
+                case SizeConstraintHorizontal.LEFT : scaleHorizontal = scaleLeft; break;
+                case SizeConstraintHorizontal.RIGHT: scaleHorizontal = scaleRight; break;
+            }
+
+            switch (SizeConstraintVertical)
+            {
+                case SizeConstraintVertical.TOP   : scaleVertical = scaleTop;    break;
+                case SizeConstraintVertical.BOTTOM: scaleVertical = scaleBottom; break;
+            }
+
+            float scale = Mathf.Min(scaleHorizontal, scaleVertical);
 
             // scale localized points
             aL = aL * scale;
@@ -1050,6 +1068,12 @@ namespace Gooey
             float scaleLeft  = Mathf.Max(0f, 1f - (outwithLeft  / sL));
             float scale      = Mathf.Min(scaleRight, scaleLeft);
 
+            switch (SizeConstraintHorizontal)
+            {
+                case SizeConstraintHorizontal.LEFT : scale = scaleLeft; break;
+                case SizeConstraintHorizontal.RIGHT: scale = scaleRight; break;
+            }
+
             // scale localized points
             aL = aL * scale;
             bL = bL * scale;
@@ -1112,6 +1136,12 @@ namespace Gooey
             float scaleTop    = Mathf.Max(0f, 1f - (outwithTop    / sT));
             float scaleBottom = Mathf.Max(0f, 1f - (outwithBottom / sB));
             float scale = Mathf.Min(scaleTop, scaleBottom);
+
+            switch (SizeConstraintVertical)
+            {
+                case SizeConstraintVertical.TOP   : scale = scaleTop;    break;
+                case SizeConstraintVertical.BOTTOM: scale = scaleBottom; break;
+            }
 
             // scale localized points
             aL = aL * scale;

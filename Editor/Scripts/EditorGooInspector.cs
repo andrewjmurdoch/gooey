@@ -99,9 +99,12 @@ namespace Gooey
         private Button _buttonConstraintsPositionVerticalTop        = null;
         private Button _buttonConstraintsPositionVerticalBoth       = null;
         private Button _buttonConstraintsPositionVerticalBottom     = null;
-        private Button _buttonConstraintsSizeHorizontal             = null;
-        private Button _buttonConstraintsSizeBoth                   = null;
-        private Button _buttonConstraintsSizeVertical               = null;
+        private Button _buttonConstraintsSizeHorizontalLeft         = null;
+        private Button _buttonConstraintsSizeHorizontalBoth         = null;
+        private Button _buttonConstraintsSizeHorizontalRight        = null;
+        private Button _buttonConstraintsSizeVerticalTop            = null;
+        private Button _buttonConstraintsSizeVerticalBoth           = null;
+        private Button _buttonConstraintsSizeVerticalBottom         = null;
 
         private Button _buttonLayoutTypeHorizontalExpand            = null;
         private Button _buttonLayoutTypeHorizontalShrink            = null;
@@ -264,9 +267,12 @@ namespace Gooey
                 _buttonConstraintsPositionVerticalTop        .SetEnabled(true);
                 _buttonConstraintsPositionVerticalBoth       .SetEnabled(true);
                 _buttonConstraintsPositionVerticalBottom     .SetEnabled(true);
-                _buttonConstraintsSizeHorizontal             .SetEnabled(true);
-                _buttonConstraintsSizeBoth                   .SetEnabled(true);
-                _buttonConstraintsSizeVertical               .SetEnabled(true);
+                _buttonConstraintsSizeHorizontalLeft         .SetEnabled(true);
+                _buttonConstraintsSizeHorizontalBoth         .SetEnabled(true);
+                _buttonConstraintsSizeHorizontalRight        .SetEnabled(true);
+                _buttonConstraintsSizeVerticalTop            .SetEnabled(true);
+                _buttonConstraintsSizeVerticalBoth           .SetEnabled(true);
+                _buttonConstraintsSizeVerticalBottom         .SetEnabled(true);
                 
                 _buttonLayoutTypeHorizontalExpand            .SetEnabled(true);
                 _buttonLayoutTypeHorizontalShrink            .SetEnabled(true);
@@ -343,15 +349,13 @@ namespace Gooey
                 _buttonConstraintsPositionHorizontalRight.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                 goo.PositionConstraintHorizontal = PositionConstraintHorizontal.NONE;
 
-                _buttonConstraintsSizeHorizontal.SetEnabled(false);
-                _buttonConstraintsSizeBoth      .SetEnabled(false);
-                _buttonConstraintsSizeHorizontal.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-                _buttonConstraintsSizeBoth      .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-
-                if (goo.SizeConstraint == SizeConstraint.BOTH)
-                    goo.SizeConstraint = SizeConstraint.VERTICAL;
-                else if (goo.SizeConstraint == SizeConstraint.HORIZONTAL)
-                    goo.SizeConstraint = SizeConstraint.NONE;
+                _buttonConstraintsSizeHorizontalLeft .SetEnabled(false);
+                _buttonConstraintsSizeHorizontalBoth .SetEnabled(false);
+                _buttonConstraintsSizeHorizontalRight.SetEnabled(false);
+                _buttonConstraintsSizeHorizontalLeft .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalBoth .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalRight.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                goo.SizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
             }
 
             if (goo.SizeVertical   == Size.SHRINK)
@@ -397,15 +401,13 @@ namespace Gooey
                 _buttonConstraintsPositionVerticalTop   .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                 goo.PositionConstraintVertical = PositionConstraintVertical.NONE;
 
-                _buttonConstraintsSizeVertical.SetEnabled(false);
-                _buttonConstraintsSizeBoth    .SetEnabled(false);
-                _buttonConstraintsSizeVertical.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-                _buttonConstraintsSizeBoth    .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-
-                if (goo.SizeConstraint == SizeConstraint.BOTH)
-                    goo.SizeConstraint = SizeConstraint.HORIZONTAL;
-                else if (goo.SizeConstraint == SizeConstraint.VERTICAL)
-                    goo.SizeConstraint = SizeConstraint.NONE;
+                _buttonConstraintsSizeVerticalBottom.SetEnabled(false);
+                _buttonConstraintsSizeVerticalBoth  .SetEnabled(false);
+                _buttonConstraintsSizeVerticalTop   .SetEnabled(false);
+                _buttonConstraintsSizeVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeVerticalBoth  .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeVerticalTop   .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                goo.SizeConstraintVertical = SizeConstraintVertical.NONE;
             }
 
             // size chaining
@@ -1246,77 +1248,149 @@ namespace Gooey
 
         private void CreateInspectorSizeConstraints(Goo goo, VisualElement root)
         {
-            _buttonConstraintsSizeHorizontal = root.Q<Button>("ButtonSizeConstraintHorizontal" );
-            _buttonConstraintsSizeBoth       = root.Q<Button>("ButtonSizeConstraintBoth" );
-            _buttonConstraintsSizeVertical   = root.Q<Button>("ButtonSizeConstraintVertical");
+            _buttonConstraintsSizeHorizontalLeft  = root.Q<Button>("ButtonSizeConstraintHorizontalLeft" );
+            _buttonConstraintsSizeHorizontalBoth  = root.Q<Button>("ButtonSizeConstraintHorizontalBoth" );
+            _buttonConstraintsSizeHorizontalRight = root.Q<Button>("ButtonSizeConstraintHorizontalRight");
 
-            switch (goo.SizeConstraint)
+            switch (goo.SizeConstraintHorizontal)
             {
-                case SizeConstraint.HORIZONTAL: _buttonConstraintsSizeHorizontal.AddToClassList(TOGGLE_BUTTON_PRESSED); break;
-                case SizeConstraint.BOTH      : _buttonConstraintsSizeBoth      .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
-                case SizeConstraint.VERTICAL  : _buttonConstraintsSizeVertical  .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+                case SizeConstraintHorizontal.LEFT : _buttonConstraintsSizeHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+                case SizeConstraintHorizontal.BOTH : _buttonConstraintsSizeHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+                case SizeConstraintHorizontal.RIGHT: _buttonConstraintsSizeHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED); break;
             }
 
-            _buttonConstraintsSizeHorizontal.clicked += () =>
+            _buttonConstraintsSizeHorizontalLeft.clicked += () =>
             {
-                if (goo.SizeConstraint == SizeConstraint.HORIZONTAL)
+                if (goo.SizeConstraintHorizontal == SizeConstraintHorizontal.LEFT)
                 {
-                    _buttonConstraintsSizeHorizontal.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                    _buttonConstraintsSizeHorizontalLeft.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                    goo.SizeConstraint = SizeConstraint.NONE;
+                    goo.SizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
                     Validate();
                     return;
                 }
 
-                _buttonConstraintsSizeHorizontal .AddToClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
-                _buttonConstraintsSizeBoth .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-                _buttonConstraintsSizeVertical.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalBoth .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalRight.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                goo.SizeConstraint = SizeConstraint.HORIZONTAL;
+                goo.SizeConstraintHorizontal = SizeConstraintHorizontal.LEFT;
                 Validate();
             };
 
-            _buttonConstraintsSizeBoth.clicked += () =>
+            _buttonConstraintsSizeHorizontalBoth.clicked += () =>
             {
-                if (goo.SizeConstraint == SizeConstraint.BOTH)
+                if (goo.SizeConstraintHorizontal == SizeConstraintHorizontal.BOTH)
                 {
-                    _buttonConstraintsSizeBoth.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                    _buttonConstraintsSizeHorizontalBoth.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                    goo.SizeConstraint = SizeConstraint.NONE;
+                    goo.SizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
                     Validate();
                     return;
                 }
 
-                _buttonConstraintsSizeBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
-                _buttonConstraintsSizeHorizontal .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-                _buttonConstraintsSizeVertical.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalLeft .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalRight.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                goo.SizeConstraint = SizeConstraint.BOTH;
+                goo.SizeConstraintHorizontal = SizeConstraintHorizontal.BOTH;
                 Validate();
             };
 
-            _buttonConstraintsSizeVertical.clicked += () =>
+            _buttonConstraintsSizeHorizontalRight.clicked += () =>
             {
-                if (goo.SizeConstraint == SizeConstraint.VERTICAL)
+                if (goo.SizeConstraintHorizontal == SizeConstraintHorizontal.RIGHT)
                 {
-                    _buttonConstraintsSizeVertical.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                    _buttonConstraintsSizeHorizontalRight.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                    goo.SizeConstraint = SizeConstraint.NONE;
+                    goo.SizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
                     Validate();
                     return;
                 }
 
-                _buttonConstraintsSizeVertical.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
-                _buttonConstraintsSizeHorizontal .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
-                _buttonConstraintsSizeBoth .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalLeft .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeHorizontalBoth .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
-                goo.SizeConstraint = SizeConstraint.VERTICAL;
+                goo.SizeConstraintHorizontal = SizeConstraintHorizontal.RIGHT;
+                Validate();
+            };
+
+            _buttonConstraintsSizeVerticalTop    = root.Q<Button>("ButtonSizeConstraintVerticalTop"   );
+            _buttonConstraintsSizeVerticalBoth   = root.Q<Button>("ButtonSizeConstraintVerticalBoth"  );
+            _buttonConstraintsSizeVerticalBottom = root.Q<Button>("ButtonSizeConstraintVerticalBottom");
+
+            switch (goo.SizeConstraintVertical)
+            {
+                case SizeConstraintVertical.TOP   : _buttonConstraintsSizeVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+                case SizeConstraintVertical.BOTH  : _buttonConstraintsSizeVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+                case SizeConstraintVertical.BOTTOM: _buttonConstraintsSizeVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED); break;
+            }
+
+            _buttonConstraintsSizeVerticalTop.clicked += () =>
+            {
+                if (goo.SizeConstraintVertical == SizeConstraintVertical.TOP)
+                {
+                    _buttonConstraintsSizeVerticalTop.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                    goo.SizeConstraintVertical = SizeConstraintVertical.NONE;
+                    Validate();
+                    return;
+                }
+
+                _buttonConstraintsSizeVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                _buttonConstraintsSizeVerticalBoth  .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                goo.SizeConstraintVertical = SizeConstraintVertical.TOP;
+                Validate();
+            };
+
+            _buttonConstraintsSizeVerticalBoth.clicked += () =>
+            {
+                if (goo.SizeConstraintVertical == SizeConstraintVertical.BOTH)
+                {
+                    _buttonConstraintsSizeVerticalBoth.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                    goo.SizeConstraintVertical = SizeConstraintVertical.NONE;
+                    Validate();
+                    return;
+                }
+
+                _buttonConstraintsSizeVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                _buttonConstraintsSizeVerticalTop   .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                goo.SizeConstraintVertical = SizeConstraintVertical.BOTH;
+                Validate();
+            };
+
+            _buttonConstraintsSizeVerticalBottom.clicked += () =>
+            {
+                if (goo.SizeConstraintVertical == SizeConstraintVertical.BOTTOM)
+                {
+                    _buttonConstraintsSizeVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                    goo.SizeConstraintVertical = SizeConstraintVertical.NONE;
+                    Validate();
+                    return;
+                }
+
+                _buttonConstraintsSizeVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                _buttonConstraintsSizeVerticalTop   .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                _buttonConstraintsSizeVerticalBoth  .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                goo.SizeConstraintVertical = SizeConstraintVertical.BOTTOM;
                 Validate();
             };
         }
+
 
         private void CreateInspectorSizeMatching(Goo goo, VisualElement root)
         {

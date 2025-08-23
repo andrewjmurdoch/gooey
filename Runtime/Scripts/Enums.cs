@@ -54,11 +54,19 @@ namespace Gooey
         MAX
     }
 
-    public enum SizeConstraint
+    public enum SizeConstraintHorizontal
     {
         NONE,
-        HORIZONTAL,
-        VERTICAL,
+        LEFT,
+        RIGHT,
+        BOTH
+    }
+
+    public enum SizeConstraintVertical
+    {
+        NONE,
+        TOP,
+        BOTTOM,
         BOTH
     }
 
