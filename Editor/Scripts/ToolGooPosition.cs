@@ -13,6 +13,18 @@ namespace Gooey
 
         public override GUIContent toolbarIcon => new GUIContent(Resources.Load<Texture>("goo_icon_position"), "Goo Position Tool");
 
+        [MenuItem("Goo/Set Active Tool Goo Position #W", validate = false)]
+        public static void SetActiveTool()
+        {
+            if (Selection.transforms.Length != 1)
+                return;
+
+            if (!Selection.transforms[0].TryGetComponent(out Goo goo))
+                return;
+
+            ToolManager.SetActiveTool(typeof(ToolGooPosition));
+        }
+
         public override void OnActivated()
         {
         }
