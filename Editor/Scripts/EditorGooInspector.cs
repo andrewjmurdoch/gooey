@@ -11,6 +11,10 @@ namespace Gooey
 {
     public partial class EditorGoo : Editor
     {
+        private VisualElement _root = null;
+        private VisualElement _inspector = null;
+        private VisualElement _inspectorParentless = null;
+
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
         private const string FOLDOUT_OUT           = "foldout-out";
         private const string FOLDOUT_IN            = "foldout-in";
@@ -141,43 +145,35 @@ namespace Gooey
 
         public override VisualElement CreateInspectorGUI()
         {
+            _root = new VisualElement();
+            
+            _inspector = CreateInspector();
+            _inspectorParentless = CreateInspectorParentless();
+
+            _root.Add(_inspector);
+            _root.Add(_inspectorParentless);
+            
+            Goo goo = target as Goo;
+            if (goo.Parent != null)
+            {
+                _inspector.style.display = DisplayStyle.Flex;
+                _inspectorParentless.style.display = DisplayStyle.None;
+            }
+            else
+            {
+                _inspector.style.display = DisplayStyle.None;
+                _inspectorParentless.style.display = DisplayStyle.Flex;
+            }
+
+            return _root;
+        }
+
+        private VisualElement CreateInspector()
+        {
             Goo goo = target as Goo;
             VisualElement root = new VisualElement();
 
-            VisualTreeAsset inspectorDefault    = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
-            VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooParentless.uxml");
-
-            if (inspectorDefault == null)
-            {
-                InspectorElement.FillDefaultInspector(root, serializedObject, this);
-                return root;
-            }
-            
-            if (goo.Parent == null)
-            {
-                if (inspectorParentless == null)
-                    return root;
-
-                inspectorParentless.CloneTree(root);
-
-                Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
-                buttonAddChildGoo.clicked += () =>
-                {
-                    GameObject gameObjectChild = new GameObject("Goo");
-                    gameObjectChild.transform.SetParent(goo.RectTransform);
-
-                    Goo child = gameObjectChild.AddComponent<Goo>();
-                    child.RectTransform.localPosition = Vector3.zero;
-                    child.RectTransform.localScale    = Vector3.one;
-                    Selection.activeGameObject = gameObjectChild;
-
-                    if (!Application.isPlaying)
-                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-                };
-
-                return root;
-            }
-
+            VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
             inspectorDefault.CloneTree(root);
 
             //CreateInspectorFoldout(root, "Transform"   , goo.Inspector.FoldoutTransform   , () => {  goo.Inspector.FoldoutTransform    = ! goo.Inspector.FoldoutTransform;   });
@@ -204,6 +200,33 @@ namespace Gooey
             CreateInspectorLayoutMode         (goo, root);
 
             Validate();
+
+            return root;
+        }
+
+        private VisualElement CreateInspectorParentless()
+        {
+            Goo goo = target as Goo;
+            VisualElement root = new VisualElement();
+
+            VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooParentless.uxml");
+
+            inspectorParentless.CloneTree(root);
+
+            Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
+            buttonAddChildGoo.clicked += () =>
+            {
+                GameObject gameObjectChild = new GameObject("Goo");
+                gameObjectChild.transform.SetParent(goo.RectTransform);
+
+                Goo child = gameObjectChild.AddComponent<Goo>();
+                child.RectTransform.localPosition = Vector3.zero;
+                child.RectTransform.localScale    = Vector3.one;
+                Selection.activeGameObject = gameObjectChild;
+
+                if (!Application.isPlaying)
+                    EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            };
 
             return root;
         }
@@ -1390,7 +1413,6 @@ namespace Gooey
                 Validate();
             };
         }
-
 
         private void CreateInspectorSizeMatching(Goo goo, VisualElement root)
         {

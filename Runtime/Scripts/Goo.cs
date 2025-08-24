@@ -21,33 +21,18 @@ namespace Gooey
                      : _rectTransform = transform as RectTransform;
             }
         }
-        private RectTransform _rectTransform = null;
+        [SerializeField, HideInInspector] private RectTransform _rectTransform = null;
 
-        public BoxCollider   BoxCollider   = null;
-        public BoxCollider2D BoxCollider2D = null;
+        [SerializeField, HideInInspector] public BoxCollider   BoxCollider   = null;
+        [SerializeField, HideInInspector] public BoxCollider2D BoxCollider2D = null;
 
-        public TextMeshProUGUI TextMeshProUGUI = null;
-        public TextMeshPro     TextMeshPro     = null;
+        [SerializeField, HideInInspector] public TextMeshProUGUI TextMeshProUGUI = null;
+        [SerializeField, HideInInspector] public TextMeshPro     TextMeshPro     = null;
 
-        public Goo Parent
-        {
-            get
-            {
-                if (_parent != null && _parent.transform == RectTransform.parent)
-                    return _parent;
+        public Goo Parent => _parent;
+        [SerializeField, HideInInspector] private Goo _parent = null;
 
-                if (RectTransform.parent == null)
-                    return _parent = null;
-
-                if (RectTransform.parent.TryGetComponent(out _parent))
-                    return _parent;
-
-                return _parent = null;
-            }
-        }
-        private Goo _parent = null;
-
-        public List<Goo> Children = new List<Goo>();
+        [SerializeField, HideInInspector] public List<Goo> Children = new List<Goo>();
 
         [Serializable]
         public class InspectorSettings
@@ -172,8 +157,11 @@ namespace Gooey
         public bool InPrefabMode => false;
 #endif
 
+        #region Unity Callbacks
         public void Reset()
         {
+            ValidateParent();
+
             RectTransform.localPosition   = Vector3.zero;
             RectTransform.localScale      = Vector3.one;
 
@@ -210,6 +198,17 @@ namespace Gooey
             }
         }
 
+        public void Awake()
+        {
+            Validate();
+        }
+
+        void OnTransformParentChanged()
+        {
+            ValidateParent();
+        }
+        #endregion
+
         #region Tick
         public void Update()
         {
@@ -221,22 +220,20 @@ namespace Gooey
 
         public void Tick()
         {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                Validate();
+            }
+#endif
             if (!isActiveAndEnabled)
                 return;
-
-            ValidateChildren();
-            ValidateBoxCollider();
-            ValidateBoxCollider2D();
-            ValidateTextMeshPro();
-            ValidateTextMeshProUGUI();
 
             if (Parent == null)
             {
                 TickParentless();
                 return;
             }
-
-            ValidateReferences();
 
             TickPivot();
             TickSize();
@@ -273,6 +270,63 @@ namespace Gooey
         #endregion
 
         #region Validation
+        public void Validate()
+        {
+            ValidateParent();
+            ValidateChildren();
+            ValidateReferences();
+            ValidateBoxCollider();
+            ValidateBoxCollider2D();
+            ValidateTextMeshPro();
+            ValidateTextMeshProUGUI();
+        }
+
+        private void ValidateParent()
+        {
+            Transform parent = RectTransform.parent;
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                // no parent transform, no parent goo
+                if (parent == null)
+                {
+                    _parent = null;
+                    return;
+                }
+
+                // no parent goo, try to find one
+                if (_parent == null)
+                {
+                    _parent = parent.GetComponent<Goo>();
+                    return;
+                }
+
+                // outdated parent goo, update
+                if (_parent.RectTransform != parent)
+                {
+                    _parent = parent.GetComponent<Goo>();
+                    return;
+                }
+
+                return;
+            }
+#endif
+            if (_parent != null)
+                _parent.Children.Remove(this);
+
+            if (parent == null)
+            {
+                _parent = null;
+                return;
+            }
+
+            _parent = parent.GetComponent<Goo>();
+            if (_parent == null)
+                return;
+
+            _parent.Children.Add(this);
+        }
+
         private void ValidateChildren()
         {
             Children.Clear();
