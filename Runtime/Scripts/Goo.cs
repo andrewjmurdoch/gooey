@@ -12,15 +12,8 @@ namespace Gooey
     [RequireComponent(typeof(RectTransform))]
     public class Goo : MonoBehaviour
     {
-        public RectTransform RectTransform
-        {
-            get
-            {
-                return _rectTransform != null
-                     ? _rectTransform
-                     : _rectTransform = transform as RectTransform;
-            }
-        }
+        #region Variables & Properties
+        public RectTransform RectTransform => _rectTransform;
         [SerializeField, HideInInspector] private RectTransform _rectTransform = null;
 
         [SerializeField, HideInInspector] public BoxCollider   BoxCollider   = null;
@@ -156,11 +149,12 @@ namespace Gooey
 #else
         public bool InPrefabMode => false;
 #endif
+        #endregion
 
         #region Unity Callbacks
         public void Reset()
         {
-            ValidateParent();
+            Validate();
 
             RectTransform.localPosition   = Vector3.zero;
             RectTransform.localScale      = Vector3.one;
@@ -209,69 +203,11 @@ namespace Gooey
         }
         #endregion
 
-        #region Tick
-        public void Update()
-        {
-            if (Parent != null)
-                return;
-
-            Tick();
-        }
-
-        public void Tick()
-        {
-#if UNITY_EDITOR
-            if (!Application.isPlaying)
-            {
-                Validate();
-            }
-#endif
-            if (!isActiveAndEnabled)
-                return;
-
-            if (Parent == null)
-            {
-                TickParentless();
-                return;
-            }
-
-            TickPivot();
-            TickSize();
-            TickPosition();
-            TickConstraintSize();
-            TickConstraintPosition();
-            TickLayout();
-
-            TickChildren();
-
-            ReTickSize();
-            TickBoxColliders();
-        }
-
-        private void TickParentless()
-        {
-            if (InPrefabMode)
-                return;
-
-            RectTransform.anchorMin   = Vector3.zero;
-            RectTransform.anchorMax   = Vector3.zero;
-
-            TickBoxColliders();
-            TickChildren();
-        }
-
-        private void TickChildren()
-        {
-            for (int i = 0; i < Children.Count; i++)
-            {
-                Children[i].Tick();
-            }
-        }
-        #endregion
-
         #region Validation
         public void Validate()
         {
+            _rectTransform = GetComponent<RectTransform>();
+
             ValidateParent();
             ValidateChildren();
             ValidateReferences();
@@ -374,6 +310,66 @@ namespace Gooey
 
             if (!TryGetComponent(out TextMeshProUGUI))
                 return;
+        }
+        #endregion
+
+        #region Tick
+        public void Update()
+        {
+            if (Parent != null)
+                return;
+
+            Tick();
+        }
+
+        public void Tick()
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                Validate();
+            }
+#endif
+            if (!isActiveAndEnabled)
+                return;
+
+            if (Parent == null)
+            {
+                TickParentless();
+                return;
+            }
+
+            TickPivot();
+            TickSize();
+            TickPosition();
+            TickConstraintSize();
+            TickConstraintPosition();
+            TickLayout();
+
+            TickChildren();
+
+            ReTickSize();
+            TickBoxColliders();
+        }
+
+        private void TickParentless()
+        {
+            if (InPrefabMode)
+                return;
+
+            RectTransform.anchorMin   = Vector3.zero;
+            RectTransform.anchorMax   = Vector3.zero;
+
+            TickBoxColliders();
+            TickChildren();
+        }
+
+        private void TickChildren()
+        {
+            for (int i = 0; i < Children.Count; i++)
+            {
+                Children[i].Tick();
+            }
         }
         #endregion
 
