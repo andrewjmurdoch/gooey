@@ -38,7 +38,6 @@ namespace Gooey
                 return;
             
             Goo goo = target as Goo;
-            goo.Validate();
 
             if (_parent != goo.Parent && _inspector != null)
             {
@@ -46,29 +45,14 @@ namespace Gooey
                 if (goo.Parent != null)
                 {
                     _inspector.style.display = DisplayStyle.Flex;
-                    _inspectorParentless.style.display = DisplayStyle.None;
                 }
                 else
                 {
                     _inspector.style.display = DisplayStyle.None;
-                    _inspectorParentless.style.display = DisplayStyle.Flex;
                 }
 
                 _parent = goo.Parent;
             }
-
-            if (goo.Parent == null)
-            {
-                goo.Tick();
-                return;
-            }
-
-            Goo parent = goo.Parent;
-            while (parent.Parent != null)
-            {
-                parent = parent.Parent;
-            }
-            parent.Tick();
         }
     }
 }

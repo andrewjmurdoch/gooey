@@ -51,6 +51,8 @@ namespace Gooey
 
             HandleSizeChangeVertical  (goo);
             HandleSizeChangeHorizontal(goo);
+
+            goo.Root.Tick();
         }
 
         private void HandleSizeChangeHorizontal(Goo goo)
@@ -78,6 +80,7 @@ namespace Gooey
             Undo.RecordObject(goo, "Changed Size");
 
             HandleSizeChangeHorizontal(goo, position);
+            goo.Dirty = true;
         }
 
         private void HandleSizeChangeHorizontal(Goo goo, Vector3 position)
@@ -161,6 +164,7 @@ namespace Gooey
             Undo.RecordObject(goo, "Changed Size");
 
             HandleSizeChangeVertical(goo, position);
+            goo.Dirty = true;
         }
 
         private void HandleSizeChangeVertical(Goo goo, Vector3 position)

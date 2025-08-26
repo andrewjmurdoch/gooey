@@ -49,6 +49,8 @@ namespace Gooey
             HandlePositionChangeVertical  (goo);
 
             HandlePositionChangeBoth(goo);
+
+            goo.Root.Tick();
         }
 
         private void HandlePositionChangeHorizontal(Goo goo)
@@ -70,6 +72,7 @@ namespace Gooey
             Undo.RecordObject(goo, "Changed Position");
 
             HandlePositionChangeHorizontal(goo, reference, position);
+            goo.Dirty = true;
         }
 
         private void HandlePositionChangeHorizontal(Goo goo, Goo reference, Vector3 position)
@@ -159,6 +162,7 @@ namespace Gooey
             Undo.RecordObject(goo, "Changed Position");
 
             HandlePositionChangeVertical(goo, reference, position);
+            goo.Dirty = true;
         }
 
         private void HandlePositionChangeVertical(Goo goo, Goo reference, Vector3 position)
@@ -249,6 +253,7 @@ namespace Gooey
 
             HandlePositionChangeHorizontal(goo, referenceHorizontal, position);
             HandlePositionChangeVertical  (goo, referenceVertical  , position);
+            goo.Dirty = true;
         }
 
         private float GetHandleSizeArrow(Goo goo)

@@ -27,10 +27,14 @@ namespace Gooey
             public FloatField FloatField;
             public FieldMouseDragger<float> FieldMouseDragger;
 
-            public FloatFieldDraggable(FloatField floatField, Label label)
+            public FloatFieldDraggable(Goo goo, FloatField floatField, Label label)
             {
                 Label = label;
                 FloatField = floatField;
+                FloatField.RegisterValueChangedCallback((ChangeEvent<float> changeEvent) =>
+                {
+                    goo.Dirty = true;
+                });
 
                 FieldMouseDragger = new FieldMouseDragger<float>(FloatField);
 
@@ -146,23 +150,21 @@ namespace Gooey
         public override VisualElement CreateInspectorGUI()
         {
             _root = new VisualElement();
-            
-            _inspector = CreateInspector();
-            _inspectorParentless = CreateInspectorParentless();
 
-            _root.Add(_inspector);
+            _inspectorParentless = CreateInspectorParentless();
+            _inspector = CreateInspector();
+
             _root.Add(_inspectorParentless);
-            
+            _root.Add(_inspector);
+
             Goo goo = target as Goo;
             if (goo.Parent != null)
             {
                 _inspector.style.display = DisplayStyle.Flex;
-                _inspectorParentless.style.display = DisplayStyle.None;
             }
             else
             {
                 _inspector.style.display = DisplayStyle.None;
-                _inspectorParentless.style.display = DisplayStyle.Flex;
             }
 
             return _root;
@@ -480,7 +482,7 @@ namespace Gooey
                 _buttonLayoutModeVerticalPivot      .SetEnabled(false);
             }
 
-            goo.Tick();
+            goo.Root.Tick();
         }
 
         private FieldMouseDragger<float> CreateFieldMouseDraggerFloat(Label label, FloatField floatField)
@@ -707,8 +709,8 @@ namespace Gooey
 
         private void CreateInspectorPivot(Goo goo, VisualElement root)
         {
-            _floatFieldDraggablePivotHorizontal = new FloatFieldDraggable(root.Q<FloatField>("PivotHorizontalFloatField"), root.Q<Label>("PivotHorizontalLabel"));
-            _floatFieldDraggablePivotVertical   = new FloatFieldDraggable(root.Q<FloatField>("PivotVerticalFloatField"  ), root.Q<Label>("PivotVerticalLabel"  ));
+            _floatFieldDraggablePivotHorizontal = new FloatFieldDraggable(goo, root.Q<FloatField>("PivotHorizontalFloatField"), root.Q<Label>("PivotHorizontalLabel"));
+            _floatFieldDraggablePivotVertical   = new FloatFieldDraggable(goo, root.Q<FloatField>("PivotVerticalFloatField"  ), root.Q<Label>("PivotVerticalLabel"  ));
 
             _sliderPivotHorizontal = root.Q<Slider>("PivotHorizontalSlider");
             _sliderPivotVertical   = root.Q<Slider>("PivotVerticalSlider"  );
@@ -807,8 +809,8 @@ namespace Gooey
 
         private void CreateInspectorPosition(Goo goo, VisualElement root)
         {
-            _floatFieldDraggablePositionHorizontal = new FloatFieldDraggable(root.Q<FloatField>("PositionHorizontalFloatField"), root.Q<Label>("PositionHorizontalLabel"));
-            _floatFieldDraggablePositionVertical   = new FloatFieldDraggable(root.Q<FloatField>("PositionVerticalFloatField"  ), root.Q<Label>("PositionVerticalLabel"  ));
+            _floatFieldDraggablePositionHorizontal = new FloatFieldDraggable(goo, root.Q<FloatField>("PositionHorizontalFloatField"), root.Q<Label>("PositionHorizontalLabel"));
+            _floatFieldDraggablePositionVertical   = new FloatFieldDraggable(goo, root.Q<FloatField>("PositionVerticalFloatField"  ), root.Q<Label>("PositionVerticalLabel"  ));
 
             _buttonPositionHorizontalTypeValue      = root.Q<Button>("ButtonValueTypePositionHorizontalValue"     );
             _buttonPositionHorizontalTypePercentage = root.Q<Button>("ButtonValueTypePositionHorizontalPercentage");
@@ -1106,8 +1108,8 @@ namespace Gooey
 
         private void CreateInspectorSize(Goo goo, VisualElement root)
         {
-            _floatFieldDraggableSizeHorizontal = new FloatFieldDraggable(root.Q<FloatField>("SizeHorizontalFloatField"), root.Q<Label>("SizeHorizontalLabel"));
-            _floatFieldDraggableSizeVertical   = new FloatFieldDraggable(root.Q<FloatField>("SizeVerticalFloatField"  ), root.Q<Label>("SizeVerticalLabel"  ));
+            _floatFieldDraggableSizeHorizontal = new FloatFieldDraggable(goo, root.Q<FloatField>("SizeHorizontalFloatField"), root.Q<Label>("SizeHorizontalLabel"));
+            _floatFieldDraggableSizeVertical   = new FloatFieldDraggable(goo, root.Q<FloatField>("SizeVerticalFloatField"  ), root.Q<Label>("SizeVerticalLabel"  ));
 
             _buttonSizeHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeSizeHorizontalValue"     );
             _buttonSizeHorizontalTypePercentage = root.Q<Button>("ButtonValueTypeSizeHorizontalPercentage");
@@ -1646,8 +1648,8 @@ namespace Gooey
 
         private void CreateInspectorLayoutPadding(Goo goo, VisualElement root)
         {
-            _floatFieldDraggableLayoutPaddingHorizontal = new FloatFieldDraggable(root.Q<FloatField>("LayoutHorizontalFloatField"), root.Q<Label>("LayoutHorizontalLabel"));
-            _floatFieldDraggableLayoutPaddingVertical   = new FloatFieldDraggable(root.Q<FloatField>("LayoutVerticalFloatField"  ), root.Q<Label>("LayoutVerticalLabel"  ));
+            _floatFieldDraggableLayoutPaddingHorizontal = new FloatFieldDraggable(goo, root.Q<FloatField>("LayoutHorizontalFloatField"), root.Q<Label>("LayoutHorizontalLabel"));
+            _floatFieldDraggableLayoutPaddingVertical   = new FloatFieldDraggable(goo, root.Q<FloatField>("LayoutVerticalFloatField"  ), root.Q<Label>("LayoutVerticalLabel"  ));
 
             _buttonSizeHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeSizeHorizontalValue"     );
             _buttonSizeHorizontalTypePercentage = root.Q<Button>("ButtonValueTypeSizeHorizontalPercentage");

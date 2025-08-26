@@ -84,10 +84,10 @@ namespace Gooey
     }
 
     [Serializable]
-    public struct Value
+    public class Value
     {
-        public float Float;
-        public ValueType Type;
+        public float Float = 0f;
+        public ValueType Type = ValueType.PERCENTAGE;
 
         public Value(ValueType type, float @float)
         {
