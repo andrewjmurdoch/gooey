@@ -483,6 +483,68 @@ namespace Gooey
                 _buttonLayoutModeVerticalPivot      .SetEnabled(false);
             }
 
+
+            if (goo.Parent == null)
+            {
+                goo.Root.Tick();
+                return;
+            }
+
+            if (goo.Parent.LayoutHorizontal == Layout.EXPAND)
+            {
+                _buttonPositionAlignmentHorizontalLeft  .SetEnabled(false);
+                _buttonPositionAlignmentHorizontalCentre.SetEnabled(false);
+                _buttonPositionAlignmentHorizontalRight .SetEnabled(false);
+                _buttonPositionHorizontalTypeValue      .SetEnabled(false);
+                _buttonPositionHorizontalTypePercentage .SetEnabled(false);
+                _floatFieldDraggablePositionHorizontal  .Disable();
+            }
+
+            if (goo.Parent.LayoutHorizontal == Layout.SHRINK)
+            {
+                _buttonPositionAlignmentHorizontalLeft  .SetEnabled(false);
+                _buttonPositionAlignmentHorizontalCentre.SetEnabled(false);
+                _buttonPositionAlignmentHorizontalRight .SetEnabled(false);
+                _buttonPositionHorizontalTypeValue      .SetEnabled(false);
+                _buttonPositionHorizontalTypePercentage .SetEnabled(false);
+                _floatFieldDraggablePositionHorizontal  .Disable();
+
+                _buttonSizeTypeHorizontalExpand    .SetEnabled(false);
+                _buttonSizeTypeHorizontalShrink    .SetEnabled(false);
+                _buttonSizeHorizontalTypeValue     .SetEnabled(false);
+                _buttonSizeHorizontalTypePercentage.SetEnabled(false);
+                _buttonSizeHorizontalChain         .SetEnabled(false);
+                _floatFieldDraggableSizeHorizontal .Disable();
+            }
+
+            
+            if (goo.Parent.LayoutVertical == Layout.EXPAND)
+            {
+                _buttonPositionAlignmentVerticalTop   .SetEnabled(false);
+                _buttonPositionAlignmentVerticalCentre.SetEnabled(false);
+                _buttonPositionAlignmentVerticalBottom.SetEnabled(false);
+                _buttonPositionVerticalTypeValue      .SetEnabled(false);
+                _buttonPositionVerticalTypePercentage .SetEnabled(false);
+                _floatFieldDraggablePositionVertical  .Disable();
+            }
+
+            if (goo.Parent.LayoutVertical == Layout.SHRINK)
+            {
+                _buttonPositionAlignmentVerticalTop   .SetEnabled(false);
+                _buttonPositionAlignmentVerticalCentre.SetEnabled(false);
+                _buttonPositionAlignmentVerticalBottom.SetEnabled(false);
+                _buttonPositionVerticalTypeValue      .SetEnabled(false);
+                _buttonPositionVerticalTypePercentage .SetEnabled(false);
+                _floatFieldDraggablePositionVertical  .Disable();
+
+                _buttonSizeTypeVerticalExpand    .SetEnabled(false);
+                _buttonSizeTypeVerticalShrink    .SetEnabled(false);
+                _buttonSizeVerticalTypeValue     .SetEnabled(false);
+                _buttonSizeVerticalTypePercentage.SetEnabled(false);
+                _buttonSizeVerticalChain         .SetEnabled(false);
+                _floatFieldDraggableSizeVertical .Disable();
+            }
+
             goo.Root.Tick();
         }
 
@@ -1103,7 +1165,6 @@ namespace Gooey
                 goo.SizeVertical = Size.SHRINK;
 
                 Validate();
-
             };
         }
 

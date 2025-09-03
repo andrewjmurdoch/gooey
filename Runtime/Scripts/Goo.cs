@@ -1839,9 +1839,9 @@ namespace Gooey
             
             float heightChild = Mathf.Max(0, (Height - (heightPadding * countPadding)) / Children.Count);
             
-            for (int i = 0; i < Children.Count; i++)
+            for (int i = 1; i <= Children.Count; i++)
             {
-                Goo child = Children[i];
+                Goo child = Children[^i];
             
                 float r = Height != 0 ? Height : 1f;
 
