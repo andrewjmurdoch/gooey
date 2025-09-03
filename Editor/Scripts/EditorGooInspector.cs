@@ -224,6 +224,7 @@ namespace Gooey
                 Goo child = gameObjectChild.AddComponent<Goo>();
                 child.RectTransform.localPosition = Vector3.zero;
                 child.RectTransform.localScale    = Vector3.one;
+                child.RectTransform.rotation      = goo.Rotation;
                 Selection.activeGameObject = gameObjectChild;
 
                 if (!Application.isPlaying)

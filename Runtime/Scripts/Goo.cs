@@ -258,13 +258,28 @@ namespace Gooey
 
         public void OnTransformParentChanged()
         {
-            Goo root = _root;
-
             ValidateParent();
             ValidateRoot();
             ValidateReferences();
 
             Dirty = true;
+
+            Goo root = _root;
+
+            if (root != null)
+                root.Tick(true);
+
+            if (_root != null)
+                _root.Tick(true);
+        }
+
+        public void OnTransformChildrenChanged()
+        {
+            ValidateChildren();
+            
+            Dirty = true;
+
+            Goo root = _root;
 
             if (root != null)
                 root.Tick(true);
@@ -1888,7 +1903,7 @@ namespace Gooey
                     Goo child = Children[i];
 
                     float r = Height != 0 ? Height : 1f;
-                    float y = positions[i] - (height / 2f);
+                    float y = -positions[i] + (height / 2f);
                     y = (y / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
@@ -1976,7 +1991,7 @@ namespace Gooey
 
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
-                    float y = (centre / r) * 100f;
+                    float y = -(centre / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
                     child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
@@ -1987,7 +2002,7 @@ namespace Gooey
                 offset -= heightPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionVerticalValue.Float -= ((offset / 2f) / r) * 100f;
+                    Children[i].PositionVerticalValue.Float += ((offset / 2f) / r) * 100f;
                 }
             }
 
