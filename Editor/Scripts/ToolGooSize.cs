@@ -89,7 +89,7 @@ namespace Gooey
                 return;
 
             // prevent NaN zero divisions
-            float r = reference.Width != 0 ? reference.Width : 1f;
+            float r = reference.RectTransform.rect.width != 0 ? reference.RectTransform.rect.width : 1f;
             float s = goo.Scale.x  != 0 ? goo.Scale.x  : 1f;
 
             void HandleSizeChangeHorizontalLeft()
@@ -102,12 +102,14 @@ namespace Gooey
 
                 float w = projected.magnitude;
                 float xv = w / s;
-                float xp = (w / r) * 100f;
+                float xp = ((w / r) / s) * 100f;
+                float xd = xv - r;
 
                 switch (goo.SizeHorizontalValue.Type)
                 {
                     case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = xp; break;
                     case ValueType.VALUE     : goo.SizeHorizontalValue.Float = xv; break;
+                    case ValueType.DELTA     : goo.SizeHorizontalValue.Float = xd; break;
                 }
             }
 
@@ -123,12 +125,14 @@ namespace Gooey
 
                 float w = projected.magnitude;
                 float xv = w / s;
-                float xp = (w / r) * 100f;
+                float xp = ((w / r) / s) * 100f;
+                float xd = xv - r;
 
                 switch (goo.SizeHorizontalValue.Type)
                 {
                     case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = xp; break;
                     case ValueType.VALUE     : goo.SizeHorizontalValue.Float = xv; break;
+                    case ValueType.DELTA     : goo.SizeHorizontalValue.Float = xd; break;
                 }
             }
 
@@ -173,7 +177,7 @@ namespace Gooey
                 return;
 
             // prevent NaN zero divisions
-            float r = reference.Height != 0 ? reference.Height : 1f;
+            float r = reference.RectTransform.rect.height != 0 ? reference.RectTransform.rect.height : 1f;
             float s = goo.Scale.y   != 0 ? goo.Scale.y   : 1f;
 
             void HandleSizeChangeVerticalBottom()
@@ -186,12 +190,14 @@ namespace Gooey
 
                 float h = projected.magnitude;
                 float yv = h / s;
-                float yp = (h / r) * 100f;
+                float yp = ((h / r) / s) * 100f;
+                float yd = yv - r;
 
                 switch (goo.SizeVerticalValue.Type)
                 {
                     case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = yp; break;
                     case ValueType.VALUE     : goo.SizeVerticalValue.Float = yv; break;
+                    case ValueType.DELTA     : goo.SizeVerticalValue.Float = yd; break;
                 }
             }
 
@@ -205,11 +211,13 @@ namespace Gooey
 
                 float h = projected.magnitude;
                 float yv = h / s;
-                float yp = (h / r) * 100f;
+                float yp = ((h / r) / s) * 100f;
+                float yd = yv - r;
 
                 switch (goo.SizeVerticalValue.Type)
                 {
                     case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = yp; break;
+                    case ValueType.DELTA     : goo.SizeVerticalValue.Float = yd; break;
                     case ValueType.VALUE     : goo.SizeVerticalValue.Float = yv; break;
                 }
             }

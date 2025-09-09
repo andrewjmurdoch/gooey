@@ -80,7 +80,8 @@ namespace Gooey
     public enum ValueType
     {
         PERCENTAGE,
-        VALUE
+        VALUE,
+        DELTA
     }
 
     [Serializable]

@@ -708,6 +708,7 @@ namespace Gooey
             {
                 case ValueType.PERCENTAGE: SetWidthPercentage(_sizeHorizontalValue.Float); break;
                 case ValueType.VALUE     : SetWidthValue     (_sizeHorizontalValue.Float); break;
+                case ValueType.DELTA     : SetWidthDelta     (_sizeHorizontalValue.Float); break;
             }
         }
 
@@ -779,6 +780,7 @@ namespace Gooey
             {
                 case ValueType.PERCENTAGE: SetHeightPercentage(_sizeVerticalValue.Float); break;
                 case ValueType.VALUE     : SetHeightValue     (_sizeVerticalValue.Float); break;
+                case ValueType.DELTA     : SetHeightDelta     (_sizeVerticalValue.Float); break;
             }
         }
 
@@ -1031,7 +1033,16 @@ namespace Gooey
             float reference = _parent.RectTransform.rect.width;
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
-            sizeDelta.x = width - reference;
+            sizeDelta.x = Mathf.Max(-reference, width - reference);
+            RectTransform.sizeDelta = sizeDelta;
+        }
+
+        private void SetWidthDelta(float width)
+        {
+            float reference = _parent.RectTransform.rect.width;
+            Vector2 sizeDelta = RectTransform.sizeDelta;
+
+            sizeDelta.x = Mathf.Max(-reference, width);
             RectTransform.sizeDelta = sizeDelta;
         }
 
@@ -1048,7 +1059,16 @@ namespace Gooey
             float reference = _parent.RectTransform.rect.height;
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
-            sizeDelta.y = height - reference;
+            sizeDelta.y = Mathf.Max(-reference, height - reference);
+            RectTransform.sizeDelta = sizeDelta;
+        }
+
+        private void SetHeightDelta(float height)
+        {
+            float reference = _parent.RectTransform.rect.height;
+            Vector2 sizeDelta = RectTransform.sizeDelta;
+
+            sizeDelta.y = Mathf.Max(-reference, height);
             RectTransform.sizeDelta = sizeDelta;
         }
         #endregion
