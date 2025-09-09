@@ -1204,8 +1204,12 @@ namespace Gooey
                     || !goo.GetReferenceSizeHorizontal(out Goo reference))
                     return;
 
+                switch (goo.SizeHorizontalValue.Type)
+                {
+                    case ValueType.DELTA     : goo.SizeHorizontalValue.Float = reference.RectTransform.rect.width + goo.SizeHorizontalValue.Float; break;
+                    case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = (reference.RectTransform.rect.width / 100f) * goo.SizeHorizontalValue.Float; break;
+                }
                 goo.SizeHorizontalValue.Type = ValueType.VALUE;
-                goo.SizeHorizontalValue.Float = goo.RectTransform.rect.size.x;
 
                 Validate();
             };
@@ -1219,9 +1223,13 @@ namespace Gooey
                 if (goo.SizeHorizontalValue.Type == ValueType.PERCENTAGE
                     || !goo.GetReferenceSizeHorizontal(out Goo reference))
                     return;
-
+                
+                switch (goo.SizeHorizontalValue.Type)
+                {
+                    case ValueType.VALUE: goo.SizeHorizontalValue.Float = (goo.SizeHorizontalValue.Float / reference.RectTransform.rect.width) * 100f; break;
+                    case ValueType.DELTA: goo.SizeHorizontalValue.Float = ((reference.RectTransform.rect.width + goo.SizeHorizontalValue.Float) / reference.RectTransform.rect.width) * 100f; break;
+                }
                 goo.SizeHorizontalValue.Type = ValueType.PERCENTAGE;
-                goo.SizeHorizontalValue.Float = (goo.RectTransform.rect.size.x / reference.RectTransform.rect.width) * 100f;
 
                 Validate();
             };
@@ -1236,8 +1244,13 @@ namespace Gooey
                     || !goo.GetReferenceSizeHorizontal(out Goo reference))
                     return;
 
+                switch (goo.SizeHorizontalValue.Type)
+                {
+                    case ValueType.VALUE     : goo.SizeHorizontalValue.Float = goo.SizeHorizontalValue.Float - reference.RectTransform.rect.width; break;
+                    case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = ((reference.RectTransform.rect.width / 100f) * goo.SizeHorizontalValue.Float) - reference.RectTransform.rect.width; break;
+                }
                 goo.SizeHorizontalValue.Type = ValueType.DELTA;
-                goo.SizeHorizontalValue.Float = goo.RectTransform.sizeDelta.x;
+
                 Validate();
             };
 
@@ -1347,8 +1360,12 @@ namespace Gooey
                     || !goo.GetReferenceSizeVertical(out Goo reference))
                     return;
 
+                switch (goo.SizeVerticalValue.Type)
+                {
+                    case ValueType.DELTA     : goo.SizeVerticalValue.Float = reference.RectTransform.rect.height + goo.SizeVerticalValue.Float; break;
+                    case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = (reference.RectTransform.rect.height / 100f) * goo.SizeVerticalValue.Float; break;
+                }
                 goo.SizeVerticalValue.Type = ValueType.VALUE;
-                goo.SizeVerticalValue.Float = goo.RectTransform.rect.size.y;
 
                 Validate();
             };
@@ -1363,8 +1380,12 @@ namespace Gooey
                     || !goo.GetReferenceSizeVertical(out Goo reference))
                     return;
 
+                switch (goo.SizeVerticalValue.Type)
+                {
+                    case ValueType.VALUE: goo.SizeVerticalValue.Float = (goo.SizeVerticalValue.Float / reference.RectTransform.rect.height) * 100f; break;
+                    case ValueType.DELTA: goo.SizeVerticalValue.Float = ((reference.RectTransform.rect.height + goo.SizeVerticalValue.Float) / reference.RectTransform.rect.height) * 100f; break;
+                }
                 goo.SizeVerticalValue.Type = ValueType.PERCENTAGE;
-                goo.SizeVerticalValue.Float = (goo.RectTransform.rect.size.y / reference.RectTransform.rect.height) * 100f;
 
                 Validate();
             };
@@ -1379,8 +1400,13 @@ namespace Gooey
                     || !goo.GetReferenceSizeVertical(out Goo reference))
                     return;
 
+                switch (goo.SizeVerticalValue.Type)
+                {
+                    case ValueType.VALUE     : goo.SizeVerticalValue.Float = goo.SizeVerticalValue.Float - reference.RectTransform.rect.height; break;
+                    case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = ((reference.RectTransform.rect.height / 100f) * goo.SizeVerticalValue.Float) - reference.RectTransform.rect.height; break;
+                }
                 goo.SizeVerticalValue.Type = ValueType.DELTA;
-                goo.SizeVerticalValue.Float = goo.RectTransform.sizeDelta.y;
+                
                 Validate();
             };
         }
