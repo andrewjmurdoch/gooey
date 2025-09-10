@@ -1,5 +1,7 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using UnityEditor;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Gooey
@@ -7,14 +9,28 @@ namespace Gooey
     [CustomEditor(typeof(Goo)), CanEditMultipleObjects]
     public partial class EditorGoo : Editor
     {
-        private Goo _parent = null;
+        private Goo[] _goo = null;
+        private Goo[] _parent = null;
 
         public void OnEnable()
         {
+            Debug.Log("Now!");
             EditorApplication.update += Tick;
-            
-            Goo goo = target as Goo;
-            _parent = goo.Parent;
+
+            List<Goo> goo = new List<Goo>();
+            for (int i = 0; i < Selection.gameObjects.Length; i++)
+            {
+                if (!Selection.gameObjects[i].TryGetComponent(out Goo selection))
+                    continue;
+                goo.Add(selection);
+            }
+            _goo = goo.ToArray();
+
+            _parent = new Goo[_goo.Length];
+            for (int i = 0; i < _goo.Length; i++)
+            {
+                _parent[i] = _goo[i].Parent;
+            }
         }
 
         public void OnDisable()
@@ -24,35 +40,35 @@ namespace Gooey
 
         public void OnSceneGUI()
         {
-            if (target == null)
-                return;
-
-            Goo goo = target as Goo;
             Tick();
-            Draw(goo);
+            Draw(_goo[0]);
         }
 
         private void Tick()
         {
-            if (target == null)
-                return;
-            
-            Goo goo = target as Goo;
-
-            if (_parent != goo.Parent && _inspector != null)
+            bool dirty = false;
+            for (int i = 0; i < _goo.Length; i++)
             {
-                bool visible = goo.Parent != null;
-                if (goo.Parent != null)
-                {
-                    _inspector.style.display = DisplayStyle.Flex;
-                }
-                else
-                {
-                    _inspector.style.display = DisplayStyle.None;
-                }
+                if (_goo[i].Parent == _parent[i])
+                    continue;
 
-                _parent = goo.Parent;
+                dirty = true;
+                _parent[i] = _goo[i].Parent;
             }
+
+            if (!dirty || _inspector == null)
+                return;
+
+            for (int i = 0; i < _parent.Length; i++)
+            {
+                if (_parent[i] == null)
+                    continue;
+
+                _inspector.style.display = DisplayStyle.Flex;
+                return;
+            }
+
+            _inspector.style.display = DisplayStyle.None;
         }
     }
 }

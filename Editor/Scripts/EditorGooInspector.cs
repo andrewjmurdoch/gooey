@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
@@ -18,8 +19,6 @@ namespace Gooey
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
         private const string FOLDOUT_OUT           = "foldout-out";
         private const string FOLDOUT_IN            = "foldout-in";
-        private const string CHAIN_ENABLED         = "chain-enabled";
-        private const string CHAIN_DISABLED        = "chain-disabled";
 
         private struct FloatFieldDraggable
         {
@@ -142,13 +141,6 @@ namespace Gooey
         private Button _buttonLayoutModeVerticalBounds              = null;
         private Button _buttonLayoutModeVerticalPivot               = null;
 
-        private float _ratioXY = 1f;
-        private float _ratioXZ = 1f;
-        private float _ratioYX = 1f;
-        private float _ratioYZ = 1f;
-        private float _ratioZX = 1f;
-        private float _ratioZY = 1f;
-
         public override VisualElement CreateInspectorGUI()
         {
             _root = new VisualElement();
@@ -159,16 +151,16 @@ namespace Gooey
             _root.Add(_inspectorParentless);
             _root.Add(_inspector);
 
-            Goo goo = target as Goo;
-            if (goo.Parent != null)
+            for (int i = 0; i < _parent.Length; i++)
             {
+                if (_parent[i] == null)
+                    continue;
+
                 _inspector.style.display = DisplayStyle.Flex;
-            }
-            else
-            {
-                _inspector.style.display = DisplayStyle.None;
+                return _root;
             }
 
+            _inspector.style.display = DisplayStyle.None;
             return _root;
         }
 
@@ -619,165 +611,6 @@ namespace Gooey
 
                 Out();
             };
-        }
-
-        private void CreateInspectorTransform(Goo goo, VisualElement root)
-        {
-            SerializedObject serializedObjectRectTransform = new SerializedObject(goo.RectTransform);
-
-            // position
-            FloatField floatFieldPositionZ = root.Q<FloatField>("PositionZFloatField");
-            CreateFieldMouseDraggerFloat(root.Q<Label>("PositionZLabel"), floatFieldPositionZ);
-            floatFieldPositionZ.BindProperty(serializedObjectRectTransform.FindProperty("m_LocalPosition.z"));
-            floatFieldPositionZ.RegisterValueChangedCallback(eventData =>
-            {
-                Undo.RecordObject(goo.transform, "ChangePosition");
-
-                if (targets.Length <= 1)
-                    return;
-
-                // multi editing
-                for (int i = 0; i < targets.Length; i++)
-                {
-                    Goo targetGoo = targets[i] as Goo;
-
-                    Vector3 localPosition = targetGoo.RectTransform.localPosition;
-                    localPosition.z = eventData.newValue;
-
-                    targetGoo.RectTransform.localPosition = localPosition;
-                }
-            });
-
-
-            // rotation
-            Vector3Field vector3FieldRotation = root.Q<Vector3Field>("RotationVector3Field");
-
-            vector3FieldRotation.value = TransformUtils.GetInspectorRotation(goo.transform);
-            vector3FieldRotation.BindProperty(serializedObjectRectTransform.FindProperty("m_LocalEulerAnglesHint"));
-            vector3FieldRotation.RegisterValueChangedCallback(eventData =>
-            {
-                Undo.RecordObject(goo.transform, "ChangeRotation");
-
-                if (targets.Length <= 1)
-                {
-                    TransformUtils.SetInspectorRotation(goo.transform, eventData.newValue);
-                    return;
-                }
-
-                // multi editing
-                bool x = eventData.previousValue.x != eventData.newValue.x;
-                bool y = eventData.previousValue.y != eventData.newValue.y;
-                bool z = eventData.previousValue.z != eventData.newValue.z;
-
-                for (int i = 0; i < targets.Length; i++)
-                {
-                    Goo targetGoo = targets[i] as Goo;
-                    Vector3 rotation = TransformUtils.GetInspectorRotation(targetGoo.RectTransform);
-
-                    if (x) rotation.x = eventData.newValue.x;
-                    if (y) rotation.y = eventData.newValue.y;
-                    if (z) rotation.z = eventData.newValue.z;
-
-                    TransformUtils.SetInspectorRotation(targetGoo.RectTransform, rotation);
-                }
-            });
-
-            // scale
-            Button buttonScaleChain = root.Q<Button>("ButtonScaleChain");
-            VisualElement visualElementChainIcon = buttonScaleChain.Q<VisualElement>("VisualElement");
-
-            if (TransformUtils.GetConstrainProportions(goo.RectTransform))
-            {
-                visualElementChainIcon.RemoveFromClassList(CHAIN_DISABLED);
-                visualElementChainIcon.AddToClassList(CHAIN_ENABLED);
-            }
-
-            buttonScaleChain.clicked += () =>
-            {
-                Transform[] transforms = new Transform[targets.Length];
-                for (int i = 0; i < targets.Length; i++)
-                    transforms[i] = (targets[i] as Goo).transform;
-
-                if (visualElementChainIcon.ClassListContains(CHAIN_ENABLED))
-                {
-                    visualElementChainIcon.RemoveFromClassList(CHAIN_ENABLED);
-                    visualElementChainIcon.AddToClassList(CHAIN_DISABLED);
-
-                    TransformUtils.SetConstrainProportions(transforms, false);
-                    return;
-                }
-
-                visualElementChainIcon.RemoveFromClassList(CHAIN_DISABLED);
-                visualElementChainIcon.AddToClassList(CHAIN_ENABLED);
-
-                TransformUtils.SetConstrainProportions(transforms, true);
-
-                _ratioXY = goo.RectTransform.localScale.y != 0 ? goo.RectTransform.localScale.x / goo.RectTransform.localScale.y : goo.RectTransform.localScale.x;
-                _ratioXZ = goo.RectTransform.localScale.z != 0 ? goo.RectTransform.localScale.x / goo.RectTransform.localScale.z : goo.RectTransform.localScale.x;
-
-                _ratioYX = goo.RectTransform.localScale.x != 0 ? goo.RectTransform.localScale.y / goo.RectTransform.localScale.x : goo.RectTransform.localScale.y;
-                _ratioYZ = goo.RectTransform.localScale.z != 0 ? goo.RectTransform.localScale.y / goo.RectTransform.localScale.z : goo.RectTransform.localScale.y;
-
-                _ratioZX = goo.RectTransform.localScale.x != 0 ? goo.RectTransform.localScale.z / goo.RectTransform.localScale.x : goo.RectTransform.localScale.z;
-                _ratioZY = goo.RectTransform.localScale.y != 0 ? goo.RectTransform.localScale.z / goo.RectTransform.localScale.y : goo.RectTransform.localScale.z;
-            };
-
-            Vector3Field vector3FieldScale = root.Q<Vector3Field>("ScaleVector3Field");
-            vector3FieldScale.BindProperty(serializedObjectRectTransform.FindProperty("m_LocalScale"));
-            vector3FieldScale.RegisterValueChangedCallback(eventData =>
-            {
-                Undo.RecordObject(goo.transform, "ChangeScale");
-
-                // multi editing
-                bool x = eventData.previousValue.x != eventData.newValue.x;
-                bool y = eventData.previousValue.y != eventData.newValue.y;
-                bool z = eventData.previousValue.z != eventData.newValue.z;
-
-                for (int i = 0; i < targets.Length; i++)
-                {
-                    Goo targetGoo = targets[i] as Goo;
-                    Vector3 localScale = targetGoo.RectTransform.localScale;
-
-                    void ScaleX()
-                    {
-                        localScale.x = eventData.newValue.x;
-
-                        if (visualElementChainIcon.ClassListContains(CHAIN_DISABLED))
-                            return;
-
-                        localScale.y = localScale.x * _ratioYX;
-                        localScale.z = localScale.x * _ratioZX;
-                    }
-
-                    void ScaleY()
-                    {
-                        localScale.y = eventData.newValue.y;
-
-                        if (visualElementChainIcon.ClassListContains(CHAIN_DISABLED))
-                            return;
-
-                        localScale.x = localScale.y * _ratioXY;
-                        localScale.z = localScale.y * _ratioZY;
-                    }
-
-                    void ScaleZ()
-                    {
-                        localScale.z = eventData.newValue.z;
-
-                        if (visualElementChainIcon.ClassListContains(CHAIN_DISABLED))
-                            return;
-
-                        localScale.x = localScale.z * _ratioXZ;
-                        localScale.y = localScale.z * _ratioYZ;
-                    }
-
-                    if (x) ScaleX();
-                    if (y) ScaleY();
-                    if (z) ScaleZ();
-
-                    targetGoo.RectTransform.localScale = localScale;
-                }
-            });
         }
 
         private void CreateInspectorPivot(Goo goo, VisualElement root)
