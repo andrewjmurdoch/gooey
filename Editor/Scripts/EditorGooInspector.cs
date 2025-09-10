@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
@@ -26,13 +27,13 @@ namespace Gooey
             public FloatField FloatField;
             public FieldMouseDragger<float> FieldMouseDragger;
 
-            public FloatFieldDraggable(Goo goo, FloatField floatField, Label label)
+            public FloatFieldDraggable(FloatField floatField, Label label, Action<float> callback)
             {
                 Label = label;
                 FloatField = floatField;
                 FloatField.RegisterValueChangedCallback((ChangeEvent<float> changeEvent) =>
                 {
-                    goo.Dirty = true;
+                    callback?.Invoke(changeEvent.newValue);
                 });
 
                 FieldMouseDragger = new FieldMouseDragger<float>(FloatField);
@@ -166,34 +167,32 @@ namespace Gooey
 
         private VisualElement CreateInspector()
         {
-            Goo goo = target as Goo;
             VisualElement root = new VisualElement();
 
             VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
             inspectorDefault.CloneTree(root);
 
-            //CreateInspectorFoldout(root, "Transform"   , goo.Inspector.FoldoutTransform   , () => {  goo.Inspector.FoldoutTransform    = ! goo.Inspector.FoldoutTransform;   });
-            CreateInspectorFoldout(root, "Pivot"       , goo.Inspector.FoldoutPivot       , () => {  goo.Inspector.FoldoutPivot        = ! goo.Inspector.FoldoutPivot;       });
-            CreateInspectorFoldout(root, "Position"    , goo.Inspector.FoldoutPosition    , () => {  goo.Inspector.FoldoutPosition     = ! goo.Inspector.FoldoutPosition;    });
-            CreateInspectorFoldout(root, "Size"        , goo.Inspector.FoldoutSize        , () => {  goo.Inspector.FoldoutSize         = ! goo.Inspector.FoldoutSize;        });
-            CreateInspectorFoldout(root, "SizeMatching", goo.Inspector.FoldoutSizeMatching, () => {  goo.Inspector.FoldoutSizeMatching = ! goo.Inspector.FoldoutSizeMatching;});
-            CreateInspectorFoldout(root, "Constraints" , goo.Inspector.FoldoutConstraints , () => {  goo.Inspector.FoldoutConstraints  = ! goo.Inspector.FoldoutConstraints; });
-            CreateInspectorFoldout(root, "Layout"      , goo.Inspector.FoldoutLayout      , () => {  goo.Inspector.FoldoutLayout       = ! goo.Inspector.FoldoutLayout;      });
+            CreateInspectorFoldout(root, "Pivot"       , _goo.Any(goo => goo.Inspector.FoldoutPivot       ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutPivot        = value; }); });
+            CreateInspectorFoldout(root, "Position"    , _goo.Any(goo => goo.Inspector.FoldoutPosition    ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutPosition     = value; }); });
+            CreateInspectorFoldout(root, "Size"        , _goo.Any(goo => goo.Inspector.FoldoutSize        ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutSize         = value; }); });
+            CreateInspectorFoldout(root, "SizeMatching", _goo.Any(goo => goo.Inspector.FoldoutSizeMatching), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutSizeMatching = value; }); });
+            CreateInspectorFoldout(root, "Constraints" , _goo.Any(goo => goo.Inspector.FoldoutConstraints ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutConstraints  = value; }); });
+            CreateInspectorFoldout(root, "Layout"      , _goo.Any(goo => goo.Inspector.FoldoutLayout      ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutLayout       = value; }); });
 
             //CreateDefaultInspectorFoldout     (root);
             //CreateInspectorTransform          (goo, root);
-            CreateInspectorPivot              (goo, root);
-            CreateInspectorPositionAlignment  (goo, root);
-            CreateInspectorPosition           (goo, root);
-            CreateInspectorPositionConstraints(goo, root);
-            CreateInspectorSizeType           (goo, root);
-            CreateInspectorSize               (goo, root);
-            CreateInspectorSizeConstraints    (goo, root);
-            CreateInspectorSizeMatching       (goo, root);
-            CreateInspectorLayoutType         (goo, root);
-            CreateInspectorLayoutAlignment    (goo, root);
-            CreateInspectorLayoutPadding      (goo, root);
-            CreateInspectorLayoutMode         (goo, root);
+            CreateInspectorPivot              (_goo[0], root);
+            CreateInspectorPositionAlignment  (_goo[0], root);
+            CreateInspectorPosition           (_goo[0], root);
+            CreateInspectorPositionConstraints(_goo[0], root);
+            CreateInspectorSizeType           (_goo[0], root);
+            CreateInspectorSize               (_goo[0], root);
+            CreateInspectorSizeConstraints    (_goo[0], root);
+            CreateInspectorSizeMatching       (_goo[0], root);
+            CreateInspectorLayoutType         (_goo[0], root);
+            CreateInspectorLayoutAlignment    (_goo[0], root);
+            CreateInspectorLayoutPadding      (_goo[0], root);
+            CreateInspectorLayoutMode         (_goo[0], root);
 
             Validate();
 
@@ -202,27 +201,30 @@ namespace Gooey
 
         private VisualElement CreateInspectorParentless()
         {
-            Goo goo = target as Goo;
             VisualElement root = new VisualElement();
 
             VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooParentless.uxml");
-
             inspectorParentless.CloneTree(root);
 
             Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
             buttonAddChildGoo.clicked += () =>
             {
-                GameObject gameObjectChild = new GameObject("Goo");
-                gameObjectChild.transform.SetParent(goo.RectTransform);
+                Goo child = null;
+                for (int i = 0; i < _goo.Length; i++)
+                {
+                    GameObject gameObjectChild = new GameObject("Goo");
+                    gameObjectChild.transform.SetParent(_goo[i].RectTransform);
 
-                Goo child = gameObjectChild.AddComponent<Goo>();
-                child.RectTransform.localPosition = Vector3.zero;
-                child.RectTransform.localScale    = Vector3.one;
-                child.RectTransform.rotation      = goo.Rotation;
-                Selection.activeGameObject = gameObjectChild;
+                    child = gameObjectChild.AddComponent<Goo>();
+                    child.RectTransform.localPosition = Vector3.zero;
+                    child.RectTransform.localScale = Vector3.one;
+                    child.RectTransform.rotation = _goo[i].Rotation;
 
-                if (!Application.isPlaying)
-                    EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+                    if (!Application.isPlaying)
+                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+                }
+                if (child != null)
+                    Selection.activeGameObject = child.gameObject;
             };
 
             return root;
@@ -550,15 +552,6 @@ namespace Gooey
             goo.Root.Tick();
         }
 
-        private FieldMouseDragger<float> CreateFieldMouseDraggerFloat(Label label, FloatField floatField)
-        {
-            FieldMouseDragger<float> fieldMouseDragger = new FieldMouseDragger<float>(floatField);
-            fieldMouseDragger.SetDragZone(label);
-            label.AddToClassList(BaseField<float>.labelDraggerVariantUssClassName);
-
-            return fieldMouseDragger;
-        }
-
         private void CreateDefaultInspectorFoldout(VisualElement root)
         {
             Foldout foldoutDefaultInspector = new Foldout()
@@ -570,7 +563,7 @@ namespace Gooey
             root.Add(foldoutDefaultInspector);
         }
 
-        private void CreateInspectorFoldout(VisualElement root, string name, bool initial, Action callback)
+        private void CreateInspectorFoldout(VisualElement root, string name, bool initial, Action<bool> callback)
         {
             VisualElement visualElementContainerFoldout = root.Q<VisualElement>("ContainerFoldout" + name);
             Button buttonFoldout = root.Q<Button>("ButtonFoldout" + name);
@@ -602,14 +595,15 @@ namespace Gooey
 
             buttonFoldout.clicked += () =>
             {
-                callback?.Invoke();
                 if (visualElementContainerFoldout.style.display == DisplayStyle.Flex)
                 {
                     In();
+                    callback?.Invoke(false);
                     return;
                 }
 
                 Out();
+                callback?.Invoke(true);
             };
         }
 
@@ -1013,7 +1007,17 @@ namespace Gooey
 
         private void CreateInspectorSize(Goo goo, VisualElement root)
         {
-            _floatFieldDraggableSizeHorizontal = new FloatFieldDraggable(goo, root.Q<FloatField>("SizeHorizontalFloatField"), root.Q<Label>("SizeHorizontalLabel"));
+            _floatFieldDraggableSizeHorizontal = new FloatFieldDraggable(
+                root.Q<FloatField>("SizeHorizontalFloatField"), 
+                root.Q<Label>     ("SizeHorizontalLabel"     ), 
+                (float value) =>
+                {
+                    for (int i = 0; i < _goo.Length; i++)
+                    {
+                        _goo[i].SizeHorizontalValue.Float = value;
+                        _goo[i].Dirty = true;
+                    }
+                });
             _floatFieldDraggableSizeVertical   = new FloatFieldDraggable(goo, root.Q<FloatField>("SizeVerticalFloatField"  ), root.Q<Label>("SizeVerticalLabel"  ));
 
             _buttonSizeHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeSizeHorizontalValue"     );
