@@ -14,7 +14,6 @@ namespace Gooey
 
         public void OnEnable()
         {
-            Debug.Log("Now!");
             EditorApplication.update += Tick;
 
             List<Goo> goo = new List<Goo>();
