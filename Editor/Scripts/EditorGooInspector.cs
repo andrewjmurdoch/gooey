@@ -659,12 +659,10 @@ namespace Gooey
             bool alignmentHorizontalLeft   = _goo.All(goo => goo.PositionHorizontalAlignment == AlignmentHorizontal.LEFT  );
             bool alignmentHorizontalCentre = _goo.All(goo => goo.PositionHorizontalAlignment == AlignmentHorizontal.CENTRE);
             bool alignmentHorizontalRight  = _goo.All(goo => goo.PositionHorizontalAlignment == AlignmentHorizontal.RIGHT );
-            if (alignmentHorizontalLeft)
-                _buttonPositionAlignmentHorizontalLeft  .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentHorizontalCentre)
-                _buttonPositionAlignmentHorizontalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentHorizontalRight)
-                _buttonPositionAlignmentHorizontalRight .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (alignmentHorizontalLeft  ) _buttonPositionAlignmentHorizontalLeft  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentHorizontalCentre) _buttonPositionAlignmentHorizontalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentHorizontalRight ) _buttonPositionAlignmentHorizontalRight .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonPositionAlignmentHorizontalLeft.clicked += () =>
             {
@@ -673,9 +671,8 @@ namespace Gooey
                 _buttonPositionAlignmentHorizontalRight .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
-                }
+
                 Validate();
             };
 
@@ -686,9 +683,8 @@ namespace Gooey
                 _buttonPositionAlignmentHorizontalRight .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                }
+
                 Validate();
             };
 
@@ -699,9 +695,8 @@ namespace Gooey
                 _buttonPositionAlignmentHorizontalCentre.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                }
+
                 Validate();
             };
 
@@ -712,12 +707,10 @@ namespace Gooey
             bool alignmentVerticalTop    = _goo.All(goo => goo.PositionVerticalAlignment == AlignmentVertical.TOP   );
             bool alignmentVerticalCentre = _goo.All(goo => goo.PositionVerticalAlignment == AlignmentVertical.CENTRE);
             bool alignmentVerticalBottom = _goo.All(goo => goo.PositionVerticalAlignment == AlignmentVertical.BOTTOM);
-            if (alignmentVerticalTop)
-                _buttonPositionAlignmentVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentVerticalCentre)
-                _buttonPositionAlignmentVerticalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentVerticalBottom)
-                _buttonPositionAlignmentVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (alignmentVerticalTop   ) _buttonPositionAlignmentVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentVerticalCentre) _buttonPositionAlignmentVerticalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentVerticalBottom) _buttonPositionAlignmentVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonPositionAlignmentVerticalTop.clicked += () =>
             {
@@ -726,9 +719,8 @@ namespace Gooey
                 _buttonPositionAlignmentVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionVerticalAlignment = AlignmentVertical.TOP;
-                }
+
                 Validate();
             };
 
@@ -739,9 +731,8 @@ namespace Gooey
                 _buttonPositionAlignmentVerticalBottom.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                }
+
                 Validate();
             };
 
@@ -752,9 +743,8 @@ namespace Gooey
                 _buttonPositionAlignmentVerticalCentre.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
 
                 for (int i = 0; i < _goo.Length; i++)
-                {
                     _goo[i].PositionVerticalAlignment = AlignmentVertical.BOTTOM;
-                }
+
                 Validate();
             };
         }
@@ -767,15 +757,16 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].PositionHorizontalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
+
             _floatFieldDraggablePositionVertical = new FloatFieldDraggable(
                 root.Q<FloatField>("PositionVerticalFloatField"),
                 root.Q<Label>     ("PositionVerticalLabel"),
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].PositionVerticalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
 
             _buttonPositionHorizontalTypeValue      = root.Q<Button>("ButtonValueTypePositionHorizontalValue"     );
@@ -783,10 +774,9 @@ namespace Gooey
 
             bool valueTypeValue      = _goo.All(goo => goo.PositionHorizontalValue.Type == ValueType.VALUE);
             bool valueTypePercentage = _goo.All(goo => goo.PositionHorizontalValue.Type == ValueType.PERCENTAGE);
-            if (valueTypeValue)
-                _buttonPositionHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonPositionHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonPositionHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonPositionHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonPositionHorizontalTypeValue.clicked += () =>
             {
@@ -795,12 +785,14 @@ namespace Gooey
 
                 for (int i = 0; i < _goo.Length; i++)
                 {
-                    if (    _goo[i].PositionHorizontalValue.Type == ValueType.VALUE 
-                        || !_goo[i].GetReferencePositionHorizontal(out Goo reference))
+                    Goo goo = _goo[i];
+
+                    if (    goo.PositionHorizontalValue.Type == ValueType.VALUE 
+                        || !goo.GetReferencePositionHorizontal(out Goo reference))
                         continue;
                     
-                    _goo[i].PositionHorizontalValue.Type = ValueType.VALUE;
-                    _goo[i].PositionHorizontalValue.Float = (_goo[i].PositionHorizontalValue.Float / 100f) * reference.RectTransform.rect.width;
+                    goo.PositionHorizontalValue.Type = ValueType.VALUE;
+                    goo.PositionHorizontalValue.Float = (goo.PositionHorizontalValue.Float / 100f) * reference.RectTransform.rect.width;
                 }
                 Validate();
             };
@@ -812,12 +804,14 @@ namespace Gooey
 
                 for (int i = 0; i < _goo.Length; i++)
                 {
-                    if (    _goo[i].PositionHorizontalValue.Type == ValueType.PERCENTAGE
-                        || !_goo[i].GetReferencePositionHorizontal(out Goo reference))
+                    Goo goo = _goo[i];
+
+                    if (    goo.PositionHorizontalValue.Type == ValueType.PERCENTAGE
+                        || !goo.GetReferencePositionHorizontal(out Goo reference))
                         return;
 
-                    _goo[i].PositionHorizontalValue.Type = ValueType.PERCENTAGE;
-                    _goo[i].PositionHorizontalValue.Float = (_goo[i].PositionHorizontalValue.Float / reference.RectTransform.rect.width) * 100f;
+                    goo.PositionHorizontalValue.Type = ValueType.PERCENTAGE;
+                    goo.PositionHorizontalValue.Float = (goo.PositionHorizontalValue.Float / reference.RectTransform.rect.width) * 100f;
                 }
                 Validate();
             };
@@ -827,10 +821,9 @@ namespace Gooey
 
             valueTypeValue      = _goo.All(goo => goo.PositionVerticalValue.Type == ValueType.VALUE);
             valueTypePercentage = _goo.All(goo => goo.PositionVerticalValue.Type == ValueType.PERCENTAGE);
-            if (valueTypeValue)
-                _buttonPositionVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonPositionVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonPositionVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonPositionVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonPositionVerticalTypeValue.clicked += () =>
             {
@@ -839,12 +832,14 @@ namespace Gooey
 
                 for (int i = 0; i < _goo.Length; i++)
                 {
-                    if (    _goo[i].PositionVerticalValue.Type == ValueType.VALUE
-                        || !_goo[i].GetReferencePositionVertical(out Goo reference))
+                    Goo goo = _goo[i];
+
+                    if (    goo.PositionVerticalValue.Type == ValueType.VALUE
+                        || !goo.GetReferencePositionVertical(out Goo reference))
                         return;
 
-                    _goo[i].PositionVerticalValue.Type = ValueType.VALUE;
-                    _goo[i].PositionVerticalValue.Float = (_goo[i].PositionVerticalValue.Float / 100f) * reference.RectTransform.rect.height;
+                    goo.PositionVerticalValue.Type = ValueType.VALUE;
+                    goo.PositionVerticalValue.Float = (goo.PositionVerticalValue.Float / 100f) * reference.RectTransform.rect.height;
                 }
                 Validate();
             };
@@ -856,12 +851,14 @@ namespace Gooey
 
                 for (int i = 0; i < _goo.Length; i++)
                 {
-                    if (    _goo[i].PositionVerticalValue.Type == ValueType.PERCENTAGE
-                        || !_goo[i].GetReferencePositionVertical(out Goo reference))
+                    Goo goo = _goo[i];
+
+                    if (    goo.PositionVerticalValue.Type == ValueType.PERCENTAGE
+                        || !goo.GetReferencePositionVertical(out Goo reference))
                         return;
 
-                    _goo[i].PositionVerticalValue.Type = ValueType.PERCENTAGE;
-                    _goo[i].PositionVerticalValue.Float = (_goo[i].PositionVerticalValue.Float / reference.RectTransform.rect.height) * 100f;
+                    goo.PositionVerticalValue.Type = ValueType.PERCENTAGE;
+                    goo.PositionVerticalValue.Float = (goo.PositionVerticalValue.Float / reference.RectTransform.rect.height) * 100f;
                 }
                 Validate();
             };
@@ -876,12 +873,10 @@ namespace Gooey
             bool positionConstraintHorizontalLeft  = _goo.All(goo => goo.PositionConstraintHorizontal == PositionConstraintHorizontal.LEFT );
             bool positionConstraintHorizontalBoth  = _goo.All(goo => goo.PositionConstraintHorizontal == PositionConstraintHorizontal.BOTH );
             bool positionConstraintHorizontalRight = _goo.All(goo => goo.PositionConstraintHorizontal == PositionConstraintHorizontal.RIGHT);
-            if (positionConstraintHorizontalLeft)
-                _buttonConstraintsPositionHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintHorizontalBoth)
-                _buttonConstraintsPositionHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintHorizontalRight)
-                _buttonConstraintsPositionHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (positionConstraintHorizontalLeft ) _buttonConstraintsPositionHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintHorizontalBoth ) _buttonConstraintsPositionHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintHorizontalRight) _buttonConstraintsPositionHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonConstraintsPositionHorizontalLeft.clicked += () =>
             {
@@ -959,12 +954,10 @@ namespace Gooey
             bool positionConstraintVerticalTop    = _goo.All(goo => goo.PositionConstraintVertical == PositionConstraintVertical.TOP   );
             bool positionConstraintVerticalBoth   = _goo.All(goo => goo.PositionConstraintVertical == PositionConstraintVertical.BOTH  );
             bool positionConstraintVerticalBottom = _goo.All(goo => goo.PositionConstraintVertical == PositionConstraintVertical.BOTTOM);
-            if (positionConstraintVerticalTop)
-                _buttonConstraintsPositionVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintVerticalBoth)
-                _buttonConstraintsPositionVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintVerticalBottom)
-                _buttonConstraintsPositionVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (positionConstraintVerticalTop   ) _buttonConstraintsPositionVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintVerticalBoth  ) _buttonConstraintsPositionVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintVerticalBottom) _buttonConstraintsPositionVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonConstraintsPositionVerticalTop.clicked += () =>
             {
@@ -1044,10 +1037,8 @@ namespace Gooey
             bool sizeHorizontalExpand = _goo.All(goo => goo.SizeHorizontal == Size.EXPAND);
             bool sizeHorizontalShrink = _goo.All(goo => goo.SizeHorizontal == Size.SHRINK);
 
-            if (sizeHorizontalExpand)
-                _buttonSizeTypeHorizontalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (sizeHorizontalShrink)
-                _buttonSizeTypeHorizontalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                 if (sizeHorizontalExpand) _buttonSizeTypeHorizontalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (sizeHorizontalShrink) _buttonSizeTypeHorizontalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonSizeTypeHorizontalExpand.clicked += () =>
             {
@@ -1077,10 +1068,8 @@ namespace Gooey
             bool sizeVerticalExpand = _goo.All(goo => goo.SizeVertical == Size.EXPAND);
             bool sizeVerticalShrink = _goo.All(goo => goo.SizeVertical == Size.SHRINK);
 
-            if (sizeVerticalExpand)
-                _buttonSizeTypeVerticalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (sizeVerticalShrink)
-                _buttonSizeTypeVerticalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                 if (sizeVerticalExpand) _buttonSizeTypeVerticalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (sizeVerticalShrink) _buttonSizeTypeVerticalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonSizeTypeVerticalExpand.clicked += () =>
             {
@@ -1113,7 +1102,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].SizeHorizontalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
             _floatFieldDraggableSizeVertical   = new FloatFieldDraggable(
                 root.Q<FloatField>("SizeVerticalFloatField"), 
@@ -1121,7 +1110,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].SizeVerticalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
 
             _buttonSizeHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeSizeHorizontalValue"     );
@@ -1131,12 +1120,10 @@ namespace Gooey
             bool valueTypeValue      = _goo.All(goo => goo.SizeHorizontalValue.Type == ValueType.VALUE     );
             bool valueTypePercentage = _goo.All(goo => goo.SizeHorizontalValue.Type == ValueType.PERCENTAGE);
             bool valueTypeDelta      = _goo.All(goo => goo.SizeHorizontalValue.Type == ValueType.DELTA     );
-            if (valueTypeValue)
-                _buttonSizeHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonSizeHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypeDelta)
-                _buttonSizeHorizontalTypeDelta     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonSizeHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonSizeHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypeDelta     ) _buttonSizeHorizontalTypeDelta     .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonSizeHorizontalTypeValue.clicked += () =>
             {
@@ -1217,12 +1204,10 @@ namespace Gooey
             valueTypeValue      = _goo.All(goo => goo.SizeVerticalValue.Type == ValueType.VALUE     );
             valueTypePercentage = _goo.All(goo => goo.SizeVerticalValue.Type == ValueType.PERCENTAGE);
             valueTypeDelta      = _goo.All(goo => goo.SizeVerticalValue.Type == ValueType.DELTA     );
-            if (valueTypeValue)
-                _buttonSizeVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonSizeVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypeDelta)
-                _buttonSizeVerticalTypeDelta     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonSizeVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonSizeVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypeDelta     ) _buttonSizeVerticalTypeDelta     .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonSizeVerticalTypeValue.clicked += () =>
             {
@@ -1301,10 +1286,9 @@ namespace Gooey
 
             bool sizeChainingHorizontal = _goo.All(goo => goo.SizeChaining == SizeChaining.HORIZONTAL);
             bool sizeChainingVertical   = _goo.All(goo => goo.SizeChaining == SizeChaining.VERTICAL  );
-            if (sizeChainingHorizontal)
-                _buttonSizeVerticalChain  .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (sizeChainingVertical)
-                _buttonSizeHorizontalChain.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (sizeChainingHorizontal) _buttonSizeVerticalChain  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (sizeChainingVertical  ) _buttonSizeHorizontalChain.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonSizeHorizontalChain.clicked += () =>
             {
@@ -1362,12 +1346,10 @@ namespace Gooey
             bool positionConstraintHorizontalLeft  = _goo.All(goo => goo.SizeConstraintHorizontal == SizeConstraintHorizontal.LEFT );
             bool positionConstraintHorizontalBoth  = _goo.All(goo => goo.SizeConstraintHorizontal == SizeConstraintHorizontal.BOTH );
             bool positionConstraintHorizontalRight = _goo.All(goo => goo.SizeConstraintHorizontal == SizeConstraintHorizontal.RIGHT);
-            if (positionConstraintHorizontalLeft)
-                _buttonConstraintsSizeHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintHorizontalBoth)
-                _buttonConstraintsSizeHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintHorizontalRight)
-                _buttonConstraintsSizeHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (positionConstraintHorizontalLeft ) _buttonConstraintsSizeHorizontalLeft .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintHorizontalBoth ) _buttonConstraintsSizeHorizontalBoth .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintHorizontalRight) _buttonConstraintsSizeHorizontalRight.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonConstraintsSizeHorizontalLeft.clicked += () =>
             {
@@ -1445,12 +1427,10 @@ namespace Gooey
             bool positionConstraintVerticalTop    = _goo.All(goo => goo.SizeConstraintVertical == SizeConstraintVertical.TOP   );
             bool positionConstraintVerticalBoth   = _goo.All(goo => goo.SizeConstraintVertical == SizeConstraintVertical.BOTH  );
             bool positionConstraintVerticalBottom = _goo.All(goo => goo.SizeConstraintVertical == SizeConstraintVertical.BOTTOM);
-            if (positionConstraintVerticalTop)
-                _buttonConstraintsSizeVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintVerticalBoth)
-                _buttonConstraintsSizeVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (positionConstraintVerticalBottom)
-                _buttonConstraintsSizeVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (positionConstraintVerticalTop   ) _buttonConstraintsSizeVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintVerticalBoth  ) _buttonConstraintsSizeVerticalBoth  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (positionConstraintVerticalBottom) _buttonConstraintsSizeVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonConstraintsSizeVerticalTop.clicked += () =>
             {
@@ -1788,10 +1768,8 @@ namespace Gooey
             bool sizeHorizontalExpand = _goo.All(goo => goo.LayoutHorizontal == Layout.EXPAND);
             bool sizeHorizontalShrink = _goo.All(goo => goo.LayoutHorizontal == Layout.SHRINK);
 
-            if (sizeHorizontalExpand)
-                _buttonLayoutTypeHorizontalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (sizeHorizontalShrink)
-                _buttonLayoutTypeHorizontalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                 if (sizeHorizontalExpand) _buttonLayoutTypeHorizontalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (sizeHorizontalShrink) _buttonLayoutTypeHorizontalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutTypeHorizontalExpand.clicked += () =>
             {
@@ -1821,10 +1799,8 @@ namespace Gooey
             bool sizeVerticalExpand = _goo.All(goo => goo.LayoutVertical == Layout.EXPAND);
             bool sizeVerticalShrink = _goo.All(goo => goo.LayoutVertical == Layout.SHRINK);
 
-            if (sizeVerticalExpand)
-                _buttonLayoutTypeVerticalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (sizeVerticalShrink)
-                _buttonLayoutTypeVerticalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                 if (sizeVerticalExpand) _buttonLayoutTypeVerticalExpand.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (sizeVerticalShrink) _buttonLayoutTypeVerticalShrink.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutTypeVerticalExpand.clicked += () =>
             {
@@ -1851,19 +1827,17 @@ namespace Gooey
 
         private void CreateInspectorLayoutAlignment(VisualElement root)
         {
-            _buttonLayoutAlignmentHorizontalLeft   = root.Q<Button>("ButtonAlignmentHorizontalLeft"  );
-            _buttonLayoutAlignmentHorizontalCentre = root.Q<Button>("ButtonAlignmentHorizontalCentre");
-            _buttonLayoutAlignmentHorizontalRight  = root.Q<Button>("ButtonAlignmentHorizontalRight" );
+            _buttonLayoutAlignmentHorizontalLeft   = root.Q<Button>("ButtonLayoutAlignmentHorizontalLeft"  );
+            _buttonLayoutAlignmentHorizontalCentre = root.Q<Button>("ButtonLayoutAlignmentHorizontalCentre");
+            _buttonLayoutAlignmentHorizontalRight  = root.Q<Button>("ButtonLayoutAlignmentHorizontalRight" );
 
             bool alignmentHorizontalLeft   = _goo.All(goo => goo.LayoutHorizontalAlignment == AlignmentHorizontal.LEFT  );
             bool alignmentHorizontalCentre = _goo.All(goo => goo.LayoutHorizontalAlignment == AlignmentHorizontal.CENTRE);
             bool alignmentHorizontalRight  = _goo.All(goo => goo.LayoutHorizontalAlignment == AlignmentHorizontal.RIGHT );
-            if (alignmentHorizontalLeft)
-                _buttonLayoutAlignmentHorizontalLeft  .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentHorizontalCentre)
-                _buttonLayoutAlignmentHorizontalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentHorizontalRight)
-                _buttonLayoutAlignmentHorizontalRight .AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (alignmentHorizontalLeft  ) _buttonLayoutAlignmentHorizontalLeft  .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentHorizontalCentre) _buttonLayoutAlignmentHorizontalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentHorizontalRight ) _buttonLayoutAlignmentHorizontalRight .AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutAlignmentHorizontalLeft.clicked += () =>
             {
@@ -1904,19 +1878,17 @@ namespace Gooey
                 Validate();
             };
 
-            _buttonLayoutAlignmentVerticalTop    = root.Q<Button>("ButtonAlignmentVerticalTop"   );
-            _buttonLayoutAlignmentVerticalCentre = root.Q<Button>("ButtonAlignmentVerticalCentre");
-            _buttonLayoutAlignmentVerticalBottom = root.Q<Button>("ButtonAlignmentVerticalBottom");
+            _buttonLayoutAlignmentVerticalTop    = root.Q<Button>("ButtonLayoutAlignmentVerticalTop"   );
+            _buttonLayoutAlignmentVerticalCentre = root.Q<Button>("ButtonLayoutAlignmentVerticalCentre");
+            _buttonLayoutAlignmentVerticalBottom = root.Q<Button>("ButtonLayoutAlignmentVerticalBottom");
 
             bool alignmentVerticalTop    = _goo.All(goo => goo.LayoutVerticalAlignment == AlignmentVertical.TOP   );
             bool alignmentVerticalCentre = _goo.All(goo => goo.LayoutVerticalAlignment == AlignmentVertical.CENTRE);
             bool alignmentVerticalBottom = _goo.All(goo => goo.LayoutVerticalAlignment == AlignmentVertical.BOTTOM);
-            if (alignmentVerticalTop)
-                _buttonLayoutAlignmentVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentVerticalCentre)
-                _buttonLayoutAlignmentVerticalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (alignmentVerticalBottom)
-                _buttonLayoutAlignmentVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (alignmentVerticalTop   ) _buttonLayoutAlignmentVerticalTop   .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentVerticalCentre) _buttonLayoutAlignmentVerticalCentre.AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (alignmentVerticalBottom) _buttonLayoutAlignmentVerticalBottom.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutAlignmentVerticalTop.clicked += () =>
             {
@@ -1966,7 +1938,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].LayoutHorizontalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
             _floatFieldDraggableLayoutPaddingVertical   = new FloatFieldDraggable(
                 root.Q<FloatField>("LayoutVerticalFloatField"), 
@@ -1974,7 +1946,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].LayoutVerticalValue.Float = value;
+                        _goo[i].Dirty = true;
                 });
 
             _buttonLayoutPaddingHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeLayoutHorizontalValue"     );
@@ -1982,10 +1954,9 @@ namespace Gooey
 
             bool valueTypeValue      = _goo.All(goo => goo.LayoutHorizontalValue.Type == ValueType.VALUE     );
             bool valueTypePercentage = _goo.All(goo => goo.LayoutHorizontalValue.Type == ValueType.PERCENTAGE);
-            if (valueTypeValue)
-                _buttonLayoutPaddingHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonLayoutPaddingHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonLayoutPaddingHorizontalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonLayoutPaddingHorizontalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutPaddingHorizontalTypeValue.clicked += () =>
             {
@@ -2054,10 +2025,9 @@ namespace Gooey
 
             valueTypeValue      = _goo.All(goo => goo.LayoutVerticalValue.Type == ValueType.VALUE     );
             valueTypePercentage = _goo.All(goo => goo.LayoutVerticalValue.Type == ValueType.PERCENTAGE);
-            if (valueTypeValue)
-                _buttonLayoutPaddingVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
-            else if (valueTypePercentage)
-                _buttonLayoutPaddingVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+                 if (valueTypeValue     ) _buttonLayoutPaddingVerticalTypeValue     .AddToClassList(TOGGLE_BUTTON_PRESSED);
+            else if (valueTypePercentage) _buttonLayoutPaddingVerticalTypePercentage.AddToClassList(TOGGLE_BUTTON_PRESSED);
 
             _buttonLayoutPaddingVerticalTypeValue.clicked += () =>
             {
