@@ -210,12 +210,13 @@ namespace Gooey
         {
             Validate();
 
-            RectTransform.localPosition   = Vector3.zero;
-            RectTransform.localScale      = Vector3.one;
+            RectTransform.localPosition    = Vector3.zero;
+            RectTransform.localRotation    = Quaternion.identity;
+            RectTransform.localScale       = Vector3.one;
 
-            _localPosition = RectTransform.localPosition;
-            _localScale    = RectTransform.localScale;
-            _rotation      = RectTransform.rotation;
+            _localPosition                 = RectTransform.localPosition;
+            _localScale                    = RectTransform.localScale;
+            _rotation                      = RectTransform.rotation;
 
             _positionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
             _positionHorizontalValue.Type  = ValueType.PERCENTAGE;
@@ -237,22 +238,22 @@ namespace Gooey
 
             if (_parent == null)
             {
-                RectTransform.anchorMin   = Vector3.zero;
-                RectTransform.anchorMax   = Vector3.zero;
-
                 _sizeHorizontalValue.Type  = ValueType.VALUE;
-                _sizeHorizontalValue.Float = 1920f;
+                _sizeHorizontalValue.Float = 1f;
 
                 _sizeVerticalValue.Type    = ValueType.VALUE;
-                _sizeVerticalValue.Float   = 1080f;
+                _sizeVerticalValue.Float   = 1f;
 
-                RectTransform.sizeDelta   = new Vector2(1920f, 1080f);
+                RectTransform.anchorMin    = Vector3.zero;
+                RectTransform.anchorMax    = Vector3.zero;
+                RectTransform.sizeDelta    = new Vector2(1f, 1f);
             }
         }
 
         public void Awake()
         {
             Validate();
+            Dirty = true;
         }
 
         public void OnTransformParentChanged()

@@ -209,22 +209,23 @@ namespace Gooey
             Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
             buttonAddChildGoo.clicked += () =>
             {
-                Goo child = null;
+                GameObject[] gameObjectChildren = new GameObject[_goo.Length];
                 for (int i = 0; i < _goo.Length; i++)
                 {
                     GameObject gameObjectChild = new GameObject("Goo");
                     gameObjectChild.transform.SetParent(_goo[i].RectTransform);
 
-                    child = gameObjectChild.AddComponent<Goo>();
+                    gameObjectChildren[i] = gameObjectChild;
+
+                    Goo child = gameObjectChild.AddComponent<Goo>();
                     child.RectTransform.localPosition = Vector3.zero;
                     child.RectTransform.localScale = Vector3.one;
                     child.RectTransform.rotation = _goo[i].Rotation;
-
-                    if (!Application.isPlaying)
-                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
                 }
-                if (child != null)
-                    Selection.activeGameObject = child.gameObject;
+                Selection.objects = gameObjectChildren;
+
+                if (!Application.isPlaying)
+                    EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             };
 
             return root;
