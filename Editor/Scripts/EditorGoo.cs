@@ -9,7 +9,7 @@ namespace Gooey
     [CustomEditor(typeof(Goo)), CanEditMultipleObjects]
     public partial class EditorGoo : Editor
     {
-        private Goo[] _goo = null;
+        private Goo[] _goo    = null;
         private Goo[] _parent = null;
 
         public void OnEnable()
