@@ -12,7 +12,7 @@ namespace Gooey
         private const float HANDLE_SCALE_ARROW  = 01.50f;
         private const float HANDLE_SCALE_CIRCLE = 07.00f;
 
-        private const float PADDING = 0.15f;
+        private const float PADDING = 0.1f;
 
         private List<List<Goo>> _groups = new List<List<Goo>>();
 

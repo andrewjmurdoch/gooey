@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.EditorTools;
 using UnityEngine;
@@ -8,30 +9,81 @@ namespace Gooey
     [EditorTool("Goo Size", typeof(Goo))]
     public class ToolGooSize: EditorTool
     {
-        private const float HANDLE_SCALE             = 07.00f;
-        private const float HANDLE_SCALE_PIVOT       = 18.00f;
+        private const float HANDLE_SCALE             = 10.00f;
         private const float HANDLE_SCALE_DOTTED_LINE = 04.00f;
+
+        private const float PADDING = 0.1f;
+
+        private List<List<Goo>> _groups = new List<List<Goo>>();
 
         public override GUIContent toolbarIcon => new GUIContent(Resources.Load<Texture>("goo_icon_size"), "Goo Size Tool");
 
         [MenuItem("Goo/Set Active Tool Goo Size #R", validate = false)]
         public static void SetActiveTool()
         {
-            if (Selection.transforms.Length != 1)
-                return;
-
-            if (!Selection.transforms[0].TryGetComponent(out Goo goo))
-                return;
-
             ToolManager.SetActiveTool(typeof(ToolGooSize));
         }
 
         public override void OnActivated()
         {
+            ValidateSelection();
+
+            Selection.selectionChanged -= ValidateSelection;
+            Selection.selectionChanged += ValidateSelection;
         }
 
         public override void OnWillBeDeactivated()
         {
+            Selection.selectionChanged -= ValidateSelection;
+        }
+
+        public void ValidateSelection()
+        {
+            List<Goo> goo = new List<Goo>();
+            for (int i = 0; i < Selection.gameObjects.Length; i++)
+            {
+                if (!Selection.gameObjects[i].TryGetComponent(out Goo selection))
+                    continue;
+                goo.Add(selection);
+            }
+
+            // remove all goo which have a parent selected, or no parents
+            List<int> indices = new List<int>();
+            for (int i = goo.Count - 1; i >= 0; i--)
+            {
+                if (goo[i].Parent != null && !goo.Contains(goo[i].Parent))
+                    continue;
+
+                indices.Add(i);
+            }
+            for (int i = 0; i < indices.Count; i++)
+                goo.RemoveAt(indices[i]);
+
+            // group based on reference up/right
+            List<Goo> gooToGroup = new List<Goo>(goo);
+            _groups = new List<List<Goo>>();
+            while (gooToGroup.Count > 0)
+            {
+                List<Goo> group = new List<Goo>();
+
+                gooToGroup[0].GetReferencePositionHorizontal(out Goo referenceHorizontal);
+                gooToGroup[0].GetReferencePositionVertical  (out Goo referenceVertical  );
+
+                for (int i = gooToGroup.Count - 1; i >= 0; i--)
+                {
+                    gooToGroup[i].GetReferencePositionHorizontal(out Goo otherReferenceHorizontal);
+                    gooToGroup[i].GetReferencePositionVertical  (out Goo otherReferenceVertical  );
+
+                    if (   otherReferenceHorizontal.Rightward != referenceHorizontal.Rightward
+                        || otherReferenceVertical  .Upward    != referenceVertical  .Upward)
+                        continue;
+
+                    group.Add(gooToGroup[i]);
+                    gooToGroup.RemoveAt(i);
+                }
+
+                _groups.Add(group);
+            }
         }
 
         public override void OnToolGUI(EditorWindow window)
@@ -62,28 +114,43 @@ namespace Gooey
                 ? goo.Left
                 : goo.Right
                 , HANDLE_SCALE_DOTTED_LINE);
+            
+            Vector3 position  = goo.PivotHorizontal > 0 ?  goo.Left      : goo.Right;
+            Vector3 direction = goo.PivotHorizontal > 0 ? -goo.Rightward : goo.Rightward;
 
             Handles.color = Handles.xAxisColor;
 
             EditorGUI.BeginChangeCheck();
 
-            Vector3 position = Handles.FreeMoveHandle(
-                goo.PivotHorizontal > 0
-                    ? goo.Left
-                    : goo.Right,
-                GetHandleSize(goo),
-                Vector3.zero,
-                Handles.CircleHandleCap);
+            int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
+
+            Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionRender,
+                0f);
+
+            Vector3 nextPosition = Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionLayout,
+                0f);
 
             if (!EditorGUI.EndChangeCheck())
                 return;
-            Undo.RecordObject(goo, "Changed Size");
+            Undo.RecordObject(goo, "Changed Goo Size");
 
-            HandleSizeChangeHorizontal(goo, position);
-            goo.Dirty = true;
+            Vector3 difference = nextPosition - position;
+            float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
+
+            HandleSizeChangeHorizontal(goo, change);
         }
 
-        private void HandleSizeChangeHorizontal(Goo goo, Vector3 position)
+        private void HandleSizeChangeHorizontal(Goo goo, float change)
         {
             if (!goo.GetReferenceSizeHorizontal(out Goo reference))
                 return;
@@ -92,55 +159,14 @@ namespace Gooey
             float r = reference.RectTransform.rect.width != 0 ? reference.RectTransform.rect.width : 1f;
             float s = goo.Scale.x  != 0 ? goo.Scale.x  : 1f;
 
-            void HandleSizeChangeHorizontalLeft()
+            switch (goo.SizeVerticalValue.Type)
             {
-                Vector3 difference = Quaternion.Inverse(goo.Rotation) * (position - goo.Left);
-                Vector3 projected = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(difference, reference.Forward), reference.Upward);
-
-                if (projected.normalized == reference.Leftward)
-                    projected = Vector3.zero;
-
-                float w = projected.magnitude;
-                float xv = w / s;
-                float xp = ((w / r) / s) * 100f;
-                float xd = xv - r;
-
-                switch (goo.SizeHorizontalValue.Type)
-                {
-                    case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = xp; break;
-                    case ValueType.VALUE     : goo.SizeHorizontalValue.Float = xv; break;
-                    case ValueType.DELTA     : goo.SizeHorizontalValue.Float = xd; break;
-                }
+                case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = ((goo.Width + (change / s)) / r) * 100f; break;
+                case ValueType.DELTA     : goo.SizeHorizontalValue.Float += change / s; break;
+                case ValueType.VALUE     : goo.SizeHorizontalValue.Float += change / s; break;
             }
 
-            void HandleSizeChangeHorizontalRight()
-            {
-                Handles.DrawDottedLine(goo.Centre, goo.Pivot, 4f);
-
-                Vector3 difference = Quaternion.Inverse(goo.Rotation) * (position - goo.Right);
-                Vector3 projected = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(difference, reference.Forward), reference.Upward);
-
-                if (projected.normalized == reference.Rightward)
-                    projected = Vector3.zero;
-
-                float w = projected.magnitude;
-                float xv = w / s;
-                float xp = ((w / r) / s) * 100f;
-                float xd = xv - r;
-
-                switch (goo.SizeHorizontalValue.Type)
-                {
-                    case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = xp; break;
-                    case ValueType.VALUE     : goo.SizeHorizontalValue.Float = xv; break;
-                    case ValueType.DELTA     : goo.SizeHorizontalValue.Float = xd; break;
-                }
-            }
-
-            switch (goo.PivotHorizontal)
-            {
-                case <= 0: HandleSizeChangeHorizontalLeft (); break;
-                case >  0: HandleSizeChangeHorizontalRight(); break;
-            }
+            goo.Dirty = true;
         }
 
         private void HandleSizeChangeVertical(Goo goo)
@@ -151,27 +177,42 @@ namespace Gooey
                 : goo.Top
                 , HANDLE_SCALE_DOTTED_LINE);
 
+            Vector3 position  = goo.PivotVertical > 0 ?  goo.Bottom : goo.Top;
+            Vector3 direction = goo.PivotVertical > 0 ? -goo.Upward : goo.Upward;
+
             Handles.color = Handles.yAxisColor;
 
             EditorGUI.BeginChangeCheck();
 
-            Vector3 position = Handles.FreeMoveHandle(
-                goo.PivotVertical > 0
-                    ? goo.Bottom
-                    : goo.Top,
-                GetHandleSize(goo),
-                Vector3.zero,
-                Handles.CircleHandleCap);
+            int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
+
+            Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionRender,
+                0f);
+
+            Vector3 nextPosition = Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionLayout,
+                0f);
 
             if (!EditorGUI.EndChangeCheck())
                 return;
-            Undo.RecordObject(goo, "Changed Size");
+            Undo.RecordObject(goo, "Changed Goo Size");
 
-            HandleSizeChangeVertical(goo, position);
-            goo.Dirty = true;
+            Vector3 difference = nextPosition - position;
+            float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
+
+            HandleSizeChangeVertical(goo, change);
         }
 
-        private void HandleSizeChangeVertical(Goo goo, Vector3 position)
+        private void HandleSizeChangeVertical(Goo goo, float change)
         {
             if (!goo.GetReferenceSizeVertical(out Goo reference))
                 return;
@@ -180,63 +221,14 @@ namespace Gooey
             float r = reference.RectTransform.rect.height != 0 ? reference.RectTransform.rect.height : 1f;
             float s = goo.Scale.y   != 0 ? goo.Scale.y   : 1f;
 
-            void HandleSizeChangeVerticalBottom()
+            switch (goo.SizeVerticalValue.Type)
             {
-                Vector3 difference = Quaternion.Inverse(goo.Rotation) * (position - goo.Bottom);
-                Vector3 projected = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(difference, reference.Forward), reference.Rightward);
-
-                if (projected.normalized == reference.Downward)
-                    projected = Vector3.zero;
-
-                float h = projected.magnitude;
-                float yv = h / s;
-                float yp = ((h / r) / s) * 100f;
-                float yd = yv - r;
-
-                switch (goo.SizeVerticalValue.Type)
-                {
-                    case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = yp; break;
-                    case ValueType.VALUE     : goo.SizeVerticalValue.Float = yv; break;
-                    case ValueType.DELTA     : goo.SizeVerticalValue.Float = yd; break;
-                }
+                case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = ((goo.Height + (change / s)) / r) * 100f; break;
+                case ValueType.DELTA     : goo.SizeVerticalValue.Float += change / s; break;
+                case ValueType.VALUE     : goo.SizeVerticalValue.Float += change / s; break;
             }
 
-            void HandleSizeChangeVerticalTop()
-            {
-                Vector3 difference = Quaternion.Inverse(goo.Rotation) * (position - goo.Top);
-                Vector3 projected = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(difference, reference.Forward), reference.Rightward);
-
-                if (projected.normalized == reference.Upward)
-                    projected = Vector3.zero;
-
-                float h = projected.magnitude;
-                float yv = h / s;
-                float yp = ((h / r) / s) * 100f;
-                float yd = yv - r;
-
-                switch (goo.SizeVerticalValue.Type)
-                {
-                    case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = yp; break;
-                    case ValueType.DELTA     : goo.SizeVerticalValue.Float = yd; break;
-                    case ValueType.VALUE     : goo.SizeVerticalValue.Float = yv; break;
-                }
-            }
-
-            switch (goo.PivotVertical)
-            {
-                case <= 0: HandleSizeChangeVerticalBottom(); break;
-                case >  0: HandleSizeChangeVerticalTop   (); break;
-            }
-        }
-
-        private float GetHandleSize(Goo goo)
-        {
-            return HandleUtility.GetHandleSize(goo.Centre) / HANDLE_SCALE;
-        }
-
-        private float GetHandleSizePivot(Goo goo)
-        {
-            return HandleUtility.GetHandleSize(goo.Centre) / HANDLE_SCALE_PIVOT;
+            goo.Dirty = true;
         }
     }
 }
