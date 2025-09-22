@@ -157,13 +157,15 @@ namespace Gooey
 
             // prevent NaN zero divisions
             float r = reference.RectTransform.rect.width != 0 ? reference.RectTransform.rect.width : 1f;
-            float s = goo.Scale.x  != 0 ? goo.Scale.x  : 1f;
+            float s = goo.Scale.x != 0 ? goo.Scale.x : 1f;
+            float d = change / s;
+            float m = -(reference.Width / reference.Scale.x);
 
-            switch (goo.SizeVerticalValue.Type)
+            switch (goo.SizeHorizontalValue.Type)
             {
-                case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = ((goo.Width + (change / s)) / r) * 100f; break;
-                case ValueType.DELTA     : goo.SizeHorizontalValue.Float += change / s; break;
-                case ValueType.VALUE     : goo.SizeHorizontalValue.Float += change / s; break;
+                case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = Mathf.Max(0f, goo.SizeHorizontalValue.Float + ((d / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeHorizontalValue.Float = Mathf.Max(0f, goo.SizeHorizontalValue.Float + d               ); break;   
+                case ValueType.DELTA     : goo.SizeHorizontalValue.Float = Mathf.Max(m , goo.SizeHorizontalValue.Float + d               ); break;
             }
 
             goo.Dirty = true;
@@ -219,13 +221,15 @@ namespace Gooey
 
             // prevent NaN zero divisions
             float r = reference.RectTransform.rect.height != 0 ? reference.RectTransform.rect.height : 1f;
-            float s = goo.Scale.y   != 0 ? goo.Scale.y   : 1f;
+            float s = goo.Scale.y != 0 ? goo.Scale.y : 1f;
+            float d = change / s;
+            float m = -(reference.Height / reference.Scale.y);
 
             switch (goo.SizeVerticalValue.Type)
             {
-                case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = ((goo.Height + (change / s)) / r) * 100f; break;
-                case ValueType.DELTA     : goo.SizeVerticalValue.Float += change / s; break;
-                case ValueType.VALUE     : goo.SizeVerticalValue.Float += change / s; break;
+                case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = Mathf.Max(0f, goo.SizeVerticalValue.Float + ((d / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeVerticalValue.Float = Mathf.Max(0f, goo.SizeVerticalValue.Float + d               ); break;
+                case ValueType.DELTA     : goo.SizeVerticalValue.Float = Mathf.Max(m , goo.SizeVerticalValue.Float + d); break;
             }
 
             goo.Dirty = true;
