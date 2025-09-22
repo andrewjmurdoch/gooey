@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.EditorTools;
 using UnityEngine;
@@ -88,35 +89,76 @@ namespace Gooey
 
         public override void OnToolGUI(EditorWindow window)
         {
-            Goo goo = target as Goo;
+            for (int i = 0; i < _groups.Count; i++)
+                HandleSizeChange(_groups[i]);
+        }
 
-            HandleSizeChange(goo);
+        private void HandleSizeChange(List<Goo> group)
+        {
+            if (group.Count <= 1)
+            {
+                HandleSizeChange(group[0]);
+                return;
+            }
+
+            if (!group[0].GetReferencePositionHorizontal(out Goo reference))
+                return;
+
+            Vector3 position = Vector3.zero;
+            for (int i = 0; i < group.Count; i++)
+                position += group[i].Centre;
+            position /= Mathf.Max(group.Count, 1);
+
+            Goo.Bounds bounds = DrawBoundsReference(reference, group, position);
+
+            Vector3 directionHorizontal = reference.Rightward;
+            Vector3 directionVertical   = reference.Upward;
+            Vector3 positionHorizontal  = position + (directionHorizontal * bounds.HorizontalMax) + (directionHorizontal * PADDING);
+            Vector3 positionVertical    = position + (directionVertical   * bounds.VerticalMax  ) + (directionVertical   * PADDING);
+
+            float rangeHorizontal = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
+            float rangeVertical   = Mathf.Abs(bounds.VerticalMax   - bounds.VerticalMin  );
+
+            Handles.color = Color.white;
+            Handles.DrawDottedLine(position, positionHorizontal, HANDLE_SCALE_DOTTED_LINE);
+            Handles.DrawDottedLine(position, positionVertical  , HANDLE_SCALE_DOTTED_LINE);
+
+            bool tick = false;
+            tick |= HandleSizeChangeHorizontal(group, positionHorizontal, directionHorizontal, rangeHorizontal);
+            tick |= HandleSizeChangeVertical  (group, positionVertical  , directionVertical  , rangeVertical);
+
+            if (!tick)
+                return;
+
+            for (int i = 0; i < group.Count; i++)
+                group[i].Root.Tick();
         }
 
         private void HandleSizeChange(Goo goo)
         {
-            if (goo.Parent == null)
+            if (!goo.GetReferencePositionHorizontal(out Goo reference))
                 return;
 
-            //Handles.color = Color.white;
-            //Handles.FreeMoveHandle(goo.Pivot, GetHandleSizePivot(goo), Vector3.zero, Handles.CircleHandleCap);
+            bool tick = false;
+            tick |= HandleSizeChangeHorizontal(goo);
+            tick |= HandleSizeChangeVertical(goo);
 
-            HandleSizeChangeVertical  (goo);
-            HandleSizeChangeHorizontal(goo);
+            if (!tick)
+                return;
 
             goo.Root.Tick();
         }
 
-        private void HandleSizeChangeHorizontal(Goo goo)
+        private bool HandleSizeChangeHorizontal(Goo goo)
         {
-            Handles.color = Color.white;
-            Handles.DrawDottedLine(goo.Centre, goo.PivotHorizontal > 0
-                ? goo.Left
-                : goo.Right
-                , HANDLE_SCALE_DOTTED_LINE);
-            
-            Vector3 position  = goo.PivotHorizontal > 0 ?  goo.Left      : goo.Right;
+            if (!goo.GetReferencePositionHorizontal(out Goo reference))
+                return false;
+
+            Vector3 position  = goo.PivotHorizontal > 0 ? goo.Left : goo.Right;
             Vector3 direction = goo.PivotHorizontal > 0 ? -goo.Rightward : goo.Rightward;
+
+            Handles.color = Color.white;
+            Handles.DrawDottedLine(goo.Centre, position, HANDLE_SCALE_DOTTED_LINE);
 
             Handles.color = Handles.xAxisColor;
 
@@ -141,16 +183,63 @@ namespace Gooey
                 0f);
 
             if (!EditorGUI.EndChangeCheck())
-                return;
+                return false;
+
+            goo.Dirty = true;
+
             Undo.RecordObject(goo, "Changed Goo Size");
 
             Vector3 difference = nextPosition - position;
             float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
-
             HandleSizeChangeHorizontal(goo, change);
+
+            return true;
         }
 
-        private void HandleSizeChangeHorizontal(Goo goo, float change)
+        private bool HandleSizeChangeHorizontal(List<Goo> group, Vector3 position, Vector3 direction, float range)
+        {
+            if (!group[0].GetReferencePositionHorizontal(out Goo reference))
+                return false;
+
+            Handles.color = Handles.xAxisColor;
+
+            EditorGUI.BeginChangeCheck();
+
+            int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
+
+            Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionRender,
+                0f);
+
+            Vector3 nextPosition = Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionLayout,
+                0f);
+
+            if (!EditorGUI.EndChangeCheck())
+                return false;
+
+            for (int i = 0; i < group.Count; i++)
+                group[i].Dirty = true;
+
+            Undo.RecordObjects(group.ToArray(), "Changed Goo Size");
+
+            Vector3 difference = nextPosition - position;
+            float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
+            for (int i = 0; i < group.Count; i++)
+                HandleSizeChangeHorizontal(group[i], change, range);
+
+            return true;
+        }
+
+        private void HandleSizeChangeHorizontal(Goo goo, float change, float range = 0)
         {
             if (!goo.GetReferenceSizeHorizontal(out Goo reference))
                 return;
@@ -160,6 +249,9 @@ namespace Gooey
             float s = goo.Scale.x != 0 ? goo.Scale.x : 1f;
             float d = change / s;
             float m = -(reference.Width / reference.Scale.x);
+
+            if (range > 0f)
+                change *= (goo.Width / range);
 
             switch (goo.SizeHorizontalValue.Type)
             {
@@ -171,23 +263,23 @@ namespace Gooey
             goo.Dirty = true;
         }
 
-        private void HandleSizeChangeVertical(Goo goo)
+        private bool HandleSizeChangeVertical(Goo goo)
         {
-            Handles.color = Color.white;
-            Handles.DrawDottedLine(goo.Centre, goo.PivotVertical > 0
-                ? goo.Bottom
-                : goo.Top
-                , HANDLE_SCALE_DOTTED_LINE);
+            if (!goo.GetReferencePositionVertical(out Goo reference))
+                return false;
 
-            Vector3 position  = goo.PivotVertical > 0 ?  goo.Bottom : goo.Top;
+            Vector3 position  = goo.PivotVertical > 0 ? goo.Bottom : goo.Top;
             Vector3 direction = goo.PivotVertical > 0 ? -goo.Upward : goo.Upward;
+
+            Handles.color = Color.white;
+            Handles.DrawDottedLine(goo.Centre, position, HANDLE_SCALE_DOTTED_LINE);
 
             Handles.color = Handles.yAxisColor;
 
             EditorGUI.BeginChangeCheck();
 
             int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
-            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout);
             Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, goo.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
 
             Handles.Slider(
@@ -205,16 +297,64 @@ namespace Gooey
                 0f);
 
             if (!EditorGUI.EndChangeCheck())
-                return;
+                return false;
+
+            goo.Dirty = true;
+
             Undo.RecordObject(goo, "Changed Goo Size");
 
             Vector3 difference = nextPosition - position;
             float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
-
             HandleSizeChangeVertical(goo, change);
+
+            return true;
         }
 
-        private void HandleSizeChangeVertical(Goo goo, float change)
+        private bool HandleSizeChangeVertical(List<Goo> group, Vector3 position, Vector3 direction, float range)
+        {
+            if (!group[0].GetReferencePositionVertical(out Goo reference))
+                return false;
+
+            Handles.color = Handles.yAxisColor;
+
+            EditorGUI.BeginChangeCheck();
+
+            int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
+
+            Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionRender,
+                0f);
+
+            Vector3 nextPosition = Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionLayout,
+                0f);
+
+            if (!EditorGUI.EndChangeCheck())
+                return false;
+
+            for (int i = 0; i < group.Count; i++)
+                group[i].Dirty = true;
+
+            Undo.RecordObjects(group.ToArray(), "Changed Goo Size");
+
+            Vector3 difference = nextPosition - position;
+            float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
+
+            for (int i = 0; i < group.Count; i++)
+                HandleSizeChangeVertical(group[i], change, range);
+
+            return true;
+        }
+
+        private void HandleSizeChangeVertical(Goo goo, float change, float range = 0)
         {
             if (!goo.GetReferenceSizeVertical(out Goo reference))
                 return;
@@ -225,6 +365,9 @@ namespace Gooey
             float d = change / s;
             float m = -(reference.Height / reference.Scale.y);
 
+            if (range > 0f)
+                change *= (goo.Height / range);
+
             switch (goo.SizeVerticalValue.Type)
             {
                 case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = Mathf.Max(0f, goo.SizeVerticalValue.Float + ((d / r) * 100f)); break;
@@ -233,6 +376,171 @@ namespace Gooey
             }
 
             goo.Dirty = true;
+        }
+    
+        private void DrawBoundsCamera(List<Goo> group, Vector3 position)
+        {
+            Camera camera = SceneView.currentDrawingSceneView.camera;
+            Vector3 forward   = camera.transform.forward;
+            Vector3 rightward = camera.transform.right;
+            Vector3 upward    = camera.transform.up;
+
+            List<Goo.Bounds> groupBounds = new List<Goo.Bounds>();
+            for (int i = 0; i < group.Count; i++)
+                groupBounds.Add(GetBounds(group[i], camera.transform.position, position, forward, rightward, upward));
+
+            Goo.Bounds bounds = groupBounds[0];
+            for (int i = 1; i < groupBounds.Count; i++)
+            {
+                bounds.HorizontalMin = Mathf.Min(bounds.HorizontalMin, groupBounds[i].HorizontalMin);
+                bounds.HorizontalMax = Mathf.Max(bounds.HorizontalMax, groupBounds[i].HorizontalMax);
+                bounds.VerticalMin   = Mathf.Min(bounds.VerticalMin  , groupBounds[i].VerticalMin);
+                bounds.VerticalMax   = Mathf.Max(bounds.VerticalMax  , groupBounds[i].VerticalMax);
+            }
+
+            Vector3 tl = (position + (rightward * bounds.HorizontalMin) - (rightward * PADDING) + (upward * bounds.VerticalMax) + (upward * PADDING));
+            Vector3 tr = (position + (rightward * bounds.HorizontalMax) + (rightward * PADDING) + (upward * bounds.VerticalMax) + (upward * PADDING));
+            Vector3 br = (position + (rightward * bounds.HorizontalMax) + (rightward * PADDING) + (upward * bounds.VerticalMin) - (upward * PADDING));
+            Vector3 bl = (position + (rightward * bounds.HorizontalMin) - (rightward * PADDING) + (upward * bounds.VerticalMin) - (upward * PADDING));
+
+            Handles.color = Color.yellow;
+            Handles.DrawLine(tl, tr, 0.35f);
+            Handles.DrawLine(tr, br, 0.35f);
+            Handles.DrawLine(br, bl, 0.35f);
+            Handles.DrawLine(bl, tl, 0.35f);
+        }
+
+        private Goo.Bounds DrawBoundsReference(Goo reference, List<Goo> group, Vector3 position)
+        {
+            List<Goo.Bounds> groupBounds = new List<Goo.Bounds>();
+            for (int i = 0; i < group.Count; i++)
+                groupBounds.Add(GetBounds(reference, group[i], position));
+
+            Goo.Bounds bounds = groupBounds[0];
+            for (int i = 1; i < groupBounds.Count; i++)
+            {
+                bounds.HorizontalMin = Mathf.Min(bounds.HorizontalMin, groupBounds[i].HorizontalMin);
+                bounds.HorizontalMax = Mathf.Max(bounds.HorizontalMax, groupBounds[i].HorizontalMax);
+                bounds.VerticalMin   = Mathf.Min(bounds.VerticalMin  , groupBounds[i].VerticalMin  );
+                bounds.VerticalMax   = Mathf.Max(bounds.VerticalMax  , groupBounds[i].VerticalMax  );
+            }
+
+            Vector3 tl = (position + (reference.Rightward * bounds.HorizontalMin) - (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMax) + (reference.Upward * PADDING));
+            Vector3 tr = (position + (reference.Rightward * bounds.HorizontalMax) + (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMax) + (reference.Upward * PADDING));
+            Vector3 br = (position + (reference.Rightward * bounds.HorizontalMax) + (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMin) - (reference.Upward * PADDING));
+            Vector3 bl = (position + (reference.Rightward * bounds.HorizontalMin) - (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMin) - (reference.Upward * PADDING));
+
+            Handles.color = Color.yellow;
+            Handles.DrawLine(tl, tr, 0.35f);
+            Handles.DrawLine(tr, br, 0.35f);
+            Handles.DrawLine(br, bl, 0.35f);
+            Handles.DrawLine(bl, tl, 0.35f);
+
+            return bounds;
+        }
+
+        public Goo.Bounds GetBounds(Goo goo, Vector3 cameraPosition, Vector3 position, Vector3 forward, Vector3 rightward, Vector3 upward)
+        {
+            Plane plane = new Plane(-forward, position);
+
+            Vector3 directionA = (goo.A - cameraPosition).normalized;
+            Vector3 directionB = (goo.B - cameraPosition).normalized;
+            Vector3 directionC = (goo.C - cameraPosition).normalized;
+            Vector3 directionD = (goo.D - cameraPosition).normalized;
+
+            Ray rayA = new Ray(cameraPosition, directionA);
+            Ray rayB = new Ray(cameraPosition, directionB);
+            Ray rayC = new Ray(cameraPosition, directionC);
+            Ray rayD = new Ray(cameraPosition, directionD);
+
+            plane.Raycast(rayA, out float distanceA);
+            plane.Raycast(rayB, out float distanceB);
+            plane.Raycast(rayC, out float distanceC);
+            plane.Raycast(rayD, out float distanceD);
+
+            Vector3 a = cameraPosition + (directionA * distanceA);
+            Vector3 b = cameraPosition + (directionB * distanceB);
+            Vector3 c = cameraPosition + (directionC * distanceC);
+            Vector3 d = cameraPosition + (directionD * distanceD);
+
+            // localize projected corners
+            Vector3 aL = Vector3.ProjectOnPlane(a - position, forward);
+            Vector3 bL = Vector3.ProjectOnPlane(b - position, forward);
+            Vector3 cL = Vector3.ProjectOnPlane(c - position, forward);
+            Vector3 dL = Vector3.ProjectOnPlane(d - position, forward);
+
+            float GetBound(Vector3 normal, Vector3 direction)
+            {
+                Vector3 aP = Vector3.ProjectOnPlane(aL, normal);
+                Vector3 bP = Vector3.ProjectOnPlane(bL, normal);
+                Vector3 cP = Vector3.ProjectOnPlane(cL, normal);
+                Vector3 dP = Vector3.ProjectOnPlane(dL, normal);
+
+                bool Directionward(Vector3 v) => (v).normalized == direction;
+
+                float max = -1f;
+                if (Directionward(aP)) max = Mathf.Max(max, aP.magnitude);
+                if (Directionward(bP)) max = Mathf.Max(max, bP.magnitude);
+                if (Directionward(cP)) max = Mathf.Max(max, cP.magnitude);
+                if (Directionward(dP)) max = Mathf.Max(max, dP.magnitude);
+
+                if (max < 0)
+                    return -Mathf.Min(aP.magnitude, bP.magnitude, cP.magnitude, dP.magnitude);
+
+                return max;
+            }
+
+            return new Goo.Bounds()
+            {
+                HorizontalMin = -GetBound(upward   , -rightward),
+                HorizontalMax =  GetBound(upward   ,  rightward),
+                VerticalMin   = -GetBound(rightward, -upward   ),
+                VerticalMax   =  GetBound(rightward,  upward   )
+            };
+        }
+
+        public Goo.Bounds GetBounds(Goo remote, Goo local, Vector3 position)
+        {
+            // get projected corners
+            Vector3 a = Vector3.ProjectOnPlane(local.A, remote.Forward);
+            Vector3 b = Vector3.ProjectOnPlane(local.B, remote.Forward);
+            Vector3 c = Vector3.ProjectOnPlane(local.C, remote.Forward);
+            Vector3 d = Vector3.ProjectOnPlane(local.D, remote.Forward);
+
+            // localize projected corners
+            Vector3 aL = Vector3.ProjectOnPlane(a - position, remote.Forward);
+            Vector3 bL = Vector3.ProjectOnPlane(b - position, remote.Forward);
+            Vector3 cL = Vector3.ProjectOnPlane(c - position, remote.Forward);
+            Vector3 dL = Vector3.ProjectOnPlane(d - position, remote.Forward);
+
+            float GetBound(Vector3 normal, Vector3 direction)
+            {
+                Vector3 aP = Vector3.ProjectOnPlane(aL, normal);
+                Vector3 bP = Vector3.ProjectOnPlane(bL, normal);
+                Vector3 cP = Vector3.ProjectOnPlane(cL, normal);
+                Vector3 dP = Vector3.ProjectOnPlane(dL, normal);
+
+                bool Directionward(Vector3 v) => (v).normalized == direction;
+
+                float max = -1f;
+                if (Directionward(aP)) max = Mathf.Max(max, aP.magnitude);
+                if (Directionward(bP)) max = Mathf.Max(max, bP.magnitude);
+                if (Directionward(cP)) max = Mathf.Max(max, cP.magnitude);
+                if (Directionward(dP)) max = Mathf.Max(max, dP.magnitude);
+
+                if (max < 0)
+                    return -Mathf.Min(aP.magnitude, bP.magnitude, cP.magnitude, dP.magnitude);
+
+                return max;
+            }
+
+            return new Goo.Bounds()
+            { 
+                HorizontalMin = -GetBound(remote.Upward   , remote.Leftward ),
+                HorizontalMax =  GetBound(remote.Upward   , remote.Rightward),
+                VerticalMin   = -GetBound(remote.Rightward, remote.Downward ),
+                VerticalMax   =  GetBound(remote.Rightward, remote.Upward   )
+            };
         }
     }
 }

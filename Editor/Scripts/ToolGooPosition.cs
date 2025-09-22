@@ -102,8 +102,8 @@ namespace Gooey
                 position += group[i].RectTransform.position;
             position /= Mathf.Max(group.Count, 1);
 
-            //DrawBoundsCamera(group, position);
-            DrawBoundsReference(reference, group, position);
+            if (group.Count > 1)
+                DrawBoundsReference(reference, group, position);
 
             bool tick = false;
             tick |= HandlePositionChangeHorizontal(group, position);
@@ -352,7 +352,6 @@ namespace Gooey
             return true;
         }
         
-
         private float GetHandleSizeArrow(Vector3 position)
         {
             return HandleUtility.GetHandleSize(position) / HANDLE_SCALE_ARROW;

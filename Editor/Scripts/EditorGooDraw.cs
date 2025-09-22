@@ -16,7 +16,8 @@ namespace Gooey
         public void Draw(Goo goo)
         {
             Handles.color = Color.white;
-            Handles.FreeMoveHandle(goo.Pivot, GetHandleSizePivot(goo), Vector3.zero, Handles.CircleHandleCap);
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CircleHandleCap(int.MinValue, goo.Pivot, goo.Rotation, HandleUtility.GetHandleSize(goo.Pivot) / HANDLE_SCALE_PIVOT, EventType.Repaint);
+            Handles.FreeMoveHandle(goo.Pivot, GetHandleSizePivot(goo), Vector3.zero, capFunctionRender);
 
             Handles.color = ColorChildren;
             DrawChildren(goo);

@@ -40,7 +40,8 @@ namespace Gooey
         public void OnSceneGUI()
         {
             Tick();
-            Draw(_goo[0]);
+            for (int i = 0; i < _goo.Length; i++)
+                Draw(_goo[i]);
         }
 
         private void Tick()
