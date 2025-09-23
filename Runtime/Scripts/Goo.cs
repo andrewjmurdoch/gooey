@@ -371,7 +371,7 @@ namespace Gooey
             if (_parent == null)
                 return;
 
-            _parent.Children.Add(this);
+            _parent.Children.Insert(RectTransform.GetSiblingIndex(), this);
             _parent.Dirty = true;
         }
 
