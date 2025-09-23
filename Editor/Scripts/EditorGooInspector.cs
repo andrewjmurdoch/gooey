@@ -13,8 +13,8 @@ namespace Gooey
 {
     public partial class EditorGoo : Editor
     {
-        private VisualElement _root = null;
-        private VisualElement _inspector = null;
+        private VisualElement _inspectorRoot       = null;
+        private VisualElement _inspector           = null;
         private VisualElement _inspectorParentless = null;
 
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
@@ -144,25 +144,25 @@ namespace Gooey
 
         public override VisualElement CreateInspectorGUI()
         {
-            _root = new VisualElement();
+            _inspectorRoot = new VisualElement();
 
             _inspectorParentless = CreateInspectorParentless();
             _inspector = CreateInspector();
 
-            _root.Add(_inspectorParentless);
-            _root.Add(_inspector);
+            _inspectorRoot.Add(_inspectorParentless);
+            _inspectorRoot.Add(_inspector);
 
-            for (int i = 0; i < _parent.Length; i++)
+            for (int i = 0; i < _parents.Length; i++)
             {
-                if (_parent[i] == null)
+                if (_parents[i] == null)
                     continue;
 
                 _inspector.style.display = DisplayStyle.Flex;
-                return _root;
+                return _inspectorRoot;
             }
 
             _inspector.style.display = DisplayStyle.None;
-            return _root;
+            return _inspectorRoot;
         }
 
         private VisualElement CreateInspector()
