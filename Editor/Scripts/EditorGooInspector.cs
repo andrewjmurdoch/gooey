@@ -488,12 +488,8 @@ namespace Gooey
                     _buttonLayoutModeVerticalPivot          .SetEnabled(false);
                 }
 
-
                 if (goo.Parent == null)
-                {
-                    goo.Root.Tick();
-                    return;
-                }
+                    continue;
 
                 if (goo.Parent.LayoutHorizontal == Layout.EXPAND)
                 {
@@ -522,7 +518,6 @@ namespace Gooey
                     _buttonSizeHorizontalChain              .SetEnabled(false);
                     _floatFieldDraggableSizeHorizontal      .Disable();
                 }
-
 
                 if (goo.Parent.LayoutVertical == Layout.EXPAND)
                 {
@@ -553,12 +548,8 @@ namespace Gooey
                 }
             }
 
-            List<Goo> roots = new List<Goo>();
-            for (int i = 0; i < _goo.Length; i++)
-                if (!roots.Contains(_goo[i].Root)) roots.Add(_goo[i].Root);
-
-            for (int i = 0; i < roots.Count; i++)
-                roots[i].Tick();
+            for (int i = 0; i < _roots.Length; i++)
+                _roots[i]?.Tick();
         }
 
         private void CreateDefaultInspectorFoldout(VisualElement root)

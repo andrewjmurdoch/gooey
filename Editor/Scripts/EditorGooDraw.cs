@@ -38,6 +38,9 @@ namespace Gooey
 
         private List<Drawn> GetDrawn(Goo root)
         {
+            if (root == null)
+                return new List<Drawn>();
+
             int minDepth = int.MaxValue, maxDepth = 0;
 
             void GetDepth(Goo goo, int depth)
