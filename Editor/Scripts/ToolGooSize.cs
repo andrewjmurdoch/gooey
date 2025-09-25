@@ -22,7 +22,14 @@ namespace Gooey
         [MenuItem("Goo/Set Active Tool Goo Size #R", validate = false)]
         public static void SetActiveTool()
         {
-            ToolManager.SetActiveTool(typeof(ToolGooSize));
+            for (int i = 0; i < Selection.gameObjects.Length; i++)
+            {
+                if (!Selection.gameObjects[i].TryGetComponent(out Goo goo))
+                    continue;
+
+                ToolManager.SetActiveTool(typeof(ToolGooSize));
+                return;
+            }
         }
 
         public override void OnActivated()
@@ -124,7 +131,7 @@ namespace Gooey
             Handles.DrawDottedLine(position, positionVertical  , HANDLE_SCALE_DOTTED_LINE);
 
             bool tick = false;
-            tick |= HandleSizeChangeHorizontal(group, positionHorizontal, directionHorizontal, rangeHorizontal);
+            tick |= HandleSizeChangeHorizontal(group, position, positionHorizontal, directionHorizontal, rangeHorizontal);
             tick |= HandleSizeChangeVertical  (group, positionVertical  , directionVertical  , rangeVertical);
 
             if (!tick)
@@ -196,7 +203,7 @@ namespace Gooey
             return true;
         }
 
-        private bool HandleSizeChangeHorizontal(List<Goo> group, Vector3 position, Vector3 direction, float range)
+        private bool HandleSizeChangeHorizontal(List<Goo> group, Vector3 centre, Vector3 position, Vector3 direction, float range)
         {
             if (!group[0].GetReferencePositionHorizontal(out Goo reference))
                 return false;
@@ -234,12 +241,44 @@ namespace Gooey
             Vector3 difference = nextPosition - position;
             float change = (difference.normalized == direction ? 1f : -1f) * difference.magnitude;
             for (int i = 0; i < group.Count; i++)
-                HandleSizeChangeHorizontal(group[i], change, range);
+                HandleSizeChangeHorizontal(group[i], change, centre, range);
 
             return true;
         }
 
-        private void HandleSizeChangeHorizontal(Goo goo, float change, float range = 0)
+        private void HandleSizeChangeHorizontal(Goo goo, float change, Vector3 centre, float range)
+        {
+            if (!goo.GetReferenceSizeHorizontal(out Goo reference))
+                return;
+
+            if (range == 0f) 
+                range = 1f;
+
+            if (change < 0 && Mathf.Abs(change) > range)
+                change = 0f;
+
+            goo.SizeHorizontalValue.Float = (goo.SizeHorizontalValue.Float / range) * Mathf.Max(0f, (range + change));
+
+            Vector3 difference = goo.Pivot - centre;
+            float direction = difference.normalized == goo.Rightward ? 1f : -1f;
+            float distanceBefore = difference.magnitude;
+            float distanceAfter  = (distanceBefore / range) * (range + change);
+
+            // prevent NaN zero divisions
+            float r = reference.RectTransform.rect.width != 0 ? reference.RectTransform.rect.width : 1f;
+            float s = goo.Scale.x != 0 ? goo.Scale.x : 1f;
+            float d = (direction * Mathf.Min(distanceBefore, distanceAfter - distanceBefore)) / s;
+
+            switch (goo.PositionHorizontalValue.Type)
+            {
+                case ValueType.PERCENTAGE: goo.PositionHorizontalValue.Float += ((d / r) * 100f); break;
+                case ValueType.VALUE     : goo.PositionHorizontalValue.Float += d               ; break;
+            }
+
+            goo.Dirty = true;
+        }
+
+        private void HandleSizeChangeHorizontal(Goo goo, float change)
         {
             if (!goo.GetReferenceSizeHorizontal(out Goo reference))
                 return;
@@ -249,9 +288,6 @@ namespace Gooey
             float s = goo.Scale.x != 0 ? goo.Scale.x : 1f;
             float d = change / s;
             float m = -(reference.Width / reference.Scale.x);
-
-            if (range > 0f)
-                change *= (goo.Width / range);
 
             switch (goo.SizeHorizontalValue.Type)
             {
