@@ -10,12 +10,59 @@ namespace Gooey
     [EditorTool("Goo Size", typeof(Goo))]
     public class ToolGooSize: EditorTool
     {
+        private struct Group
+        {
+            public List<Member> Members;
+            public Goo Reference;
+            public float Width;
+            public float Height;
+
+            public struct Member
+            {
+                public Goo Goo;
+                public float Width;
+                public float Height;
+                public float X;
+                public float Y;
+
+                public Member(Goo goo, float width, float height, float x, float y)
+                {
+                    Goo = goo;
+                    Width = width;
+                    Height = height;
+                    X = x;
+                    Y = y;
+                }
+            }
+
+            public Group(List<Goo> goo, Goo reference)
+            {
+                Reference = reference;
+
+                Vector3 position = Vector3.zero;
+                for (int i = 0; i < goo.Count; i++)
+                    position += goo[i].Centre;
+                position /= Mathf.Max(goo.Count, 1);
+
+                Members = new List<Member>();
+                for (int i = 0; i < goo.Count; i++)
+                    Members.Add(new Member(goo[i], goo[i].SizeHorizontalValue.Float, goo[i].SizeVerticalValue.Float, goo[i].PositionHorizontalValue.Float, goo[i].PositionVerticalValue.Float));
+                
+                Width  = 0f;
+                Height = 0f;
+
+                Goo.Bounds bounds = GetBounds(reference, this, position);
+                Width  = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
+                Height = Mathf.Abs(bounds.VerticalMax   - bounds.VerticalMin  );
+            }
+        }
+
         private const float HANDLE_SCALE             = 10.00f;
         private const float HANDLE_SCALE_DOTTED_LINE = 04.00f;
 
         private const float PADDING = 0.1f;
 
-        private List<List<Goo>> _groups = new List<List<Goo>>();
+        private List<Group> _groups = new List<Group>();
 
         public override GUIContent toolbarIcon => new GUIContent(Resources.Load<Texture>("goo_icon_size"), "Goo Size Tool");
 
@@ -69,18 +116,18 @@ namespace Gooey
 
             // group based on reference up/right
             List<Goo> gooToGroup = new List<Goo>(goo);
-            _groups = new List<List<Goo>>();
+            _groups = new List<Group>();
             while (gooToGroup.Count > 0)
             {
                 List<Goo> group = new List<Goo>();
 
-                gooToGroup[0].GetReferencePositionHorizontal(out Goo referenceHorizontal);
-                gooToGroup[0].GetReferencePositionVertical  (out Goo referenceVertical  );
+                gooToGroup[0].GetReferenceSizeHorizontal(out Goo referenceHorizontal);
+                gooToGroup[0].GetReferenceSizeVertical  (out Goo referenceVertical  );
 
                 for (int i = gooToGroup.Count - 1; i >= 0; i--)
                 {
-                    gooToGroup[i].GetReferencePositionHorizontal(out Goo otherReferenceHorizontal);
-                    gooToGroup[i].GetReferencePositionVertical  (out Goo otherReferenceVertical  );
+                    gooToGroup[i].GetReferenceSizeHorizontal(out Goo otherReferenceHorizontal);
+                    gooToGroup[i].GetReferenceSizeVertical  (out Goo otherReferenceVertical  );
 
                     if (   otherReferenceHorizontal.Rightward != referenceHorizontal.Rightward
                         || otherReferenceVertical  .Upward    != referenceVertical  .Upward)
@@ -90,7 +137,7 @@ namespace Gooey
                     gooToGroup.RemoveAt(i);
                 }
 
-                _groups.Add(group);
+                _groups.Add(new Group(group, referenceHorizontal));
             }
         }
 
@@ -100,6 +147,84 @@ namespace Gooey
                 HandleSizeChange(_groups[i]);
         }
 
+        private void HandleSizeChange(Group group)
+        {
+            if (group.Members.Count <= 1)
+            {
+                //HandleSizeChange(group.Members[0].Goo);
+                return;
+            }
+
+            Vector3 position = Vector3.zero;
+            for (int i = 0; i < group.Members.Count; i++)
+                position += group.Members[i].Goo.Centre;
+            position /= Mathf.Max(group.Members.Count, 1);
+
+            Goo.Bounds bounds = DrawBoundsReference(group.Reference, group, position);
+
+            Vector3 directionHorizontal = group.Reference.Rightward;
+            Vector3 directionVertical   = group.Reference.Upward;
+            Vector3 positionHorizontal  = position + (directionHorizontal * bounds.HorizontalMax) + (directionHorizontal * PADDING);
+            Vector3 positionVertical    = position + (directionVertical   * bounds.VerticalMax  ) + (directionVertical   * PADDING);
+
+            Handles.color = Color.white;
+            Handles.DrawDottedLine(position, positionHorizontal, HANDLE_SCALE_DOTTED_LINE);
+            Handles.DrawDottedLine(position, positionVertical  , HANDLE_SCALE_DOTTED_LINE);
+
+            bool tick = false;
+            tick |= HandleSizeChangeHorizontal(group, position, positionHorizontal, directionHorizontal);
+            //tick |= HandleSizeChangeVertical  (group, positionVertical  , directionVertical  , rangeVertical);
+
+            if (!tick)
+                return;
+
+            for (int i = 0; i < group.Members.Count; i++)
+                group.Members[i].Goo.Root.Tick();
+
+        }
+
+        private bool HandleSizeChangeHorizontal(Group group, Vector3 centre, Vector3 position, Vector3 direction)
+        {
+            Handles.color = Handles.xAxisColor;
+
+            EditorGUI.BeginChangeCheck();
+
+            int controlID = GUIUtility.GetControlID("SliderHash".GetHashCode(), FocusType.Passive);
+            Handles.CapFunction capFunctionLayout = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(controlID   , position, group.Reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Layout );
+            Handles.CapFunction capFunctionRender = (controlID, position, rotation, size, eventType) => Handles.CubeHandleCap(int.MinValue, position, group.Reference.Rotation, HandleUtility.GetHandleSize(position) / HANDLE_SCALE, EventType.Repaint);
+
+            Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionRender,
+                0f);
+
+            Vector3 nextPosition = Handles.Slider(
+                position,
+                direction,
+                HandleUtility.GetHandleSize(position) / HANDLE_SCALE,
+                capFunctionLayout,
+                0f);
+
+            if (!EditorGUI.EndChangeCheck())
+                return false;
+
+            for (int i = 0; i < group.Members.Count; i++)
+                group.Members[i].Goo.Dirty = true;
+
+            Undo.RecordObjects(group.Members.Select(member => member.Goo).ToArray(), "Changed Goo Size");
+
+            float width = ((nextPosition - (group.Reference.Rightward * PADDING)) - centre).magnitude * 2f;
+            for (int i = 0; i < group.Members.Count; i++)
+            {
+                group.Members[i].Goo.SizeHorizontalValue    .Float = (group.Members[i].Width / group.Width) * width;
+                group.Members[i].Goo.PositionHorizontalValue.Float = (group.Members[i].X     / group.Width) * width;
+            }
+            return true;
+        }
+
+        /*
         private void HandleSizeChange(List<Goo> group)
         {
             if (group.Count <= 1)
@@ -132,7 +257,7 @@ namespace Gooey
 
             bool tick = false;
             tick |= HandleSizeChangeHorizontal(group, position, positionHorizontal, directionHorizontal, rangeHorizontal);
-            tick |= HandleSizeChangeVertical  (group, positionVertical  , directionVertical  , rangeVertical);
+            //tick |= HandleSizeChangeVertical  (group, positionVertical  , directionVertical  , rangeVertical);
 
             if (!tick)
                 return;
@@ -148,7 +273,7 @@ namespace Gooey
 
             bool tick = false;
             tick |= HandleSizeChangeHorizontal(goo);
-            tick |= HandleSizeChangeVertical(goo);
+            //tick |= HandleSizeChangeVertical(goo);
 
             if (!tick)
                 return;
@@ -299,6 +424,8 @@ namespace Gooey
             goo.Dirty = true;
         }
 
+        */
+        /*
         private bool HandleSizeChangeVertical(Goo goo)
         {
             if (!goo.GetReferencePositionVertical(out Goo reference))
@@ -414,6 +541,7 @@ namespace Gooey
             goo.Dirty = true;
         }
     
+        */
         private void DrawBoundsCamera(List<Goo> group, Vector3 position)
         {
             Camera camera = SceneView.currentDrawingSceneView.camera;
@@ -446,20 +574,9 @@ namespace Gooey
             Handles.DrawLine(bl, tl, 0.35f);
         }
 
-        private Goo.Bounds DrawBoundsReference(Goo reference, List<Goo> group, Vector3 position)
+        private Goo.Bounds DrawBoundsReference(Goo reference, Group group, Vector3 position)
         {
-            List<Goo.Bounds> groupBounds = new List<Goo.Bounds>();
-            for (int i = 0; i < group.Count; i++)
-                groupBounds.Add(GetBounds(reference, group[i], position));
-
-            Goo.Bounds bounds = groupBounds[0];
-            for (int i = 1; i < groupBounds.Count; i++)
-            {
-                bounds.HorizontalMin = Mathf.Min(bounds.HorizontalMin, groupBounds[i].HorizontalMin);
-                bounds.HorizontalMax = Mathf.Max(bounds.HorizontalMax, groupBounds[i].HorizontalMax);
-                bounds.VerticalMin   = Mathf.Min(bounds.VerticalMin  , groupBounds[i].VerticalMin  );
-                bounds.VerticalMax   = Mathf.Max(bounds.VerticalMax  , groupBounds[i].VerticalMax  );
-            }
+            Goo.Bounds bounds = GetBounds(reference, group, position);
 
             Vector3 tl = (position + (reference.Rightward * bounds.HorizontalMin) - (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMax) + (reference.Upward * PADDING));
             Vector3 tr = (position + (reference.Rightward * bounds.HorizontalMax) + (reference.Rightward * PADDING) + (reference.Upward * bounds.VerticalMax) + (reference.Upward * PADDING));
@@ -475,7 +592,7 @@ namespace Gooey
             return bounds;
         }
 
-        public Goo.Bounds GetBounds(Goo goo, Vector3 cameraPosition, Vector3 position, Vector3 forward, Vector3 rightward, Vector3 upward)
+        private static Goo.Bounds GetBounds(Goo goo, Vector3 cameraPosition, Vector3 position, Vector3 forward, Vector3 rightward, Vector3 upward)
         {
             Plane plane = new Plane(-forward, position);
 
@@ -535,7 +652,25 @@ namespace Gooey
             };
         }
 
-        public Goo.Bounds GetBounds(Goo remote, Goo local, Vector3 position)
+        private static Goo.Bounds GetBounds(Goo reference, Group group, Vector3 position)
+        {
+            List<Goo.Bounds> groupBounds = new List<Goo.Bounds>();
+            for (int i = 0; i < group.Members.Count; i++)
+                groupBounds.Add(GetBounds(reference, group.Members[i].Goo, position));
+
+            Goo.Bounds bounds = groupBounds[0];
+            for (int i = 1; i < groupBounds.Count; i++)
+            {
+                bounds.HorizontalMin = Mathf.Min(bounds.HorizontalMin, groupBounds[i].HorizontalMin);
+                bounds.HorizontalMax = Mathf.Max(bounds.HorizontalMax, groupBounds[i].HorizontalMax);
+                bounds.VerticalMin   = Mathf.Min(bounds.VerticalMin  , groupBounds[i].VerticalMin  );
+                bounds.VerticalMax   = Mathf.Max(bounds.VerticalMax  , groupBounds[i].VerticalMax  );
+            }
+
+            return bounds;
+        }
+
+        private static Goo.Bounds GetBounds(Goo remote, Goo local, Vector3 position)
         {
             // get projected corners
             Vector3 a = Vector3.ProjectOnPlane(local.A, remote.Forward);
