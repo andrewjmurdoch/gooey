@@ -38,6 +38,7 @@ namespace Gooey
 
                 FieldMouseDragger = new FieldMouseDragger<float>(FloatField);
 
+
                 Disable();
                 Enable ();
             }
@@ -615,7 +616,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].PivotHorizontal = Mathf.Clamp(value, -1, 1);
+                        _goo[i].PivotHorizontal = Mathf.Clamp(_goo[i].PivotHorizontal, -1, 1);
                 });
 
             _floatFieldDraggablePivotVertical = new FloatFieldDraggable(
@@ -624,21 +625,21 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].PivotVertical = Mathf.Clamp(value, -1, 1);
+                        _goo[i].PivotVertical = Mathf.Clamp(_goo[i].PivotVertical, -1, 1);
                 });
 
             _sliderPivotHorizontal = root.Q<Slider>("PivotHorizontalSlider");
             _sliderPivotHorizontal.RegisterValueChangedCallback((ChangeEvent<float> changeEvent) =>
             {
                 for (int i = 0; i < _goo.Length; i++)
-                    _goo[i].PivotHorizontal = Mathf.Clamp(changeEvent.newValue, -1, 1);
+                    _goo[i].PivotHorizontal = Mathf.Clamp(_goo[i].PivotHorizontal, -1, 1);
             });
             
             _sliderPivotVertical   = root.Q<Slider>("PivotVerticalSlider"  );
             _sliderPivotVertical.RegisterValueChangedCallback((ChangeEvent<float> changeEvent) =>
             {
                 for (int i = 0; i < _goo.Length; i++)
-                    _goo[i].PivotVertical = Mathf.Clamp(changeEvent.newValue, -1, 1);
+                    _goo[i].PivotVertical = Mathf.Clamp(_goo[i].PivotVertical, -1, 1);
             });
         }
 

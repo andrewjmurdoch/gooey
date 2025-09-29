@@ -256,6 +256,19 @@ namespace Gooey
             Dirty = true;
         }
 
+        public void OnEnable()
+        {
+            Validate();
+            Dirty = true;
+
+            _parent?.OnTransformChildrenChanged();
+        }
+
+        public void OnDisable()
+        {
+            _parent?.OnTransformChildrenChanged();
+        }
+
         public void OnTransformParentChanged()
         {
             ValidateParent();
@@ -368,10 +381,10 @@ namespace Gooey
             }
 
             _parent = parent.GetComponent<Goo>();
-            if (_parent == null)
+            if (_parent == null || !isActiveAndEnabled)
                 return;
 
-            _parent.Children.Insert(RectTransform.GetSiblingIndex(), this);
+            _parent.ValidateChildren();
             _parent.Dirty = true;
         }
 
@@ -381,7 +394,9 @@ namespace Gooey
             for (int i = 0; i < RectTransform.childCount; i++)
             {
                 Transform child = RectTransform.GetChild(i);
-                if (!child.gameObject.activeInHierarchy || !child.TryGetComponent(out Goo childGoo))
+                if (   !child.gameObject.activeInHierarchy 
+                    || !child.TryGetComponent(out Goo childGoo) 
+                    || !childGoo.isActiveAndEnabled)
                     continue;
 
                 Children.Add(childGoo);
