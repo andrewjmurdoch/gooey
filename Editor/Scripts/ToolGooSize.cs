@@ -467,13 +467,18 @@ namespace Gooey
             float height = Vector2.Angle(difference.normalized, direction) < 90f
                 ? difference.magnitude + (d * difference.magnitude)
                 : 0f;
-            height = (group.Members[0].Height / group.Height) * height;
 
-            if (goo.SizeVerticalValue.Type == ValueType.DELTA)
-                height = height - reference.RectTransform.rect.height;
+            float r = reference.RectTransform.rect.height != 0 ? reference.RectTransform.rect.height : 1f;
+            float s = goo.Scale.y != 0 ? goo.Scale.y : 1f;
+            float h = height / s;
+            float m = -(reference.Height / reference.Scale.y);
 
-            goo.SizeVerticalValue.Float = height;
-
+            switch (goo.SizeVerticalValue.Type)
+            {
+                case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = Mathf.Max(0f, ((h / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeVerticalValue.Float = Mathf.Max(0f, h               ); break;
+                case ValueType.DELTA     : goo.SizeVerticalValue.Float = Mathf.Max(m    , h - r           ); break;
+            }
             return true;
         }
 
