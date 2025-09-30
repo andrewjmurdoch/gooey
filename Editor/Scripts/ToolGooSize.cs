@@ -333,18 +333,24 @@ namespace Gooey
             float x = 1f - Mathf.Abs(goo.PivotHorizontal);
             float d = (x / (2f - x));
 
-            Debug.DrawLine(origin, origin + difference, Color.green, Time.deltaTime);
-            Debug.DrawLine(origin, origin + ((-difference.normalized) * (d * difference.magnitude)), Color.magenta, Time.deltaTime);
+            //Debug.DrawLine(origin, origin + difference, Color.green, Time.deltaTime);
+            //Debug.DrawLine(origin, origin + ((-difference.normalized) * (d * difference.magnitude)), Color.magenta, Time.deltaTime);
 
             float width = Vector2.Angle(difference.normalized, direction) < 90f
                 ? difference.magnitude + (d * difference.magnitude)
                 : 0f;
-            width = (group.Members[0].Width / group.Width) * width;
 
-            if (goo.SizeHorizontalValue.Type == ValueType.DELTA)
-                width = width - reference.RectTransform.rect.width;
+            float r = reference.RectTransform.rect.width != 0 ? reference.RectTransform.rect.width : 1f;
+            float s = goo.Scale.x != 0 ? goo.Scale.x : 1f;
+            float w = width / s;
+            float m = -(reference.Width / reference.Scale.x);
 
-            goo.SizeHorizontalValue.Float = width;
+            switch (goo.SizeHorizontalValue.Type)
+            {
+                case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = Mathf.Max(0f, ((w / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeHorizontalValue.Float = Mathf.Max(0f, w               ); break;
+                case ValueType.DELTA     : goo.SizeHorizontalValue.Float = Mathf.Max(m    , w - r           ); break;
+            }
 
             return true;
         }
@@ -461,8 +467,8 @@ namespace Gooey
             float x = 1f - Mathf.Abs(goo.PivotVertical);
             float d = (x / (2f - x));
 
-            Debug.DrawLine(origin, origin + difference, Color.green, Time.deltaTime);
-            Debug.DrawLine(origin, origin + ((-difference.normalized) * (d * difference.magnitude)), Color.magenta, Time.deltaTime);
+            //Debug.DrawLine(origin, origin + difference, Color.green, Time.deltaTime);
+            //Debug.DrawLine(origin, origin + ((-difference.normalized) * (d * difference.magnitude)), Color.magenta, Time.deltaTime);
 
             float height = Vector2.Angle(difference.normalized, direction) < 90f
                 ? difference.magnitude + (d * difference.magnitude)

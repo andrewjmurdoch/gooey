@@ -99,7 +99,7 @@ namespace Gooey
 
         public void Draw()
         {
-            if (Event.current.type != EventType.Repaint)
+            if (Event.current.type == EventType.Layout)
                 return;
 
             if (!_draw)

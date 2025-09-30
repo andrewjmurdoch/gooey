@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.EditorTools;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -551,6 +551,13 @@ namespace Gooey
 
             for (int i = 0; i < _roots.Length; i++)
                 _roots[i]?.Tick();
+
+            // if size tool is active, disable and reenable, causing groups to be recreated
+            if (ToolManager.activeToolType == typeof(ToolGooSize))
+            {
+                ToolManager.SetActiveTool(typeof(ToolGooPosition));
+                ToolManager.SetActiveTool(typeof(ToolGooSize));
+            }
         }
 
         private void CreateDefaultInspectorFoldout(VisualElement root)
