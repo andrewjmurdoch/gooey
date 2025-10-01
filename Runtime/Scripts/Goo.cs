@@ -10,6 +10,7 @@ namespace Gooey
 {
     [ExecuteInEditMode]
     [RequireComponent(typeof(RectTransform))]
+    [AddComponentMenu("Goo")]
     public class Goo : MonoBehaviour
     {
         #region Variables & Properties
