@@ -103,10 +103,10 @@ namespace Gooey
         [SerializeField] private Goo _referenceSizeVertical           = null;
         [SerializeField] private Goo _referenceSizeVerticalOverride   = null;
 
-        public Size SizeHorizontal { get { return _sizeHorizontal; } set { Dirty = true; _sizeHorizontal = value; } }
-        public Size SizeVertical   { get { return _sizeVertical;   } set { Dirty = true; _sizeVertical   = value; } }
         public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { Dirty = true; _sizeHorizontalValue = value; } }
         public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { Dirty = true; _sizeVerticalValue = value;   } }
+        public Size SizeHorizontal { get { return _sizeHorizontal; } set { Dirty = true; _sizeHorizontal = value; Children.ForEach((Goo child) => child.ValidateReferenceHorizontal()); } }
+        public Size SizeVertical   { get { return _sizeVertical;   } set { Dirty = true; _sizeVertical   = value; Children.ForEach((Goo child) => child.ValidateReferenceVertical  ()); } }
 
         [Space(SPACER)]
         [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
@@ -1728,19 +1728,24 @@ namespace Gooey
 
         private void TickLayoutHorizontalExpandBounds()
         {
+            Goo reference = this;
+            if ((_sizeHorizontal == Gooey.Size.SHRINK || _sizeHorizontalValue.Float <= 0f)
+                && !GetReferenceSizeHorizontal(out reference))
+                return;
+                
             float widthPadding;
             switch (_layoutHorizontalValue.Type)
             {
-                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * Width; break;
-                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
-                default                  : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
+                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * reference.Width; break;
+                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
+                default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
             }
 
             void TickLayoutHorizontalExpandCentre()
             {
                 float offset = 0f;
 
-                float r = Width != 0 ? Width : 1f;
+                float r = reference.Width != 0 ? reference.Width : 1f;
 
                 for (int i = 0; i < Children.Count; i++)
                 {
@@ -1791,11 +1796,12 @@ namespace Gooey
 
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
-                    float r = Width != 0 ? Width : 1f;
+                    float r = reference.Width != 0 ? reference.Width : 1f;
+                    float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
                     float x = (centre / r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
 
                     offset += width + widthPadding;
                 }
@@ -1821,7 +1827,7 @@ namespace Gooey
 
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
-                    float r = Width != 0 ? Width : 1f;
+                    float r = reference.Width != 0 ? reference.Width : 1f;
                     float x = (centre / r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;

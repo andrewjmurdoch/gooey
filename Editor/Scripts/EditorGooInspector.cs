@@ -2018,8 +2018,11 @@ namespace Gooey
                     if (goo.LayoutHorizontalValue.Type == ValueType.VALUE)
                         return;
 
+                    if (!goo.GetReferenceSizeHorizontal(out Goo reference))
+                        continue;
+
                     goo.LayoutHorizontalValue.Type  = ValueType.VALUE;
-                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / 100f) * goo.RectTransform.rect.width;
+                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / 100f) * reference.RectTransform.rect.width;
                 }
                 Validate();
             };
@@ -2036,8 +2039,11 @@ namespace Gooey
                     if (goo.LayoutHorizontalValue.Type == ValueType.PERCENTAGE)
                         return;
 
+                    if (!goo.GetReferenceSizeHorizontal(out Goo reference))
+                        continue;
+
                     goo.LayoutHorizontalValue.Type  = ValueType.PERCENTAGE;
-                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / goo.RectTransform.rect.width) * 100f;
+                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / reference.RectTransform.rect.width) * 100f;
                 }
                 Validate();
             };
