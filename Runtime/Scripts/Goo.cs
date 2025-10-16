@@ -52,8 +52,33 @@ namespace Gooey
         private Vector3    _localScale    = Vector3.one;
         private Quaternion _rotation      = Quaternion.identity;
 
-        public float PivotHorizontal { get { return _pivotHorizontal; } set { Dirty = true; _pivotHorizontal = value; } }
-        public float PivotVertical   { get { return _pivotVertical;   } set { Dirty = true; _pivotVertical   = value; } }
+        public float PivotHorizontal 
+        {
+            get { return _pivotHorizontal; } 
+            set 
+            { 
+                Dirty = true;
+
+                float pivotHorizontal = _pivotHorizontal;
+                _pivotHorizontal = value;
+                
+                ValidateChildReferencesHorizontal();
+            }
+        }
+
+        public float PivotVertical
+        {
+            get { return _pivotVertical; } 
+            set 
+            { 
+                Dirty = true;
+
+                float pivotVertical = _pivotVertical;
+                _pivotVertical = value;
+
+                ValidateChildReferencesVertical();
+            }
+        }
 
         private const float SPACER = 20f;
         [Space(SPACER)]
@@ -72,8 +97,8 @@ namespace Gooey
         [SerializeField] private Goo _referencePositionVertical           = null;
         [SerializeField] private Goo _referencePositionVerticalOverride   = null;
 
-        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { Dirty = true; _positionHorizontalAlignment = value; } }
-        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { Dirty = true; _positionVerticalAlignment   = value; } }
+        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { Dirty = true; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
+        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { Dirty = true; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
         public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { Dirty = true; _positionHorizontalValue = value; } }
         public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { Dirty = true; _positionVerticalValue = value;   } }
 
@@ -105,8 +130,8 @@ namespace Gooey
 
         public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { Dirty = true; _sizeHorizontalValue = value; } }
         public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { Dirty = true; _sizeVerticalValue = value;   } }
-        public Size SizeHorizontal { get { return _sizeHorizontal; } set { Dirty = true; _sizeHorizontal = value; Children.ForEach((Goo child) => child.ValidateReferenceHorizontal()); } }
-        public Size SizeVertical   { get { return _sizeVertical;   } set { Dirty = true; _sizeVertical   = value; Children.ForEach((Goo child) => child.ValidateReferenceVertical  ()); } }
+        public Size SizeHorizontal { get { return _sizeHorizontal; } set { Dirty = true; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
+        public Size SizeVertical   { get { return _sizeVertical;   } set { Dirty = true; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
 
         [Space(SPACER)]
         [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
@@ -329,24 +354,47 @@ namespace Gooey
 
         private void ValidateDirty()
         {
+            void Clean()
+            {
+                _localPosition = RectTransform.localPosition;
+                _localScale    = RectTransform.localScale;
+                _rotation      = RectTransform.rotation;
+
+                PositionHorizontalValue .Dirty  = false;
+                PositionVerticalValue   .Dirty  = false;
+                SizeHorizontalValue     .Dirty  = false;
+                SizeVerticalValue       .Dirty  = false;
+                LayoutHorizontalValue   .Dirty  = false;
+                LayoutVerticalValue     .Dirty  = false;
+            }
+
+            if (Dirty)
+            {
+                Clean();
+                return;
+            }
+
             // find whether transform has changed
             if (   _localPosition != RectTransform.localPosition
                 || _localScale    != RectTransform.localScale
                 || _rotation      != RectTransform.rotation)
             {
-                _localPosition = RectTransform.localPosition;
-                _localScale    = RectTransform.localScale;
-                _rotation      = RectTransform.rotation;
                 Dirty = true;
+                Clean();
                 return;
             }
 
-            _localPosition = RectTransform.localPosition;
-            _localScale    = RectTransform.localScale;
-            _rotation      = RectTransform.rotation;
-
-            if (Dirty)
+            if (   PositionHorizontalValue .Dirty
+                || PositionVerticalValue   .Dirty
+                || SizeHorizontalValue     .Dirty
+                || SizeVerticalValue       .Dirty
+                || LayoutHorizontalValue   .Dirty
+                || LayoutVerticalValue     .Dirty)
+            {
+                Dirty = true;
+                Clean();
                 return;
+            }
 
             // any of these settings allow dirtiness to be determined by having dirty children
             if (   SizeHorizontal   != Gooey.Size.SHRINK
@@ -419,30 +467,58 @@ namespace Gooey
 
         private void ValidateReferenceHorizontal()
         {
-            FindReferenceHorizontal(out Goo reference);
-
-            _referencePositionHorizontal = reference;
-            _referenceSizeHorizontal     = reference;
+            FindReferenceHorizontalPosition(out _referencePositionHorizontal);
+            FindReferenceHorizontalSize    (out _referenceSizeHorizontal    );
 
             if (Children.Contains(_referencePositionHorizontalOverride))
                 _referencePositionHorizontalOverride = null;
 
             if (Children.Contains(_referenceSizeHorizontalOverride))
                 _referenceSizeHorizontalOverride = null;
+
+            if (   _referencePositionHorizontal != null 
+                && _referencePositionHorizontal.GetReferencePositionHorizontal(out Goo referencePositionHorizontal) 
+                && referencePositionHorizontal == this)
+                _referencePositionHorizontal = null;
+
+             if (  _referenceSizeHorizontal != null
+                && _referenceSizeHorizontal.GetReferenceSizeHorizontal(out Goo referenceSizeHorizontal) 
+                && referenceSizeHorizontal == this)
+                _referenceSizeHorizontal = null;
         }
-        
+
         private void ValidateReferenceVertical()
         {
-            FindReferenceVertical(out Goo reference);
-
-            _referencePositionVertical = reference;
-            _referenceSizeVertical = reference;
+            FindReferenceVerticalPosition(out _referencePositionVertical);
+            FindReferenceVerticalSize    (out _referenceSizeVertical    );
 
             if (Children.Contains(_referencePositionVerticalOverride))
                 _referencePositionVerticalOverride = null;
 
             if (Children.Contains(_referenceSizeVerticalOverride))
                 _referenceSizeVerticalOverride = null;
+
+            if (   _referencePositionVertical != null 
+                && _referencePositionVertical.GetReferencePositionVertical(out Goo referencePositionVertical) 
+                && referencePositionVertical == this)
+                _referencePositionVertical = null;
+
+             if (  _referenceSizeVertical != null
+                && _referenceSizeVertical.GetReferenceSizeVertical(out Goo referenceSizeVertical) 
+                && referenceSizeVertical == this)
+                _referenceSizeVertical = null;
+        }
+
+        private void ValidateChildReferencesHorizontal()
+        {
+            for (int i = 0; i < Children.Count; i++)
+                Children[i].ValidateReferenceHorizontal();
+        }
+
+        private void ValidateChildReferencesVertical()
+        {
+            for (int i = 0; i < Children.Count; i++)
+                Children[i].ValidateReferenceVertical();
         }
 
         private void ValidateBoxCollider()
@@ -582,7 +658,7 @@ namespace Gooey
         #endregion
 
         #region Reference
-        public bool FindReferenceHorizontal(out Goo reference)
+        public bool FindReferenceHorizontalPosition(out Goo reference)
         {
             reference = _parent;
 
@@ -590,12 +666,35 @@ namespace Gooey
                 return false;
 
             if (reference.SizeHorizontal == Gooey.Size.SHRINK)
-                return reference.FindReferenceHorizontal(out reference);
+            {
+                if (   reference.PivotHorizontal <= -1f
+                    && PositionHorizontalAlignment == AlignmentHorizontal.LEFT)
+                    return true;
+
+                if (   reference.PivotHorizontal >= 1f 
+                    && PositionHorizontalAlignment == AlignmentHorizontal.RIGHT)
+                    return true;
+
+                return reference.FindReferenceHorizontalPosition(out reference);
+            }
 
             return true;
         }
 
-        public bool FindReferenceVertical(out Goo reference)
+        public bool FindReferenceHorizontalSize(out Goo reference)
+        {
+            reference = _parent;
+
+            if (reference == null)
+                return false;
+
+            if (reference.SizeHorizontal == Gooey.Size.SHRINK)
+                return reference.FindReferenceHorizontalSize(out reference);
+
+            return true;
+        }
+
+        public bool FindReferenceVerticalPosition(out Goo reference)
         {
             reference = _parent;
 
@@ -603,7 +702,30 @@ namespace Gooey
                 return false;
 
             if (reference.SizeVertical == Gooey.Size.SHRINK)
-                return reference.FindReferenceVertical(out reference);
+            {
+                if (   reference.PivotVertical <= -1f
+                    && PositionVerticalAlignment == AlignmentVertical.BOTTOM)
+                    return true;
+
+                if (   reference.PivotVertical >= 1f 
+                    && PositionVerticalAlignment == AlignmentVertical.TOP)
+                    return true;
+
+                return reference.FindReferenceVerticalPosition(out reference);
+            }
+
+            return true;
+        }
+
+        public bool FindReferenceVerticalSize(out Goo reference)
+        {
+            reference = _parent;
+
+            if (reference == null)
+                return false;
+
+            if (reference.SizeVertical == Gooey.Size.SHRINK)
+                return reference.FindReferenceVerticalSize(out reference);
 
             return true;
         }

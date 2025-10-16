@@ -84,19 +84,6 @@ namespace Gooey
         DELTA
     }
 
-    [Serializable]
-    public class Value
-    {
-        public float Float = 0f;
-        public ValueType Type = ValueType.PERCENTAGE;
-
-        public Value(ValueType type, float @float)
-        {
-            Type = type;
-            Float = @float;
-        }
-    }
-
     public enum Layout
     {
         NONE,
