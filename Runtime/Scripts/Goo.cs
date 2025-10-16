@@ -1759,13 +1759,20 @@ namespace Gooey
 
         private void TickLayoutHorizontalExpandPivot()
         {
+            Goo reference = this;
+            if ((_sizeHorizontal == Gooey.Size.SHRINK || _sizeHorizontalValue.Float <= 0f)
+                && !GetReferenceSizeHorizontal(out reference))
+                return;
+                
             float widthPadding;
             switch (_layoutHorizontalValue.Type)
             {
-                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * Width; break;
-                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
-                default                  : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
+                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * reference.Width; break;
+                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
+                default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
             }
+
+            float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
 
             void TickLayoutHorizontalExpandCentre()
             {
@@ -1788,12 +1795,10 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    float r = Width != 0 ? Width : 1f;
                     float x = positions[i] - (width / 2f);
-                    x = (x/ r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, x / s);
                 }
             }
 
@@ -1807,12 +1812,8 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    float r = Width != 0 ? Width : 1f;
-                    float x = offset;
-                    x = (x/ r) * 100f;
-
                     child.PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, offset / s);
 
                     offset += widthPadding;
                 }
@@ -1828,12 +1829,8 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    float r = Width != 0 ? Width : 1f;
-                    float x = offset;
-                    x = (x/ r) * 100f;
-
                     child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, offset / s);
 
                     offset += widthPadding;
                 }
@@ -1863,11 +1860,12 @@ namespace Gooey
                 default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
             }
 
+            //float r = reference.Width   != 0 ? reference.Width   : 1f;
+            float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
+
             void TickLayoutHorizontalExpandCentre()
             {
                 float offset = 0f;
-
-                float r = reference.Width != 0 ? reference.Width : 1f;
 
                 for (int i = 0; i < Children.Count; i++)
                 {
@@ -1883,10 +1881,9 @@ namespace Gooey
 
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
-                    float x = (centre / r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
 
                     offset += width + widthPadding;
                 }
@@ -1894,7 +1891,7 @@ namespace Gooey
                 offset -= widthPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionHorizontalValue.Float -= ((offset / 2f) / r) * 100f;
+                    Children[i].PositionHorizontalValue.Float -= ((offset / 2f) / s);
                 }
             }
 
@@ -1918,9 +1915,6 @@ namespace Gooey
 
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
-                    float r = reference.Width != 0 ? reference.Width : 1f;
-                    float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
-                    float x = (centre / r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
                     child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
@@ -1949,11 +1943,9 @@ namespace Gooey
 
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
-                    float r = reference.Width != 0 ? reference.Width : 1f;
-                    float x = (centre / r) * 100f;
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
 
                     offset += width + widthPadding;
                 }
@@ -2037,13 +2029,20 @@ namespace Gooey
 
         private void TickLayoutVerticalExpandPivot()
         {
+            Goo reference = this;
+            if ((_sizeVertical == Gooey.Size.SHRINK || _sizeVerticalValue.Float <= 0f)
+                && !GetReferenceSizeVertical(out reference))
+                return;
+                
             float heightPadding;
             switch (_layoutVerticalValue.Type)
             {
-                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * Height; break;
-                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
-                default                  : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
+                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * reference.Height; break;
+                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
+                default                  : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
             }
+
+            float s = reference.Scale.y != 0 ? reference.Scale.y : 1f;
             
             void TickLayoutVerticalExpandCentre()
             {
@@ -2066,12 +2065,10 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    float r = Height != 0 ? Height : 1f;
                     float y = -positions[i] + (height / 2f);
-                    y = (y / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, y / s);
                 }
             }
             
@@ -2084,13 +2081,9 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-            
-                    float r = Height != 0 ? Height : 1f;
-                    float y = offset;
-                    y = (y / r) * 100f;
-            
+
                     child.PositionVerticalAlignment = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, offset / s);
             
                     offset += heightPadding;
                 }
@@ -2105,13 +2098,9 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-            
-                    float r = Height != 0 ? Height : 1f;
-                    float y = offset;
-                    y = (y / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.TOP;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, offset / s);
             
                     offset += heightPadding;
                 }
@@ -2127,19 +2116,24 @@ namespace Gooey
         
         private void TickLayoutVerticalExpandBounds()
         {
+            Goo reference = this;
+            if ((_sizeVertical == Gooey.Size.SHRINK || _sizeVerticalValue.Float <= 0f)
+                && !GetReferenceSizeVertical(out reference))
+                return;
+                
             float heightPadding;
             switch (_layoutVerticalValue.Type)
             {
-                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * Height; break;
-                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
-                default                  : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
+                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * reference.Height; break;
+                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
+                default                  : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
             }
+
+            float s = reference.Scale.y != 0 ? reference.Scale.y : 1f;
 
             void TickLayoutVerticalExpandCentre()
             {
                 float offset = 0f;
-
-                float r = Height != 0 ? Height : 1f;
 
                 for (int i = 0; i < Children.Count; i++)
                 {
@@ -2151,22 +2145,21 @@ namespace Gooey
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Rightward);
                     
                     Vector3 difference = projectedPivot - projectedCentre;
-                    float sign = difference.normalized == Upward ? 1f : -1f;
+                    float sign = difference.normalized == Downward ? 1f : -1f;
 
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
-                    float y = -(centre / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
 
-                    offset += height + heightPadding;
+                    offset -= height + heightPadding;
                 }
 
-                offset -= heightPadding;
+                offset += heightPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionVerticalValue.Float += ((offset / 2f) / r) * 100f;
+                    Children[i].PositionVerticalValue.Float += ((-offset / 2f) / s);
                 }
             }
 
@@ -2190,11 +2183,9 @@ namespace Gooey
 
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
-                    float r = Height != 0 ? Height : 1f;
-                    float y = (centre / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
 
                     offset += height + heightPadding;
                 }
@@ -2220,11 +2211,9 @@ namespace Gooey
 
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
-                    float r = Height != 0 ? Height : 1f;
-                    float y = (centre / r) * 100f;
 
                     child.PositionVerticalAlignment = AlignmentVertical.TOP;
-                    child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
 
                     offset += height + heightPadding;
                 }

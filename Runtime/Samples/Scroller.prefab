@@ -1,0 +1,5890 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &210457508781597165
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5651668061526149770}
+  - component: {fileID: 2636004755711723501}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5651668061526149770
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210457508781597165}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1857883515342007914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2636004755711723501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210457508781597165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5651668061526149770}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 338182909373058253}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 338182909373058253}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 338182909373058253}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 338182909373058253}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 338182909373058253}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &231978690731061017
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6601780160798487871}
+  - component: {fileID: 6619247261309838037}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6601780160798487871
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231978690731061017}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5484526577786149596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6619247261309838037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231978690731061017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6601780160798487871}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5423291341589913838}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5423291341589913838}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5423291341589913838}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5423291341589913838}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5423291341589913838}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &351327569210260954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7551803067257719665}
+  - component: {fileID: 6929643413803533002}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7551803067257719665
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351327569210260954}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6929643413803533002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351327569210260954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7551803067257719665}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1109598242611507631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2754755924922546110}
+  - component: {fileID: 2602274261147722562}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2754755924922546110
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109598242611507631}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5203326368975487857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2602274261147722562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109598242611507631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2754755924922546110}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1627727725019702932}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1627727725019702932}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1627727725019702932}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1627727725019702932}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1627727725019702932}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1213338684438351210
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7023863807782548240}
+  - component: {fileID: 7512692250305329907}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7023863807782548240
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213338684438351210}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7512692250305329907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213338684438351210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7023863807782548240}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1561839678055931427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1888353432183868438}
+  - component: {fileID: 8992996336509550713}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1888353432183868438
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561839678055931427}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5763001014262399998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8992996336509550713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561839678055931427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1888353432183868438}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6530542862052471138}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6530542862052471138}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6530542862052471138}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6530542862052471138}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6530542862052471138}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1748663725965009206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5725326975774385740}
+  - component: {fileID: 6450734901021876192}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5725326975774385740
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748663725965009206}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 311009570372125307}
+  - {fileID: 3968937195198898987}
+  - {fileID: 5539241207314739244}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -144.00043, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &6450734901021876192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748663725965009206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5725326975774385740}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 1101265394790331588}
+  - {fileID: 5291204989690312840}
+  - {fileID: 745624993061985978}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 959.9992
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1848354148545056025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6958645953986260387}
+  - component: {fileID: 4712868099032819872}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6958645953986260387
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848354148545056025}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4712868099032819872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848354148545056025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6958645953986260387}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &1954162287808334234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 536294795454759421}
+  - component: {fileID: 443639273046609367}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &536294795454759421
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954162287808334234}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5484526577786149596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1152}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &443639273046609367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954162287808334234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 536294795454759421}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5423291341589913838}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5423291341589913838}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5423291341589913838}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 649.9999
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5423291341589913838}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5423291341589913838}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &2410203193237002985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 23635443700609295}
+  - component: {fileID: 2756144392042736772}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &23635443700609295
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2410203193237002985}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3085318290039645822}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2756144392042736772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2410203193237002985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 23635443700609295}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5872288587128589027}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5872288587128589027}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5872288587128589027}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5872288587128589027}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5872288587128589027}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &3127402517021679613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1134807656829414611}
+  - component: {fileID: 3778030857819168971}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1134807656829414611
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3127402517021679613}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1857883515342007914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3778030857819168971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3127402517021679613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1134807656829414611}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 338182909373058253}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 338182909373058253}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 338182909373058253}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 338182909373058253}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 338182909373058253}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &3217810196331120480
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7800822868621210282}
+  - component: {fileID: 1474720424612253376}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7800822868621210282
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217810196331120480}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1857883515342007914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1474720424612253376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217810196331120480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7800822868621210282}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 338182909373058253}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 338182909373058253}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 338182909373058253}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 338182909373058253}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 338182909373058253}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &3221262454540324454
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2204155219774688101}
+  - component: {fileID: 364244430721760856}
+  - component: {fileID: 7742726246322989847}
+  - component: {fileID: 7252064603858704359}
+  m_Layer: 0
+  m_Name: Scroller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2204155219774688101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221262454540324454}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 5322299415827885165}
+  - {fileID: 1875727386580119356}
+  - {fileID: 1311813524412151626}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &364244430721760856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221262454540324454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2204155219774688101}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 0}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 743502511558642864}
+  - {fileID: 2657344600886249783}
+  - {fileID: 9083645769960310873}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 1
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 0}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 0}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 0
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 0}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 0}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 4
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1.7777779
+  _ratioHeight: 0.5625
+--- !u!114 &7742726246322989847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221262454540324454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e61e50538d67e642a823f6248984995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gooScrollThumb: {fileID: 8930017084238692750}
+  _gooScrollTrack: {fileID: 2657344600886249783}
+  _gooScrollable: {fileID: 743502511558642864}
+  _normal: 0
+--- !u!114 &7252064603858704359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221262454540324454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4140847a3b49544fbf4a276ea791207, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gooScrollThumb: {fileID: 553712302706048557}
+  _gooScrollTrack: {fileID: 9083645769960310873}
+  _gooScrollable: {fileID: 743502511558642864}
+  _normal: 0
+--- !u!1 &3368237528169645314
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5763001014262399998}
+  - component: {fileID: 6530542862052471138}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5763001014262399998
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368237528169645314}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 3368080471657932108}
+  - {fileID: 1279508328137671483}
+  - {fileID: 6799573169044899306}
+  - {fileID: 1888353432183868438}
+  - {fileID: 7441647689352300284}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -432.00037, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &6530542862052471138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368237528169645314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5763001014262399998}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 3787829853021429350}
+  - {fileID: 7550231536668644464}
+  - {fileID: 3302875227695293549}
+  - {fileID: 8992996336509550713}
+  - {fileID: 4736347724692895107}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 671.9992
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &3519496772941044497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3968937195198898987}
+  - component: {fileID: 5291204989690312840}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3968937195198898987
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3519496772941044497}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5725326975774385740}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5291204989690312840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3519496772941044497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3968937195198898987}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6450734901021876192}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6450734901021876192}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6450734901021876192}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6450734901021876192}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6450734901021876192}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &3853136376929499565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6200020155499850252}
+  - component: {fileID: 389706432875764542}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6200020155499850252
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3853136376929499565}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5484526577786149596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &389706432875764542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3853136376929499565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6200020155499850252}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5423291341589913838}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5423291341589913838}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5423291341589913838}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5423291341589913838}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5423291341589913838}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &4006019765095990834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3805504170079082914}
+  - component: {fileID: 3374490545254631099}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3805504170079082914
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4006019765095990834}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1440.0001}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3374490545254631099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4006019765095990834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3805504170079082914}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 799.9999
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &4125819183194668964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5203326368975487857}
+  - component: {fileID: 1627727725019702932}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5203326368975487857
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125819183194668964}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 2754755924922546110}
+  - {fileID: 4615287287271534629}
+  - {fileID: 4285722010945092215}
+  - {fileID: 8859392049693540812}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 143.99951, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1627727725019702932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125819183194668964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5203326368975487857}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 2602274261147722562}
+  - {fileID: 1972056545643916928}
+  - {fileID: 2080508192638723247}
+  - {fileID: 4265592727170980083}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 1247.9991
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5147276427673079975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2369409379061311184}
+  - component: {fileID: 9211937572656836639}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2369409379061311184
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147276427673079975}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5627043335290222247}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9211937572656836639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147276427673079975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2369409379061311184}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 2913829954237213145}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 2913829954237213145}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 2913829954237213145}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 2913829954237213145}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 2913829954237213145}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5347993813317688415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5484526577786149596}
+  - component: {fileID: 5423291341589913838}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5484526577786149596
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5347993813317688415}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 226187102115475234}
+  - {fileID: 6601780160798487871}
+  - {fileID: 4322514967877417686}
+  - {fileID: 6200020155499850252}
+  - {fileID: 536294795454759421}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 1007.9999, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &5423291341589913838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5347993813317688415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5484526577786149596}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 7272176866584943451}
+  - {fileID: 6619247261309838037}
+  - {fileID: 3921317235533589763}
+  - {fileID: 389706432875764542}
+  - {fileID: 443639273046609367}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 2111.999
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5395338227729487549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7113875683476472017}
+  - component: {fileID: 860613256587177935}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7113875683476472017
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5395338227729487549}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5627043335290222247}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &860613256587177935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5395338227729487549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7113875683476472017}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 2913829954237213145}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 2913829954237213145}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 2913829954237213145}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 2913829954237213145}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 2913829954237213145}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5706059801569803252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6231783704350786139}
+  - component: {fileID: 5657633909619953071}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6231783704350786139
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5706059801569803252}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1152}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5657633909619953071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5706059801569803252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6231783704350786139}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 649.9999
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5764817317669284358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3492778677686661042}
+  - component: {fileID: 9165180250623583642}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3492778677686661042
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5764817317669284358}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1857883515342007914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9165180250623583642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5764817317669284358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3492778677686661042}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 338182909373058253}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 338182909373058253}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 338182909373058253}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 338182909373058253}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 338182909373058253}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5803739360465477329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6747499789749895907}
+  - component: {fileID: 1306867449998909510}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6747499789749895907
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5803739360465477329}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 820500001913033336}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1306867449998909510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5803739360465477329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6747499789749895907}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1622754234936458529}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1622754234936458529}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1622754234936458529}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1622754234936458529}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1622754234936458529}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &5938670005473267180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 734710226323536512}
+  - component: {fileID: 7318480924456233427}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &734710226323536512
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5938670005473267180}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3085318290039645822}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7318480924456233427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5938670005473267180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 734710226323536512}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5872288587128589027}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5872288587128589027}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5872288587128589027}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5872288587128589027}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5872288587128589027}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6069107677539020523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7441647689352300284}
+  - component: {fileID: 4736347724692895107}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7441647689352300284
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6069107677539020523}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5763001014262399998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1152}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4736347724692895107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6069107677539020523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7441647689352300284}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6530542862052471138}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6530542862052471138}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6530542862052471138}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 649.9999
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6530542862052471138}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6530542862052471138}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6199792336119452772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 820500001913033336}
+  - component: {fileID: 1622754234936458529}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &820500001913033336
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6199792336119452772}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 7023863807782548240}
+  - {fileID: 6958645953986260387}
+  - {fileID: 7551803067257719665}
+  - {fileID: 6747499789749895907}
+  - {fileID: 6231783704350786139}
+  - {fileID: 3805504170079082914}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 431.99963, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1622754234936458529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6199792336119452772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 820500001913033336}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 7512692250305329907}
+  - {fileID: 4712868099032819872}
+  - {fileID: 6929643413803533002}
+  - {fileID: 1306867449998909510}
+  - {fileID: 5657633909619953071}
+  - {fileID: 3374490545254631099}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 1535.9993
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6203084875420656574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 768626058648928439}
+  - component: {fileID: 1066198452656796067}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &768626058648928439
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6203084875420656574}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3085318290039645822}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1066198452656796067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6203084875420656574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 768626058648928439}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5872288587128589027}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5872288587128589027}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5872288587128589027}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5872288587128589027}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5872288587128589027}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6433595935381801882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2574832076358129422}
+  - component: {fileID: 4577040399403253007}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2574832076358129422
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6433595935381801882}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5627043335290222247}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4577040399403253007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6433595935381801882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2574832076358129422}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 2913829954237213145}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 2913829954237213145}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 2913829954237213145}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 2913829954237213145}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 2913829954237213145}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6785501038125512544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3085318290039645822}
+  - component: {fileID: 5872288587128589027}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3085318290039645822
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6785501038125512544}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 768626058648928439}
+  - {fileID: 23635443700609295}
+  - {fileID: 734710226323536512}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -720.00037, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &5872288587128589027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6785501038125512544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3085318290039645822}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 1066198452656796067}
+  - {fileID: 2756144392042736772}
+  - {fileID: 7318480924456233427}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 383.9992
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6903808022553413713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4615287287271534629}
+  - component: {fileID: 1972056545643916928}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4615287287271534629
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6903808022553413713}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5203326368975487857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1972056545643916928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6903808022553413713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 4615287287271534629}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1627727725019702932}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1627727725019702932}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1627727725019702932}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1627727725019702932}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1627727725019702932}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &6933766539998804985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5539241207314739244}
+  - component: {fileID: 745624993061985978}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5539241207314739244
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6933766539998804985}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5725326975774385740}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &745624993061985978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6933766539998804985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5539241207314739244}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6450734901021876192}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6450734901021876192}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6450734901021876192}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6450734901021876192}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6450734901021876192}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &7188484106123305387
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 226187102115475234}
+  - component: {fileID: 7272176866584943451}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &226187102115475234
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7188484106123305387}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5484526577786149596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7272176866584943451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7188484106123305387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 226187102115475234}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5423291341589913838}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5423291341589913838}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5423291341589913838}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5423291341589913838}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5423291341589913838}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &7388412696773953615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5152730767412396540}
+  - component: {fileID: 553712302706048557}
+  m_Layer: 0
+  m_Name: ScrollThumb
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5152730767412396540
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7388412696773953615}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1311813524412151626}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 276.0001}
+  m_SizeDelta: {x: -25, y: -552.0002}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &553712302706048557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7388412696773953615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5152730767412396540}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 9083645769960310873}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 0
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 9083645769960310873}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 9083645769960310873}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 0
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 25.555563
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 9083645769960310873}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 9083645769960310873}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 48.888874
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 0.0473485
+  _ratioHeight: 21.119993
+--- !u!1 &7397533683550155496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3368080471657932108}
+  - component: {fileID: 3787829853021429350}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3368080471657932108
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7397533683550155496}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5763001014262399998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3787829853021429350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7397533683550155496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3368080471657932108}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6530542862052471138}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6530542862052471138}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6530542862052471138}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6530542862052471138}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6530542862052471138}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &7427399015463496357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 311009570372125307}
+  - component: {fileID: 1101265394790331588}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &311009570372125307
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7427399015463496357}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5725326975774385740}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1101265394790331588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7427399015463496357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 311009570372125307}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6450734901021876192}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6450734901021876192}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6450734901021876192}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 49.999943
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6450734901021876192}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6450734901021876192}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &7675194006134041773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8859392049693540812}
+  - component: {fileID: 4265592727170980083}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8859392049693540812
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7675194006134041773}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5203326368975487857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4265592727170980083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7675194006134041773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 8859392049693540812}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1627727725019702932}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1627727725019702932}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1627727725019702932}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1627727725019702932}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1627727725019702932}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &7907168060801034921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1857883515342007914}
+  - component: {fileID: 338182909373058253}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1857883515342007914
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7907168060801034921}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1134807656829414611}
+  - {fileID: 7800822868621210282}
+  - {fileID: 3492778677686661042}
+  - {fileID: 5651668061526149770}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 719.99976, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &338182909373058253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7907168060801034921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1857883515342007914}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 3778030857819168971}
+  - {fileID: 1474720424612253376}
+  - {fileID: 9165180250623583642}
+  - {fileID: 2636004755711723501}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 1823.9993
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &8074192196133973173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4322514967877417686}
+  - component: {fileID: 3921317235533589763}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4322514967877417686
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074192196133973173}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5484526577786149596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3921317235533589763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074192196133973173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 4322514967877417686}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 5423291341589913838}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 5423291341589913838}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 5423291341589913838}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 5423291341589913838}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 5423291341589913838}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &8134319521743803438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5590180419064336077}
+  - component: {fileID: 8930017084238692750}
+  m_Layer: 0
+  m_Name: ScrollThumb
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5590180419064336077
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8134319521743803438}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1875727386580119356}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -143.99963, y: 0}
+  m_SizeDelta: {x: -287.99915, y: -25}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8930017084238692750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8134319521743803438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5590180419064336077}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 2657344600886249783}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 2657344600886249783}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 2657344600886249783}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: -7.499981
+    _type: 0
+  _positionVerticalAlignment: 0
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 2657344600886249783}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 2657344600886249783}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 85.000046
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 65.28004
+  _ratioHeight: 0.015318619
+--- !u!1 &8344435804807210122
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1875727386580119356}
+  - component: {fileID: 2657344600886249783}
+  m_Layer: 0
+  m_Name: ScrollTrack Horizontal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1875727386580119356
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8344435804807210122}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 5590180419064336077}
+  m_Father: {fileID: 2204155219774688101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1080}
+  m_SizeDelta: {x: 0, y: -1030}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &2657344600886249783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8344435804807210122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1875727386580119356}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 364244430721760856}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 8930017084238692750}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 1
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 364244430721760856}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 364244430721760856}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 2
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 1
+  _positionVerticalAlignment: 2
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 1
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 38.4
+  _ratioHeight: 0.026041664
+--- !u!1 &8618740675807099432
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6799573169044899306}
+  - component: {fileID: 3302875227695293549}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6799573169044899306
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8618740675807099432}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5763001014262399998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3302875227695293549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8618740675807099432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6799573169044899306}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6530542862052471138}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6530542862052471138}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6530542862052471138}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6530542862052471138}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6530542862052471138}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &8767756775124711062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2181388766472374873}
+  - component: {fileID: 2090206943092378771}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2181388766472374873
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767756775124711062}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5627043335290222247}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -864.00006}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2090206943092378771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767756775124711062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2181388766472374873}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 2913829954237213145}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 2913829954237213145}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 2913829954237213145}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 499.99985
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 2913829954237213145}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 2913829954237213145}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &8795949483024565496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1279508328137671483}
+  - component: {fileID: 7550231536668644464}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1279508328137671483
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795949483024565496}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5763001014262399998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -288.00003}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7550231536668644464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795949483024565496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1279508328137671483}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 6530542862052471138}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 6530542862052471138}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 6530542862052471138}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 199.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 6530542862052471138}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 6530542862052471138}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &9108179179252905029
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4285722010945092215}
+  - component: {fileID: 2080508192638723247}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4285722010945092215
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9108179179252905029}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5203326368975487857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -576}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2080508192638723247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9108179179252905029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 4285722010945092215}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 1627727725019702932}
+  _root: {fileID: 0}
+  Children: []
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 0
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 0
+  _referencePositionHorizontal: {fileID: 1627727725019702932}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 1627727725019702932}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 0
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 1
+    _float: 349.99988
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 1627727725019702932}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 1627727725019702932}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &9131375520185524697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5627043335290222247}
+  - component: {fileID: 2913829954237213145}
+  m_Layer: 0
+  m_Name: Goo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5627043335290222247
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9131375520185524697}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 7113875683476472017}
+  - {fileID: 2574832076358129422}
+  - {fileID: 2369409379061311184}
+  - {fileID: 2181388766472374873}
+  m_Father: {fileID: 5322299415827885165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -1008, y: 0}
+  m_SizeDelta: {x: -2015.9993, y: -1440.0001}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &2913829954237213145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9131375520185524697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5627043335290222247}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 743502511558642864}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 860613256587177935}
+  - {fileID: 4577040399403253007}
+  - {fileID: 9211937572656836639}
+  - {fileID: 2090206943092378771}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 1
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: 0
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 743502511558642864}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 743502511558642864}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 1
+    _float: 95.99961
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 10
+    _type: 0
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 50
+    _type: 0
+  _sizeMatching: 3
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 2
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 50
+    _type: 0
+  _layoutVerticalPadEdges: 0
+  _ratioWidth: 1
+  _ratioHeight: 1
+--- !u!1 &9198671461045896772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5322299415827885165}
+  - component: {fileID: 743502511558642864}
+  m_Layer: 0
+  m_Name: Scrollable
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5322299415827885165
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9198671461045896772}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 5627043335290222247}
+  - {fileID: 3085318290039645822}
+  - {fileID: 5763001014262399998}
+  - {fileID: 5725326975774385740}
+  - {fileID: 5203326368975487857}
+  - {fileID: 820500001913033336}
+  - {fileID: 1857883515342007914}
+  - {fileID: 5484526577786149596}
+  m_Father: {fileID: 2204155219774688101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 287.99927, y: 552.0001}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &743502511558642864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9198671461045896772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5322299415827885165}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 364244430721760856}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 2913829954237213145}
+  - {fileID: 5872288587128589027}
+  - {fileID: 6530542862052471138}
+  - {fileID: 6450734901021876192}
+  - {fileID: 1627727725019702932}
+  - {fileID: 1622754234936458529}
+  - {fileID: 338182909373058253}
+  - {fileID: 5423291341589913838}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 1
+  Dirty: 0
+  _pivotHorizontal: -1
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 364244430721760856}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 364244430721760856}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 1
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeVertical: 1
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 90
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 2
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 5
+    _type: 0
+  _layoutHorizontalPadEdges: 0
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 1.3529406
+  _ratioHeight: 0.7391308
+--- !u!1 &9203100850045966507
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1311813524412151626}
+  - component: {fileID: 9083645769960310873}
+  m_Layer: 0
+  m_Name: ScrollTrack Vertical
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1311813524412151626
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9203100850045966507}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 5152730767412396540}
+  m_Father: {fileID: 2204155219774688101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -1920, y: 0}
+  m_SizeDelta: {x: -1870, y: 0}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &9083645769960310873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9203100850045966507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe96247d92db114ca4f6554a090e8a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1311813524412151626}
+  BoxCollider: {fileID: 0}
+  BoxCollider2D: {fileID: 0}
+  TextMeshProUGUI: {fileID: 0}
+  TextMeshPro: {fileID: 0}
+  _parent: {fileID: 364244430721760856}
+  _root: {fileID: 0}
+  Children:
+  - {fileID: 553712302706048557}
+  Inspector:
+    FoldoutTransform: 1
+    FoldoutPivot: 1
+    FoldoutPosition: 1
+    FoldoutSize: 1
+    FoldoutSizeMatching: 0
+    FoldoutConstraints: 0
+    FoldoutLayout: 0
+  Dirty: 0
+  _pivotHorizontal: 1
+  _pivotVertical: 1
+  _referencePositionHorizontal: {fileID: 364244430721760856}
+  _referencePositionHorizontalOverride: {fileID: 0}
+  _referencePositionVertical: {fileID: 364244430721760856}
+  _referencePositionVerticalOverride: {fileID: 0}
+  _positionHorizontalAlignment: 1
+  _positionHorizontalValue:
+    Dirty: 0
+    _float: 0
+    _type: 1
+  _positionVerticalAlignment: 1
+  _positionVerticalValue:
+    Dirty: 0
+    _float: 0
+    _type: 0
+  _positionConstraintHorizontal: 0
+  _positionConstraintVertical: 0
+  _referenceSizeHorizontal: {fileID: 364244430721760856}
+  _referenceSizeHorizontalOverride: {fileID: 0}
+  _referenceSizeVertical: {fileID: 364244430721760856}
+  _referenceSizeVerticalOverride: {fileID: 0}
+  _sizeHorizontal: 0
+  _sizeHorizontalValue:
+    Dirty: 0
+    _float: 50
+    _type: 1
+  _sizeVertical: 0
+  _sizeVerticalValue:
+    Dirty: 0
+    _float: 100
+    _type: 0
+  _sizeMatching: 0
+  _sizeDeltaMatching: 0
+  _sizeChaining: 0
+  _sizeConstraintHorizontal: 0
+  _sizeConstraintVertical: 0
+  _layoutHorizontal: 0
+  _layoutHorizontalMode: 0
+  _layoutHorizontalAlignment: 1
+  _layoutHorizontalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutHorizontalPadEdges: 1
+  _layoutVertical: 0
+  _layoutVerticalMode: 0
+  _layoutVerticalAlignment: 1
+  _layoutVerticalValue:
+    Dirty: 1
+    _float: 0
+    _type: 0
+  _layoutVerticalPadEdges: 1
+  _ratioWidth: 0.046296295
+  _ratioHeight: 21.6
