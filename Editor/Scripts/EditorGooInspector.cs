@@ -183,9 +183,11 @@ namespace Gooey
             //CreateDefaultInspectorFoldout     (root);
             //CreateInspectorTransform          (goo, root);
             CreateInspectorPivot              (root);
+            CreateInspectorPositionReference  (root);
             CreateInspectorPositionAlignment  (root);
             CreateInspectorPosition           (root);
             CreateInspectorPositionConstraints(root);
+            CreateInspectorSizeReference      (root);
             CreateInspectorSizeType           (root);
             CreateInspectorSize               (root);
             CreateInspectorSizeConstraints    (root);
@@ -650,6 +652,43 @@ namespace Gooey
             });
         }
 
+        private void CreateInspectorPositionReference(VisualElement root)
+        {
+            ObjectField objectFieldPositionReferenceHorizontal = root.Q<ObjectField>("ObjectFieldReferencePositionHorizontal");
+            ObjectField objectFieldPositionReferenceVertical   = root.Q<ObjectField>("ObjectFieldReferencePositionVertical"  );
+
+            bool FindObjectFieldSelector(VisualElement parent, out VisualElement fieldObjectSelector)
+            {
+                fieldObjectSelector = null;
+
+                foreach(VisualElement child in parent.Children())
+                {
+                    if (child.ClassListContains("unity-object-field__selector"))
+                    {
+                        fieldObjectSelector = child;
+                        return true;
+                    }
+
+                    if (FindObjectFieldSelector(child, out fieldObjectSelector))
+                        return true;
+                }
+
+                return false;
+            }
+
+            if (FindObjectFieldSelector(objectFieldPositionReferenceHorizontal, out VisualElement visualElementFieldObjectSelectorHorizontal))
+            {
+                visualElementFieldObjectSelectorHorizontal.SetEnabled(false);
+                visualElementFieldObjectSelectorHorizontal.visible = false;
+            }
+
+            if (FindObjectFieldSelector(objectFieldPositionReferenceVertical, out VisualElement visualElementFieldObjectSelectorVertical))
+            {
+                visualElementFieldObjectSelectorVertical.SetEnabled(false);
+                visualElementFieldObjectSelectorVertical.visible = false;
+            }
+        }
+
         private void CreateInspectorPositionAlignment(VisualElement root)
         {
             _buttonPositionAlignmentHorizontalLeft   = root.Q<Button>("ButtonAlignmentHorizontalLeft"  );
@@ -1027,6 +1066,43 @@ namespace Gooey
 
                 Validate();
             };
+        }
+
+        private void CreateInspectorSizeReference(VisualElement root)
+        {
+            ObjectField objectFieldSizeReferenceHorizontal = root.Q<ObjectField>("ObjectFieldReferenceSizeHorizontal");
+            ObjectField objectFieldSizeReferenceVertical   = root.Q<ObjectField>("ObjectFieldReferenceSizeVertical"  );
+
+            bool FindObjectFieldSelector(VisualElement parent, out VisualElement fieldObjectSelector)
+            {
+                fieldObjectSelector = null;
+
+                foreach(VisualElement child in parent.Children())
+                {
+                    if (child.ClassListContains("unity-object-field__selector"))
+                    {
+                        fieldObjectSelector = child;
+                        return true;
+                    }
+
+                    if (FindObjectFieldSelector(child, out fieldObjectSelector))
+                        return true;
+                }
+
+                return false;
+            }
+
+            if (FindObjectFieldSelector(objectFieldSizeReferenceHorizontal, out VisualElement visualElementFieldObjectSelectorHorizontal))
+            {
+                visualElementFieldObjectSelectorHorizontal.SetEnabled(false);
+                visualElementFieldObjectSelectorHorizontal.visible = false;
+            }
+
+            if (FindObjectFieldSelector(objectFieldSizeReferenceVertical, out VisualElement visualElementFieldObjectSelectorVertical))
+            {
+                visualElementFieldObjectSelectorVertical.SetEnabled(false);
+                visualElementFieldObjectSelectorVertical.visible = false;
+            }
         }
 
         private void CreateInspectorSizeType(VisualElement root)

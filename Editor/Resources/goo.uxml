@@ -45,12 +45,29 @@
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&apos;s horizontal position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
-                    <uie:ObjectField binding-path="_referencePositionHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                    <uie:ObjectField binding-path="_referencePositionHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&apos;s vertical position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
-                    <uie:ObjectField binding-path="_referencePositionVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                    <uie:ObjectField binding-path="_referencePositionVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </uie:PropertyField>
+        <uie:PropertyField name="ReferenceOverride" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
+            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
+                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
+                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&apos;s position is derived." style="margin-top: 2px; width: 100%;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&apos;s horizontal position is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" allow-scene-objects="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&apos;s vertical position is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" focusable="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
@@ -137,16 +154,33 @@
         <uie:PropertyField name="Reference" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&apos;s size is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;" />
+                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&apos;s position is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&apos;s horizontal size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
-                    <uie:ObjectField binding-path="_referenceSizeHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                    <uie:ObjectField binding-path="_referenceSizeHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&apos;s vertical size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </uie:PropertyField>
+        <uie:PropertyField name="ReferenceOverride" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
+            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
+                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
+                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&apos;s size is derived." style="margin-top: 2px; width: 100%;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&apos;s horizontal size is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&apos;s vertical size is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <uie:ObjectField binding-path="_referenceSizeVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
