@@ -2148,7 +2148,7 @@ namespace Gooey
                     float sign = difference.normalized == Downward ? 1f : -1f;
 
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
-                    float centre = offset + (height / 2f) + (sign * difference.magnitude);
+                    float centre = offset - (height / 2f) - (sign * difference.magnitude);
 
                     child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
                     child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
@@ -2159,7 +2159,7 @@ namespace Gooey
                 offset += heightPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionVerticalValue.Float += ((-offset / 2f) / s);
+                    Children[i].PositionVerticalValue.Float += ((Mathf.Abs(offset) / 2f) / s);
                 }
             }
 
