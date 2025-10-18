@@ -16,11 +16,6 @@ namespace Gooey
         private const float ALPHA_RANGE        = 5f;
         private const float ALPHA_MAX          = 0.4f;
 
-        private Color Color => Color.green;
-        private Color ColorChildren => Color.Lerp(Color.green, Color.yellow, 0.7f) * new Color(1f, 1f, 1f, 0.25f);
-        private Color ColorSiblings => Color.Lerp(Color.green, Color.yellow, 0.4f) * new Color(1f, 1f, 1f, 0.25f);
-        private Color ColorParents  => Color.Lerp(Color.green, Color.cyan, 0.3f) * new Color(1f, 1f, 1f, 0.15f);
-
         private struct Drawn
         {
             public Goo Goo;
@@ -40,6 +35,8 @@ namespace Gooey
         {
             if (root == null)
                 return new List<Drawn>();
+            
+            Settings settings = Settings.GetOrCreateSettings();
 
             int minDepth = int.MaxValue, maxDepth = 0;
 
@@ -59,15 +56,15 @@ namespace Gooey
             Color GetColor(Goo goo, int depth)
             {
                 if (depth < minDepth)
-                    return ColorParents;
+                    return settings.ColorGooParents;
 
                 if (depth > maxDepth)
-                    return ColorChildren;
+                    return settings.ColorGooChildren;
 
                 if (!_goo.Contains(goo))
-                    return ColorSiblings;
+                    return settings.ColorGooSiblings;
 
-                return Color;
+                return settings.ColorGoo;
             }
 
             float GetAlpha(Goo goo, int depth)
