@@ -1692,7 +1692,6 @@ namespace Gooey
 
         private void TickLayoutHorizontal()
         {
-            _layoutHorizontalValue.Float = Mathf.Max(0, _layoutHorizontalValue.Float);
             switch (_layoutHorizontal)
             {
                 case Layout.NONE  : break;
@@ -1962,7 +1961,6 @@ namespace Gooey
 
         private void TickLayoutVertical()
         {
-            _layoutVerticalValue.Float = Mathf.Max(0, _layoutVerticalValue.Float);
             switch (_layoutVertical)
             {
                 case Layout.NONE  : break;

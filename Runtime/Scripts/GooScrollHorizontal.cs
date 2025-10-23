@@ -9,9 +9,25 @@ namespace Gooey
         [SerializeField] private Goo _gooScrollTrack = null;
         [SerializeField] private Goo _gooScrollable  = null;
 
-        [SerializeField] private float _normal = 0f;
+        [SerializeField, Range(0f, 1f)] 
+        public float Normal             = 0f;
+        private float _previousNormal   = 0f;
 
-        public void Scroll(float normal)
+        [SerializeField] 
+        public float Position           = 0f;
+        private float _previousPosition = 0f;
+
+        private float _total            = 0f;
+        private float _previousTotal    = 0f;
+
+        private const float MIN_THUMB_SCALE = 5f;
+
+        private void Update()
+        {
+            Tick();
+        }
+
+        public void Tick()
         {
             if (_gooScrollThumb == null || _gooScrollTrack == null || _gooScrollable == null)
                 return;
@@ -19,27 +35,83 @@ namespace Gooey
             if (!_gooScrollable.GetReferenceSizeHorizontal(out Goo gooScrollableReference))
                 return;
 
-            float difference = Mathf.Max(0f, _gooScrollable.Width - gooScrollableReference.Width);
+            _total = Mathf.Max(0f, (_gooScrollable.RectTransform.rect.width) - gooScrollableReference.RectTransform.rect.width);
 
-            float thumbScale = (1f - (difference / gooScrollableReference.Width)) * 100f;
+            // no scrollable area
+            if (_total <= 0)
+            {
+                Position = 0f;
+                Normal   = 0f;
+
+                if (_total == _previousTotal)
+                    return;
+
+                TickScroll();
+                return;
+            }
+
+            // total scrollable are has changed
+            if (_total != _previousTotal)
+            {
+                Position = Mathf.Clamp  (Position, 0f, _total);
+                Normal   = Mathf.Clamp01(Position / _total);
+
+                TickScroll();
+                return;
+            }
+
+            // scrollable has changed via position value
+            if (Position != _previousPosition)
+            {
+                // update position, and update normal based on position
+                Position = Mathf.Clamp  (Position, 0f, _total);
+                Normal   = Mathf.Clamp01(Position / _total);
+
+                TickScroll();
+                return;
+            }
+
+            // scrollable has changed via normal value
+            if (Normal != _previousNormal)
+            {
+                // update normal, and update position based on normal
+                Normal   = Mathf.Clamp01(Normal);
+                Position = Normal * _total;
+
+                TickScroll();
+                return;
+            }
+        }
+
+        private void TickScroll()
+        {
+            if (_gooScrollThumb == null || _gooScrollTrack == null || _gooScrollable == null)
+                return;
+
+            if (!_gooScrollable.GetReferenceSizeHorizontal(out Goo gooScrollableReference))
+                return;
+
+            // scale thumb in accordance to total scrollable area
+            float thumbScale = (1f - (_total / gooScrollableReference.RectTransform.rect.width)) * 100f;
             _gooScrollThumb.SizeHorizontalValue.Type  = ValueType.PERCENTAGE;
-            _gooScrollThumb.SizeHorizontalValue.Float = Mathf.Max(thumbScale, 5f);
+            _gooScrollThumb.SizeHorizontalValue.Float = Mathf.Max(thumbScale, MIN_THUMB_SCALE);
+            _gooScrollThumb.Tick(true);
 
+            // position thumb in accordance with normalized position / total
             float thumbPadding = ((_gooScrollThumb.Width / 2f) / _gooScrollTrack.Width) * 100f;
             _gooScrollThumb.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
             _gooScrollThumb.PositionHorizontalValue.Type  = ValueType.PERCENTAGE;
-            _gooScrollThumb.PositionHorizontalValue.Float = Mathf.Lerp(-50 + thumbPadding, 50f - thumbPadding, normal);
+            _gooScrollThumb.PositionHorizontalValue.Float = Mathf.Lerp(-50f + thumbPadding, 50f - thumbPadding, Normal);
 
-            float scrollablePosition = (difference / gooScrollableReference.Width) * 100f;
+            // position scrollable
             _gooScrollable.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
-            _gooScrollable.PositionHorizontalValue.Type  = ValueType.PERCENTAGE;
-            _gooScrollable.PositionHorizontalValue.Float = Mathf.Lerp(0, -scrollablePosition, normal);
-        }
+            _gooScrollable.PositionHorizontalValue.Type  = ValueType.VALUE;
+            _gooScrollable.PositionHorizontalValue.Float = -Position;
 
-        private void Update()
-        {
-            _normal = Mathf.Clamp01(_normal);
-            Scroll(_normal);
+            // update previous values
+            _previousNormal   = Normal;
+            _previousPosition = Position;
+            _previousTotal    = _total;
         }
     }
 }
