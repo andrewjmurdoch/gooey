@@ -9,10 +9,10 @@ namespace Gooey
     {
         public const string PATH = "Packages/com.veryevildemons.gooey/Editor/Resources/Settings.asset";
     
-        public Color ColorGoo         = Color.green;
-        public Color ColorGooChildren = Color.Lerp(Color.green, Color.yellow, 0.7f) * new Color(1f, 1f, 1f, 0.25f);
-        public Color ColorGooSiblings = Color.Lerp(Color.green, Color.yellow, 0.4f) * new Color(1f, 1f, 1f, 0.25f);
-        public Color ColorGooParents  = Color.Lerp(Color.green, Color.cyan  , 0.3f) * new Color(1f, 1f, 1f, 0.15f);
+        public Color ColorGoo         = new Color(0.4689f, 0.8867f, 0.1882f, 1.0000f);
+        public Color ColorGooChildren = new Color(0.6741f, 0.8490f, 0.1882f, 0.1568f);
+        public Color ColorGooSiblings = new Color(0.4616f, 0.8301f, 0.2075f, 0.1568f);
+        public Color ColorGooParents  = new Color(0.1626f, 0.8018f, 0.3531f, 0.1568f);
 
         internal static Settings GetOrCreateSettings()
         {
