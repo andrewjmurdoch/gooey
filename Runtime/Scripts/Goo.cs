@@ -884,6 +884,10 @@ namespace Gooey
                 right = Mathf.Max(right, bounds.HorizontalMax / s);
             }
 
+            float value = (_sizeHorizontalValue.Type == ValueType.PERCENTAGE && GetReferenceSizeHorizontal(out Goo reference))
+                ? value = (_sizeHorizontalValue.Float / 100f) * reference.RectTransform.rect.width
+                : _sizeHorizontalValue.Float;
+
             float GetWidthValueCentre()
             {
                 left = Mathf.Abs(left);
@@ -891,17 +895,17 @@ namespace Gooey
                 right = right / Mathf.Lerp(2f, 0f, Mathf.InverseLerp(-1f,  1f, _pivotHorizontal));
                 left  = left  / Mathf.Lerp(2f, 0f, Mathf.InverseLerp( 1f, -1f, _pivotHorizontal));
 
-                return Mathf.Max(right, left) * 2f;
+                return (Mathf.Max(right, left) * 2f) + value;
             }
 
             float GetWidthValueLeft()
             {
-                return Mathf.Max(0f, right);
+                return Mathf.Max(0f, right) + value;
             }
 
             float GetWidthValueRight()
             {
-                return Mathf.Abs(Mathf.Min(0f, left));
+                return Mathf.Abs(Mathf.Min(0f, left)) + value;
             }
 
             switch (_pivotHorizontal)
@@ -956,6 +960,10 @@ namespace Gooey
                 top     = Mathf.Max(top   , bounds.VerticalMax / s);
             }
 
+            float value = (_sizeVerticalValue.Type == ValueType.PERCENTAGE && GetReferenceSizeVertical(out Goo reference))
+                ? value = (_sizeVerticalValue.Float / 100f) * reference.RectTransform.rect.height
+                : _sizeVerticalValue.Float;
+
             float GetHeightValueCentre()
             {
                 bottom = Mathf.Abs(bottom);
@@ -963,17 +971,17 @@ namespace Gooey
                 top    = top    / Mathf.Lerp(2f, 0f, Mathf.InverseLerp(-1f,  1f, _pivotVertical));
                 bottom = bottom / Mathf.Lerp(2f, 0f, Mathf.InverseLerp( 1f, -1f, _pivotVertical));
 
-                return Mathf.Max(top, bottom) * 2f;
+                return (Mathf.Max(top, bottom) * 2f) + value;
             }
 
             float GetHeightValueBottom()
             {
-                return Mathf.Max(0f, top);
+                return Mathf.Max(0f, top) + value;
             }
 
             float GetHeightValueTop()
             {
-                return Mathf.Abs(Mathf.Min(0f, bottom));
+                return Mathf.Abs(Mathf.Min(0f, bottom)) + value;
             }
 
             switch (_pivotVertical)

@@ -338,10 +338,7 @@ namespace Gooey
                 // size
                 if (goo.SizeHorizontal == Size.SHRINK)
                 {
-                    // cannot resize
-                    _floatFieldDraggableSizeHorizontal .Disable();
-                    _buttonSizeHorizontalTypeValue     .SetEnabled(false);
-                    _buttonSizeHorizontalTypePercentage.SetEnabled(false);
+                    // cannot delta size
                     _buttonSizeHorizontalTypeDelta     .SetEnabled(false);
 
                     // cannot chain either size
@@ -391,10 +388,7 @@ namespace Gooey
 
                 if (goo.SizeVertical == Size.SHRINK)
                 {
-                    // cannot resize
-                    _floatFieldDraggableSizeVertical  .Disable();
-                    _buttonSizeVerticalTypeValue      .SetEnabled(false);
-                    _buttonSizeVerticalTypePercentage .SetEnabled(false);
+                    // cannot delta size
                     _buttonSizeVerticalTypeDelta      .SetEnabled(false);
 
                     // cannot chain either size
