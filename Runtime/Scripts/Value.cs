@@ -13,7 +13,7 @@ namespace Gooey
             get => _float;
             set
             {
-                Dirty = true;
+                Dirty = _float != value;
                 _float = value;
             }
         }
@@ -24,7 +24,7 @@ namespace Gooey
             get => _type;
             set
             {
-                Dirty = true;
+                Dirty = _type != value;
                 _type = value;
             }
         }
