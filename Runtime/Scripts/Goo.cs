@@ -1741,15 +1741,17 @@ namespace Gooey
                 float s = widthChild;
                 s = (s / r) * 100f;
 
-                child.SizeHorizontal = Gooey.Size.EXPAND;
-                child.SizeHorizontalValue = new Value(ValueType.PERCENTAGE, s);
+                child.SizeHorizontal            = Gooey.Size.EXPAND;
+                child.SizeHorizontalValue.Type  = ValueType.PERCENTAGE;
+                child.SizeHorizontalValue.Float = s;
 
                 float x = offset + (widthChild / 2f);
                 x += child.PivotHorizontal * (child.Width / 2f);
                 x = ((-(Width / 2f) + x) / r) * 100f;
             
-                child.PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                child.PositionHorizontalValue     = new Value(ValueType.PERCENTAGE, x);
+                child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
+                child.PositionHorizontalValue.Type  = ValueType.PERCENTAGE;
+                child.PositionHorizontalValue.Float = x;
             
                 offset += widthChild + widthPadding;
             }
@@ -1804,8 +1806,9 @@ namespace Gooey
 
                     float x = positions[i] - (width / 2f);
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, x / s);
+                    child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = x / s;
                 }
             }
 
@@ -1819,8 +1822,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, offset / s);
+                    child.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = offset / s;
 
                     offset += widthPadding;
                 }
@@ -1836,8 +1840,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, offset / s);
+                    child.PositionHorizontalAlignment   = AlignmentHorizontal.RIGHT;
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = offset / s;
 
                     offset += widthPadding;
                 }
@@ -1889,8 +1894,9 @@ namespace Gooey
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -1923,8 +1929,9 @@ namespace Gooey
                     float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -1952,7 +1959,8 @@ namespace Gooey
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
+                    child.PositionHorizontalValue.Float = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -2010,15 +2018,17 @@ namespace Gooey
                 float s = heightChild;
                 s = (s / r) * 100f;
 
-                child.SizeVertical = Gooey.Size.EXPAND;
-                child.SizeVerticalValue = new Value(ValueType.PERCENTAGE, s);
+                child.SizeVertical            = Gooey.Size.EXPAND;
+                child.SizeVerticalValue.Type  = ValueType.PERCENTAGE;
+                child.SizeVerticalValue.Float = s;
 
                 float y = offset + (heightChild / 2f);
                 y += child.PivotVertical * (child.Height / 2f);
                 y = ((-(Height / 2f) + y) / r) * 100f;
             
                 child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                child.PositionVerticalValue     = new Value(ValueType.PERCENTAGE, y);
+                child.PositionVerticalValue.Type  = ValueType.PERCENTAGE;
+                child.PositionVerticalValue.Float = y;
             
                 offset += heightChild + heightPadding;
             }
@@ -2073,8 +2083,9 @@ namespace Gooey
 
                     float y = -positions[i] + (height / 2f);
 
-                    child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, y / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = y / s;
                 }
             }
             
@@ -2088,8 +2099,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionVerticalAlignment = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, offset / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.BOTTOM;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = offset / s;
             
                     offset += heightPadding;
                 }
@@ -2105,8 +2117,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionVerticalAlignment = AlignmentVertical.TOP;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, offset / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.TOP;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = offset / s;
             
                     offset += heightPadding;
                 }
@@ -2156,8 +2169,9 @@ namespace Gooey
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset - (height / 2f) - (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = centre / s;
 
                     offset -= height + heightPadding;
                 }
@@ -2190,8 +2204,9 @@ namespace Gooey
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.BOTTOM;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = centre / s;
 
                     offset += height + heightPadding;
                 }
@@ -2218,8 +2233,9 @@ namespace Gooey
                     float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment = AlignmentVertical.TOP;
-                    child.PositionVerticalValue     = new Value(ValueType.VALUE, centre / s);
+                    child.PositionVerticalAlignment   = AlignmentVertical.TOP;
+                    child.PositionVerticalValue.Type  = ValueType.VALUE;
+                    child.PositionVerticalValue.Float = centre / s;
 
                     offset += height + heightPadding;
                 }
