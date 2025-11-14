@@ -7,13 +7,14 @@ namespace Gooey
     public class Value
     {
         public bool Dirty = true;
+        public static float DirtyThreshold = 0.000001f;
 
         public float Float
         {
             get => _float;
             set
             {
-                Dirty = _float != value;
+                Dirty = Mathf.Abs(value - _float) > DirtyThreshold;
                 _float = value;
             }
         }
