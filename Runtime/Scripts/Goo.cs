@@ -44,20 +44,48 @@ namespace Gooey
         }
         [SerializeField] public InspectorSettings Inspector = new InspectorSettings();
 
+        public bool Dirty
+        {
+            get
+            {
+                return DirtyPositionHorizontal
+                    || DirtyPositionVertical
+                    || DirtySizeHorizontal
+                    || DirtySizeVertical
+                    || DirtyLayoutHorizontal
+                    || DirtyLayoutVertical;
+            }
+
+            set
+            {
+                DirtyPositionHorizontal = value;
+                DirtyPositionVertical   = value;
+                DirtySizeHorizontal     = value;
+                DirtySizeVertical       = value;
+                DirtyLayoutHorizontal   = value;
+                DirtyLayoutVertical     = value;
+            }
+        }
+
+        public bool DirtyPositionHorizontal = true;
+        public bool DirtyPositionVertical   = true;
+        public bool DirtySizeHorizontal     = true;
+        public bool DirtySizeVertical       = true;
+        public bool DirtyLayoutHorizontal   = true;
+        public bool DirtyLayoutVertical     = true;
 
         // goo transform
-        public bool Dirty = true;
-
         private Vector3    _localPosition = Vector3.zero;
         private Vector3    _localScale    = Vector3.one;
         private Quaternion _rotation      = Quaternion.identity;
+        private Vector3    _sizeDelta     = Vector2.zero;
 
         public float PivotHorizontal 
         {
             get { return _pivotHorizontal; } 
             set 
             { 
-                Dirty = true;
+                DirtyPositionHorizontal = true;
 
                 float pivotHorizontal = _pivotHorizontal;
                 _pivotHorizontal = value;
@@ -71,7 +99,7 @@ namespace Gooey
             get { return _pivotVertical; } 
             set 
             { 
-                Dirty = true;
+                DirtyPositionVertical = true;
 
                 float pivotVertical = _pivotVertical;
                 _pivotVertical = value;
@@ -86,8 +114,8 @@ namespace Gooey
         [SerializeField, Range(-1f, 1f)] private float _pivotVertical   = 0f;
 
         
-        public Goo ReferencePositionHorizontalOverride { get { return _referencePositionHorizontalOverride; } set { Dirty = true; _referencePositionHorizontalOverride = value; } }
-        public Goo ReferencePositionVerticalOverride   { get { return _referencePositionVerticalOverride;   } set { Dirty = true; _referencePositionVerticalOverride   = value; } }
+        public Goo ReferencePositionHorizontalOverride { get { return _referencePositionHorizontalOverride; } set { DirtyPositionHorizontal = true; _referencePositionHorizontalOverride = value; } }
+        public Goo ReferencePositionVerticalOverride   { get { return _referencePositionVerticalOverride;   } set { DirtyPositionVertical   = true; _referencePositionVerticalOverride   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Goo _referencePositionHorizontal         = null;
@@ -97,10 +125,10 @@ namespace Gooey
         [SerializeField] private Goo _referencePositionVertical           = null;
         [SerializeField] private Goo _referencePositionVerticalOverride   = null;
 
-        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { Dirty = true; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
-        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { Dirty = true; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
-        public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { Dirty = true; _positionHorizontalValue = value; } }
-        public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { Dirty = true; _positionVerticalValue = value;   } }
+        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { DirtyPositionHorizontal = true; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
+        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { DirtyPositionVertical   = true; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
+        public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { DirtyPositionHorizontal = true; _positionHorizontalValue = value; } }
+        public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { DirtyPositionVertical   = true; _positionVerticalValue = value;   } }
 
         [Space(SPACER)]
         [SerializeField] private AlignmentHorizontal _positionHorizontalAlignment = AlignmentHorizontal.CENTRE;
@@ -110,15 +138,15 @@ namespace Gooey
         [SerializeField] private AlignmentVertical   _positionVerticalAlignment   = AlignmentVertical.CENTRE;
         [SerializeField] private Value               _positionVerticalValue       = new Value(ValueType.PERCENTAGE, 0f);
 
-        public PositionConstraintHorizontal PositionConstraintHorizontal { get { return _positionConstraintHorizontal; } set { Dirty = true; _positionConstraintHorizontal = value; } }
-        public PositionConstraintVertical   PositionConstraintVertical   { get { return _positionConstraintVertical;   } set { Dirty = true; _positionConstraintVertical   = value; } }
+        public PositionConstraintHorizontal PositionConstraintHorizontal { get { return _positionConstraintHorizontal; } set { DirtyPositionHorizontal = true; _positionConstraintHorizontal = value; } }
+        public PositionConstraintVertical   PositionConstraintVertical   { get { return _positionConstraintVertical;   } set { DirtyPositionVertical   = true; _positionConstraintVertical   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private PositionConstraintHorizontal _positionConstraintHorizontal = PositionConstraintHorizontal.NONE;
         [SerializeField] private PositionConstraintVertical   _positionConstraintVertical   = PositionConstraintVertical  .NONE;
 
-        public Goo ReferenceSizeHorizontalOverride { get { return _referenceSizeHorizontalOverride; } set { Dirty = true; _referenceSizeHorizontalOverride = value; } }
-        public Goo ReferenceSizeVerticalOverride   { get { return _referenceSizeVerticalOverride;   } set { Dirty = true; _referenceSizeVerticalOverride   = value; } }
+        public Goo ReferenceSizeHorizontalOverride { get { return _referenceSizeHorizontalOverride; } set { DirtySizeHorizontal = true; _referenceSizeHorizontalOverride = value; } }
+        public Goo ReferenceSizeVerticalOverride   { get { return _referenceSizeVerticalOverride;   } set { DirtySizeVertical   = true; _referenceSizeVerticalOverride   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Goo _referenceSizeHorizontal         = null;
@@ -128,10 +156,10 @@ namespace Gooey
         [SerializeField] private Goo _referenceSizeVertical           = null;
         [SerializeField] private Goo _referenceSizeVerticalOverride   = null;
 
-        public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { Dirty = true; _sizeHorizontalValue = value; } }
-        public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { Dirty = true; _sizeVerticalValue = value;   } }
-        public Size SizeHorizontal { get { return _sizeHorizontal; } set { Dirty = true; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
-        public Size SizeVertical   { get { return _sizeVertical;   } set { Dirty = true; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
+        public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { DirtySizeHorizontal = true; _sizeHorizontalValue = value; } }
+        public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { DirtySizeVertical   = true; _sizeVerticalValue = value;   } }
+        public Size SizeHorizontal { get { return _sizeHorizontal; } set { DirtySizeHorizontal = true; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
+        public Size SizeVertical   { get { return _sizeVertical;   } set { DirtySizeVertical   = true; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
 
         [Space(SPACER)]
         [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
@@ -141,44 +169,42 @@ namespace Gooey
         [SerializeField] private Size  _sizeVertical        = Gooey.Size.EXPAND;
         [SerializeField] private Value _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 50f);
 
-        public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { Dirty = true; _sizeMatching      = value; } }
-        public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { Dirty = true; _sizeDeltaMatching = value; } }
-        public SizeChaining SizeChaining      { get { return _sizeChaining;      } set { Dirty = true; _sizeChaining      = value; } }
+        public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeMatching      = value; } }
+        public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeDeltaMatching = value; } }
+        public SizeChaining SizeChaining      { get { return _sizeChaining;      } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeChaining      = value; } }
 
         [Space(SPACER)]                                                            
         [SerializeField] private SizeMatching _sizeMatching        = SizeMatching.NONE;
         [SerializeField] private SizeMatching _sizeDeltaMatching   = SizeMatching.NONE;
         [SerializeField] private SizeChaining _sizeChaining        = SizeChaining.NONE;
 
-        public SizeConstraintHorizontal SizeConstraintHorizontal { get { return _sizeConstraintHorizontal; } set { Dirty = true; _sizeConstraintHorizontal = value; } }
-        public SizeConstraintVertical   SizeConstraintVertical   { get { return _sizeConstraintVertical;   } set { Dirty = true; _sizeConstraintVertical   = value; } }
+        public SizeConstraintHorizontal SizeConstraintHorizontal { get { return _sizeConstraintHorizontal; } set { DirtySizeHorizontal = true; _sizeConstraintHorizontal = value; } }
+        public SizeConstraintVertical   SizeConstraintVertical   { get { return _sizeConstraintVertical;   } set { DirtySizeVertical   = true; _sizeConstraintVertical   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private SizeConstraintHorizontal _sizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
         [SerializeField] private SizeConstraintVertical   _sizeConstraintVertical   = SizeConstraintVertical  .NONE;
 
+        public Layout              LayoutHorizontal          { get { return _layoutHorizontal;          } set { DirtyLayoutHorizontal = true; _layoutHorizontal          = value; } }
+        public LayoutMode          LayoutHorizontalMode      { get { return _layoutHorizontalMode;      } set { DirtyLayoutHorizontal = true; _layoutHorizontalMode      = value; } }
+        public AlignmentHorizontal LayoutHorizontalAlignment { get { return _layoutHorizontalAlignment; } set { DirtyLayoutHorizontal = true; _layoutHorizontalAlignment = value; } }
+        public Value               LayoutHorizontalValue     { get { return _layoutHorizontalValue;     } set { DirtyLayoutHorizontal = true; _layoutHorizontalValue     = value; } }
+        public bool                LayoutHorizontalPadEdges  { get { return _layoutHorizontalPadEdges;  } set { DirtyLayoutHorizontal = true; _layoutHorizontalPadEdges  = value; } }
 
-        public Layout              LayoutHorizontal          { get { return _layoutHorizontal;          } set { Dirty = true; _layoutHorizontal          = value; } }
-        public LayoutMode          LayoutHorizontalMode      { get { return _layoutHorizontalMode;      } set { Dirty = true; _layoutHorizontalMode      = value; } }
-        public AlignmentHorizontal LayoutHorizontalAlignment { get { return _layoutHorizontalAlignment; } set { Dirty = true; _layoutHorizontalAlignment = value; } }
-        public Value               LayoutHorizontalValue     { get { return _layoutHorizontalValue;     } set { Dirty = true; _layoutHorizontalValue     = value; } }
-        public bool                LayoutHorizontalPadEdges  { get { return _layoutHorizontalPadEdges;  } set { Dirty = true; _layoutHorizontalPadEdges  = value; } }
-
-        [Space(SPACER)]                                                              
+        [Space(SPACER)]
         [SerializeField] private Layout              _layoutHorizontal          = Layout.NONE;
         [SerializeField] private LayoutMode          _layoutHorizontalMode      = LayoutMode.BOUNDS;
         [SerializeField] private AlignmentHorizontal _layoutHorizontalAlignment = AlignmentHorizontal.LEFT;
         [SerializeField] private Value               _layoutHorizontalValue     = new Value(ValueType.PERCENTAGE, 0f);
         [SerializeField] private bool                _layoutHorizontalPadEdges  = true;
-        
-        
-        public Layout              LayoutVertical          { get { return _layoutVertical;          } set { Dirty = true; _layoutVertical          = value; } }
-        public LayoutMode          LayoutVerticalMode      { get { return _layoutVerticalMode;      } set { Dirty = true; _layoutVerticalMode      = value; } }
-        public AlignmentVertical   LayoutVerticalAlignment { get { return _layoutVerticalAlignment; } set { Dirty = true; _layoutVerticalAlignment = value; } }
-        public Value               LayoutVerticalValue     { get { return _layoutVerticalValue;     } set { Dirty = true; _layoutVerticalValue     = value; } }
-        public bool                LayoutVerticalPadEdges  { get { return _layoutVerticalPadEdges;  } set { Dirty = true; _layoutVerticalPadEdges  = value; } }
 
-        [Space(SPACER)]                                                              
+        public Layout              LayoutVertical          { get { return _layoutVertical;          } set { DirtyLayoutVertical = true; _layoutVertical          = value; } }
+        public LayoutMode          LayoutVerticalMode      { get { return _layoutVerticalMode;      } set { DirtyLayoutVertical = true; _layoutVerticalMode      = value; } }
+        public AlignmentVertical   LayoutVerticalAlignment { get { return _layoutVerticalAlignment; } set { DirtyLayoutVertical = true; _layoutVerticalAlignment = value; } }
+        public Value               LayoutVerticalValue     { get { return _layoutVerticalValue;     } set { DirtyLayoutVertical = true; _layoutVerticalValue     = value; } }
+        public bool                LayoutVerticalPadEdges  { get { return _layoutVerticalPadEdges;  } set { DirtyLayoutVertical = true; _layoutVerticalPadEdges  = value; } }
+
+        [Space(SPACER)]
         [SerializeField] private Layout              _layoutVertical            = Layout.NONE;
         [SerializeField] private LayoutMode          _layoutVerticalMode        = LayoutMode.BOUNDS;
         [SerializeField] private AlignmentVertical   _layoutVerticalAlignment   = AlignmentVertical.TOP;
@@ -306,25 +332,25 @@ namespace Gooey
             Goo root = _root;
 
             if (root != null)
-                root.Tick(true);
+                root.Tick();
 
             if (_root != null)
-                _root.Tick(true);
+                _root.Tick();
         }
 
         public void OnTransformChildrenChanged()
         {
             ValidateChildren();
-            
+
             Dirty = true;
 
             Goo root = _root;
 
             if (root != null)
-                root.Tick(true);
+                root.Tick();
 
             if (_root != null)
-                _root.Tick(true);
+                _root.Tick();
         }
 
         public void OnDestroy()
@@ -352,65 +378,116 @@ namespace Gooey
             ValidateTextMeshProUGUI();
         }
 
-        private void ValidateDirty()
+        private void ValidateDirtyDownward()
         {
-            void Clean()
+            // parent
+            // a goo will inherit it's parents position/size dirtiness
+            if (_parent != null)
             {
-                _localPosition = RectTransform.localPosition;
-                _localScale    = RectTransform.localScale;
-                _rotation      = RectTransform.rotation;
-
-                PositionHorizontalValue .Dirty  = false;
-                PositionVerticalValue   .Dirty  = false;
-                SizeHorizontalValue     .Dirty  = false;
-                SizeVerticalValue       .Dirty  = false;
-                LayoutHorizontalValue   .Dirty  = false;
-                LayoutVerticalValue     .Dirty  = false;
+                DirtyPositionHorizontal |= _parent.DirtyPositionHorizontal;
+                DirtyPositionVertical   |= _parent.DirtyPositionVertical;
+                DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
+                DirtySizeVertical       |= _parent.DirtySizeVertical;
+            }
+            else
+            {
+                DirtySizeHorizontal |= _sizeDelta.x != _rectTransform.sizeDelta.x;
+                DirtySizeVertical   |= _sizeDelta.y != _rectTransform.sizeDelta.y;
+                _sizeDelta = _rectTransform.sizeDelta;
             }
 
-            if (Dirty)
+            // transform
+            // if position has changed, dirty
+            DirtyPositionHorizontal |= _localPosition.x != RectTransform.localPosition.x;
+            DirtyPositionVertical   |= _localPosition.y != RectTransform.localPosition.y;
+
+            // if size has changed, dirty
+            DirtySizeHorizontal |= _localScale.x != RectTransform.localScale.x;
+            DirtySizeVertical   |= _localScale.y != RectTransform.localScale.y;
+
+            // if rotation has changed, and position or size has constraints, dirty
+            if (_rotation != RectTransform.rotation)
             {
-                Clean();
-                return;
+                DirtyPositionHorizontal |= _positionConstraintHorizontal != PositionConstraintHorizontal.NONE;
+                DirtyPositionVertical   |= _positionConstraintVertical   != PositionConstraintVertical  .NONE;
+                DirtySizeHorizontal     |= _sizeConstraintHorizontal     != SizeConstraintHorizontal    .NONE;
+                DirtySizeVertical       |= _sizeConstraintVertical       != SizeConstraintVertical      .NONE;
             }
 
-            // find whether transform has changed
-            if (   _localPosition != RectTransform.localPosition
-                || _localScale    != RectTransform.localScale
-                || _rotation      != RectTransform.rotation)
-            {
-                Dirty = true;
-                Clean();
-                return;
-            }
+            // clean transform
+            _localPosition = RectTransform.localPosition;
+            _localScale    = RectTransform.localScale;
+            _rotation      = RectTransform.rotation;
 
-            if (   PositionHorizontalValue .Dirty
-                || PositionVerticalValue   .Dirty
-                || SizeHorizontalValue     .Dirty
-                || SizeVerticalValue       .Dirty
-                || LayoutHorizontalValue   .Dirty
-                || LayoutVerticalValue     .Dirty)
-            {
-                Dirty = true;
-                Clean();
-                return;
-            }
+            // values
+            // inherit dirtiness from values
+            DirtyPositionHorizontal |= PositionHorizontalValue.Dirty;
+            DirtyPositionVertical   |= PositionVerticalValue  .Dirty;
+            DirtySizeHorizontal     |= SizeHorizontalValue    .Dirty;
+            DirtySizeVertical       |= SizeVerticalValue      .Dirty;
+            DirtyLayoutHorizontal   |= LayoutHorizontalValue  .Dirty;
+            DirtyLayoutVertical     |= LayoutVerticalValue    .Dirty;
 
-            // any of these settings allow dirtiness to be determined by having dirty children
-            if (   SizeHorizontal   != Gooey.Size.SHRINK
-                && SizeVertical     != Gooey.Size.SHRINK
-                && LayoutHorizontal == Layout.NONE
-                && LayoutVertical   == Layout.NONE)
-                return;
+            // clean values
+            PositionHorizontalValue.Dirty = false;
+            PositionVerticalValue  .Dirty = false;
+            SizeHorizontalValue    .Dirty = false;
+            SizeVerticalValue      .Dirty = false;
+            LayoutHorizontalValue  .Dirty = false;
+            LayoutVerticalValue    .Dirty = false;
 
+            ValidateDirtyDependencies();
+        }
+
+        private void ValidateDirtyUpward()
+        {
+            // children
+            // determine dirtiness for values which are dependent on children
             for (int i = 0; i < Children.Count; i++)
             {
-                if (!Children[i].Dirty)
-                    continue;
-
-                Dirty = true;
-                return;
+                DirtySizeHorizontal   |= SizeHorizontal   == Gooey.Size.SHRINK && Children[i].Dirty;
+                DirtySizeVertical     |= SizeVertical     == Gooey.Size.SHRINK && Children[i].Dirty;
+                DirtyLayoutHorizontal |= LayoutHorizontal != Layout.NONE       && Children[i].Dirty;
+                DirtyLayoutVertical   |= LayoutVertical   != Layout.NONE       && Children[i].Dirty;
             }
+
+            ValidateDirtyDependencies();
+        }
+
+        private void ValidateDirtyDependencies()
+        {
+            // dependencies
+            // if position is dirty and size is dependent on position via constraint, dirty
+            DirtySizeHorizontal |= DirtyPositionHorizontal && _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE;
+            DirtySizeVertical   |= DirtyPositionVertical   && _sizeConstraintVertical   != SizeConstraintVertical  .NONE;
+
+            // if horizontal size is dirty and vertical size is dependent, dirty
+            DirtySizeVertical |= DirtySizeHorizontal &&
+                    (  _sizeChaining      == SizeChaining.HORIZONTAL
+                    || _sizeMatching      == SizeMatching.HORIZONTAL
+                    || _sizeMatching      == SizeMatching.MIN
+                    || _sizeMatching      == SizeMatching.MAX
+                    || _sizeDeltaMatching == SizeMatching.HORIZONTAL
+                    || _sizeDeltaMatching == SizeMatching.MIN
+                    || _sizeDeltaMatching == SizeMatching.MAX);
+
+            // if vertical size is dirty and horizontal size is dependent, dirty
+            DirtySizeHorizontal |= DirtySizeVertical &&
+                    (  _sizeChaining      == SizeChaining.VERTICAL
+                    || _sizeMatching      == SizeMatching.VERTICAL
+                    || _sizeMatching      == SizeMatching.MIN
+                    || _sizeMatching      == SizeMatching.MAX
+                    || _sizeDeltaMatching == SizeMatching.VERTICAL
+                    || _sizeDeltaMatching == SizeMatching.MIN
+                    || _sizeDeltaMatching == SizeMatching.MAX);
+
+            // if horizontal size has changed and horizontal layout is dependent on size, dirty
+            DirtyLayoutHorizontal |= DirtySizeHorizontal && 
+                (_layoutHorizontal == Layout.SHRINK || _layoutHorizontalValue.Type == ValueType.PERCENTAGE);
+
+            // if vertical size has changed and vertical layout is dependent on size, dirty
+            DirtyLayoutVertical   |= DirtySizeVertical &&
+                (_layoutVertical == Layout.SHRINK || _layoutVerticalValue.Type == ValueType.PERCENTAGE);
         }
 
         private void ValidateParent()
@@ -547,10 +624,10 @@ namespace Gooey
             if (!TryGetComponent(out TextMeshPro))
                 return;
 
-            TextMeshProUGUI.RegisterDirtyLayoutCallback(() =>
-            {
-                Dirty = true;
-            });
+            void DirtyLayoutCallback() => Dirty = true;
+
+            TextMeshPro.UnregisterDirtyLayoutCallback(DirtyLayoutCallback);
+            TextMeshPro.RegisterDirtyLayoutCallback  (DirtyLayoutCallback);
         }
 
         private void ValidateTextMeshProUGUI()
@@ -560,11 +637,11 @@ namespace Gooey
 
             if (!TryGetComponent(out TextMeshProUGUI))
                 return;
+            
+            void DirtyLayoutCallback() => Dirty = true;
 
-            TextMeshProUGUI.RegisterDirtyLayoutCallback(() =>
-            {
-                Dirty = true;
-            });
+            TextMeshProUGUI.UnregisterDirtyLayoutCallback(DirtyLayoutCallback);
+            TextMeshProUGUI.RegisterDirtyLayoutCallback  (DirtyLayoutCallback);
         }
         #endregion
 
@@ -580,7 +657,7 @@ namespace Gooey
             Tick();
         }
 
-        public void Tick(bool dirty = false)
+        public void Tick()
         {
             if (!isActiveAndEnabled)
                 return;
@@ -591,14 +668,50 @@ namespace Gooey
                 return;
             }
 
-            Dirty |= dirty;
-
             if (!Dirty)
             {
-                TickChildren();
+                TickClean();
                 return;
             }
 
+            TickDirty();
+        }
+
+        private void TickParentless()
+        {
+            if (InPrefabMode)
+                return;
+
+            RectTransform.anchorMin   = Vector3.zero;
+            RectTransform.anchorMax   = Vector3.zero;
+
+            // validate dirt through enitre hierarchy
+            // validate dirt downward to allow inheritance of dirt from parent
+            // validate dirt upward to allow determining dirt in child dependent circumstances
+            void ValidateDirtyRecursive(Goo goo)
+            {
+                goo.ValidateDirtyDownward();
+                for (int i = 0; i < goo.Children.Count; i++)
+                {
+                    ValidateDirtyRecursive(goo.Children[i]);
+                }
+                goo.ValidateDirtyUpward();
+            }
+            ValidateDirtyRecursive(this);
+
+            TickBoxColliders();
+            TickChildren();
+
+            Dirty = false;
+        }
+
+        private void TickClean()
+        {
+            TickChildren();
+        }
+
+        private void TickDirty()
+        {
             TickPivot();
             TickSize();
             TickPosition();
@@ -614,36 +727,11 @@ namespace Gooey
             Dirty = false;
         }
 
-        private void TickParentless()
-        {
-            if (InPrefabMode)
-                return;
-
-            RectTransform.anchorMin   = Vector3.zero;
-            RectTransform.anchorMax   = Vector3.zero;
-
-            // Validate dirty throughout whole tree, children first to allow shrink/layout goo to derive dirtiness from children
-            void ValidateDirtyRecursive(Goo goo)
-            {
-                for (int i = 0; i < goo.Children.Count; i++)
-                {
-                    ValidateDirtyRecursive(goo.Children[i]);
-                }
-                goo.ValidateDirty();
-            }
-            ValidateDirtyRecursive(this);
-
-            TickBoxColliders();
-            TickChildren();
-
-            Dirty = false;
-        }
-
         private void TickChildren()
         {
             for (int i = 0; i < Children.Count; i++)
             {
-                Children[i].Tick(Dirty);
+                Children[i].Tick();
             }
         }
         #endregion
@@ -785,9 +873,9 @@ namespace Gooey
             RectTransform.anchorMin = Vector3.zero;
             RectTransform.anchorMax = Vector3.one;
 
-            if (_sizeHorizontal == Gooey.Size.EXPAND) TickSizeHorizontalExpand();
-            if (_sizeVertical   == Gooey.Size.EXPAND) TickSizeVerticalExpand  ();
-            
+            TickSizeHorizontalExpand();
+            TickSizeVerticalExpand  ();
+
             if (   _sizeHorizontal == Gooey.Size.SHRINK
                 || _sizeVertical   == Gooey.Size.SHRINK)
                 return;
@@ -804,8 +892,8 @@ namespace Gooey
             RectTransform.anchorMin = Vector3.zero;
             RectTransform.anchorMax = Vector3.one;
 
-            if (_sizeHorizontal == Gooey.Size.SHRINK) TickSizeHorizontalShrink();
-            if (_sizeVertical   == Gooey.Size.SHRINK) TickSizeVerticalShrink  ();
+            TickSizeHorizontalShrink();
+            TickSizeVerticalShrink  ();
 
             TickSizeMatching();
 
@@ -814,6 +902,9 @@ namespace Gooey
 
         private void TickSizeMatching()
         {
+            if (!DirtySizeHorizontal && !DirtySizeVertical)
+                return;
+
             switch (_sizeDeltaMatching)
             {
                 case SizeMatching.NONE: break;
@@ -842,6 +933,9 @@ namespace Gooey
 
         private void TickSizeHorizontalExpand()
         {
+            if (!DirtySizeHorizontal || _sizeHorizontal != Gooey.Size.EXPAND)
+                return;
+
             switch (_sizeHorizontalValue.Type)
             {
                 case ValueType.PERCENTAGE: SetWidthPercentage(_sizeHorizontalValue.Float); break;
@@ -852,6 +946,9 @@ namespace Gooey
 
         private void TickSizeHorizontalShrink()
         {
+            if (!DirtySizeHorizontal || _sizeHorizontal != Gooey.Size.SHRINK)
+                return;
+
             float left  = 0f;
             float right = 0f;
 
@@ -918,6 +1015,9 @@ namespace Gooey
 
         private void TickSizeVerticalExpand()
         {
+            if (!DirtySizeVertical || _sizeVertical != Gooey.Size.EXPAND)
+                return; 
+
             switch (_sizeVerticalValue.Type)
             {
                 case ValueType.PERCENTAGE: SetHeightPercentage(_sizeVerticalValue.Float); break;
@@ -928,6 +1028,9 @@ namespace Gooey
 
         private void TickSizeVerticalShrink()
         {
+            if (!DirtySizeVertical || _sizeVertical != Gooey.Size.SHRINK)
+                return;
+
             float bottom  = 0f;
             float top = 0f;
 
@@ -1228,6 +1331,9 @@ namespace Gooey
 
         private void TickPositionHorizontal()
         {
+            if (!DirtyPositionHorizontal)
+                return;
+
             if (!GetReferencePositionHorizontal(out Goo reference))
                 return;
 
@@ -1254,6 +1360,9 @@ namespace Gooey
 
         private void TickPositionVertical()
         {
+            if (!DirtyPositionVertical)
+                return;
+
             if (!GetReferencePositionVertical(out Goo reference))
                 return;
 
@@ -1282,6 +1391,12 @@ namespace Gooey
         #region Constraint
         private void TickConstraintSize()
         {
+            if (   !DirtySizeHorizontal
+                && !DirtySizeVertical
+                && !DirtyPositionHorizontal
+                && !DirtyPositionVertical)
+                return;
+
             if (    _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE
                  && _sizeConstraintVertical   != SizeConstraintVertical  .NONE)
             {
@@ -1289,8 +1404,8 @@ namespace Gooey
                 return;
             }
 
-            if (_sizeConstraintHorizontal != SizeConstraintHorizontal.NONE) TickConstraintSizeHorizontal();
-            if (_sizeConstraintVertical   != SizeConstraintVertical  .NONE) TickConstraintSizeVertical  ();
+            TickConstraintSizeHorizontal();
+            TickConstraintSizeVertical  ();
         }
 
         private void TickConstraintSizeBoth()
@@ -1394,6 +1509,9 @@ namespace Gooey
 
         private void TickConstraintSizeHorizontal()
         {
+            if (_sizeConstraintHorizontal == SizeConstraintHorizontal.NONE)
+                return;
+
             if (_sizeHorizontal == Gooey.Size.SHRINK)
                 return;
 
@@ -1463,6 +1581,9 @@ namespace Gooey
 
         private void TickConstraintSizeVertical()
         {
+            if (_sizeConstraintVertical == SizeConstraintVertical.NONE)
+                return;
+
             if (_sizeVertical == Gooey.Size.SHRINK)
                 return;
 
@@ -1532,12 +1653,21 @@ namespace Gooey
 
         private void TickConstraintPosition()
         {
-            if (_positionConstraintHorizontal != PositionConstraintHorizontal.NONE) TickConstraintPositionHorizontal();
-            if (_positionConstraintVertical   != PositionConstraintVertical  .NONE) TickConstraintPositionVertical  ();
+            if (   !DirtySizeHorizontal
+                && !DirtySizeVertical
+                && !DirtyPositionHorizontal
+                && !DirtyPositionVertical)
+                return;
+
+            TickConstraintPositionHorizontal();
+            TickConstraintPositionVertical  ();
         }
 
         private void TickConstraintPositionHorizontal()
         {
+            if (_positionConstraintHorizontal != PositionConstraintHorizontal.NONE)
+                return;
+
             if (_sizeHorizontal == Gooey.Size.SHRINK)
                 return;
 
@@ -1615,6 +1745,9 @@ namespace Gooey
 
         private void TickConstraintPositionVertical()
         {
+            if (_positionConstraintVertical == PositionConstraintVertical.NONE) 
+                return;
+
             if (_sizeVertical == Gooey.Size.SHRINK)
                 return;
 
@@ -1700,6 +1833,9 @@ namespace Gooey
 
         private void TickLayoutHorizontal()
         {
+            if (!DirtyLayoutHorizontal)
+                return;
+
             switch (_layoutHorizontal)
             {
                 case Layout.NONE  : break;
@@ -1977,6 +2113,9 @@ namespace Gooey
 
         private void TickLayoutVertical()
         {
+            if (!DirtyLayoutVertical)
+                return;
+
             switch (_layoutVertical)
             {
                 case Layout.NONE  : break;

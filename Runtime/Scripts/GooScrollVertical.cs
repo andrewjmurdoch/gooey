@@ -95,7 +95,7 @@ namespace Gooey
             float thumbScale = (1f - (_total / gooScrollableReference.RectTransform.rect.height)) * 100f;
             _gooScrollThumb.SizeVerticalValue.Type = ValueType.PERCENTAGE;
             _gooScrollThumb.SizeVerticalValue.Float = Mathf.Max(thumbScale, MIN_THUMB_SCALE);
-            _gooScrollThumb.Tick(true);
+            _gooScrollThumb.Tick();
 
             // position thumb in accordance with normalized position / total
             float thumbPadding = ((_gooScrollThumb.Height / 2f) / _gooScrollTrack.Height) * 100f;
