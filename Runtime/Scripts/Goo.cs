@@ -185,24 +185,27 @@ namespace Gooey
         [SerializeField] private SizeConstraintHorizontal _sizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
         [SerializeField] private SizeConstraintVertical   _sizeConstraintVertical   = SizeConstraintVertical  .NONE;
 
-        public Layout              LayoutHorizontal          { get { return _layoutHorizontal;          } set { DirtyLayoutHorizontal = true; _layoutHorizontal          = value; } }
-        public LayoutMode          LayoutHorizontalMode      { get { return _layoutHorizontalMode;      } set { DirtyLayoutHorizontal = true; _layoutHorizontalMode      = value; } }
-        public AlignmentHorizontal LayoutHorizontalAlignment { get { return _layoutHorizontalAlignment; } set { DirtyLayoutHorizontal = true; _layoutHorizontalAlignment = value; } }
-        public Value               LayoutHorizontalValue     { get { return _layoutHorizontalValue;     } set { DirtyLayoutHorizontal = true; _layoutHorizontalValue     = value; } }
-        public bool                LayoutHorizontalPadEdges  { get { return _layoutHorizontalPadEdges;  } set { DirtyLayoutHorizontal = true; _layoutHorizontalPadEdges  = value; } }
+        public Layout              LayoutHorizontal            { get { return _layoutHorizontal;            } set { DirtyLayoutHorizontal = true; _layoutHorizontal            = value; } }
+        public LayoutMode          LayoutHorizontalMode        { get { return _layoutHorizontalMode;        } set { DirtyLayoutHorizontal = true; _layoutHorizontalMode        = value; } }
+        public AlignmentHorizontal LayoutHorizontalAlignment   { get { return _layoutHorizontalAlignment;   } set { DirtyLayoutHorizontal = true; _layoutHorizontalAlignment   = value; } }
+        public Value               LayoutHorizontalValue       { get { return _layoutHorizontalValue;       } set { DirtyLayoutHorizontal = true; _layoutHorizontalValue       = value; } }
+        public bool                LayoutHorizontalPadEdges    { get { return _layoutHorizontalPadEdges;    } set { DirtyLayoutHorizontal = true; _layoutHorizontalPadEdges    = value; } }
+        public bool                LayoutHorizontalEquidistant { get { return _layoutHorizontalEquidistant; } set { DirtyLayoutHorizontal = true; _layoutHorizontalEquidistant = value; } }
 
         [Space(SPACER)]
-        [SerializeField] private Layout              _layoutHorizontal          = Layout.NONE;
-        [SerializeField] private LayoutMode          _layoutHorizontalMode      = LayoutMode.BOUNDS;
-        [SerializeField] private AlignmentHorizontal _layoutHorizontalAlignment = AlignmentHorizontal.LEFT;
-        [SerializeField] private Value               _layoutHorizontalValue     = new Value(ValueType.PERCENTAGE, 0f);
-        [SerializeField] private bool                _layoutHorizontalPadEdges  = true;
+        [SerializeField] private Layout              _layoutHorizontal            = Layout.NONE;
+        [SerializeField] private LayoutMode          _layoutHorizontalMode        = LayoutMode.BOUNDS;
+        [SerializeField] private AlignmentHorizontal _layoutHorizontalAlignment   = AlignmentHorizontal.LEFT;
+        [SerializeField] private Value               _layoutHorizontalValue       = new Value(ValueType.PERCENTAGE, 0f);
+        [SerializeField] private bool                _layoutHorizontalPadEdges    = true;
+        [SerializeField] private bool                _layoutHorizontalEquidistant = false;
 
-        public Layout              LayoutVertical          { get { return _layoutVertical;          } set { DirtyLayoutVertical = true; _layoutVertical          = value; } }
-        public LayoutMode          LayoutVerticalMode      { get { return _layoutVerticalMode;      } set { DirtyLayoutVertical = true; _layoutVerticalMode      = value; } }
-        public AlignmentVertical   LayoutVerticalAlignment { get { return _layoutVerticalAlignment; } set { DirtyLayoutVertical = true; _layoutVerticalAlignment = value; } }
-        public Value               LayoutVerticalValue     { get { return _layoutVerticalValue;     } set { DirtyLayoutVertical = true; _layoutVerticalValue     = value; } }
-        public bool                LayoutVerticalPadEdges  { get { return _layoutVerticalPadEdges;  } set { DirtyLayoutVertical = true; _layoutVerticalPadEdges  = value; } }
+        public Layout              LayoutVertical            { get { return _layoutVertical;            } set { DirtyLayoutVertical = true; _layoutVertical            = value; } }
+        public LayoutMode          LayoutVerticalMode        { get { return _layoutVerticalMode;        } set { DirtyLayoutVertical = true; _layoutVerticalMode        = value; } }
+        public AlignmentVertical   LayoutVerticalAlignment   { get { return _layoutVerticalAlignment;   } set { DirtyLayoutVertical = true; _layoutVerticalAlignment   = value; } }
+        public Value               LayoutVerticalValue       { get { return _layoutVerticalValue;       } set { DirtyLayoutVertical = true; _layoutVerticalValue       = value; } }
+        public bool                LayoutVerticalPadEdges    { get { return _layoutVerticalPadEdges;    } set { DirtyLayoutVertical = true; _layoutVerticalPadEdges    = value; } }
+        public bool                LayoutVerticalEquidistant { get { return _layoutVerticalEquidistant; } set { DirtyLayoutVertical = true; _layoutVerticalEquidistant = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Layout              _layoutVertical            = Layout.NONE;
@@ -210,6 +213,7 @@ namespace Gooey
         [SerializeField] private AlignmentVertical   _layoutVerticalAlignment   = AlignmentVertical.TOP;
         [SerializeField] private Value               _layoutVerticalValue       = new Value(ValueType.PERCENTAGE, 0f);
         [SerializeField] private bool                _layoutVerticalPadEdges    = true;
+        [SerializeField] private bool                _layoutVerticalEquidistant = false;
 
         [Space(SPACER)]
         [SerializeField] private float _ratioWidth  = 1f;
@@ -1956,6 +1960,15 @@ namespace Gooey
 
             void TickLayoutHorizontalExpandCentre()
             {
+                if (_layoutHorizontalEquidistant)
+                {
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    widthPadding = reference.Width / count;
+                }
+
                 float offset = 0f;
                 float[] positions = new float[Children.Count];
 
@@ -1989,6 +2002,19 @@ namespace Gooey
                 ? widthPadding
                 : 0f;
 
+                if (_layoutHorizontalEquidistant)
+                {
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    widthPadding = reference.Width / count;
+
+                    offset = _layoutHorizontalPadEdges
+                        ? widthPadding / 2f
+                        : 0f;
+                }
+
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
@@ -2007,6 +2033,19 @@ namespace Gooey
                 ? widthPadding
                 : 0f;
 
+                if (_layoutHorizontalEquidistant)
+                {
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    widthPadding = reference.Width / count;
+
+                    offset = _layoutHorizontalPadEdges
+                        ? widthPadding / 2f
+                        : 0f;
+                }
+
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
@@ -2018,7 +2057,6 @@ namespace Gooey
                     offset += widthPadding;
                 }
             }
-
 
             switch (_layoutHorizontalAlignment)
             {
@@ -2050,11 +2088,27 @@ namespace Gooey
             {
                 float offset = 0f;
 
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutHorizontalEquidistant)
+                {
+                    float width = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        width += Mathf.Abs(bounds[i].HorizontalMax - bounds[i].HorizontalMin);
+
+                    width = Mathf.Max(0f, reference.Width - width);
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    widthPadding = width / count;
+                }
+
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Upward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Upward);
@@ -2062,7 +2116,7 @@ namespace Gooey
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Rightward ? 1f : -1f;
 
-                    float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
+                    float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
                     child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
@@ -2081,6 +2135,23 @@ namespace Gooey
 
             void TickLayoutHorizontalExpandLeft()
             {
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutHorizontalEquidistant)
+                {
+                    float width = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        width += Mathf.Abs(bounds[i].HorizontalMax - bounds[i].HorizontalMin);
+
+                    width = Mathf.Max(0f, reference.Width - width);
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    widthPadding = width / count;
+                }
+
                 float offset = _layoutHorizontalPadEdges
                 ? widthPadding
                 : 0f;
@@ -2088,8 +2159,7 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Upward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Upward);
@@ -2097,7 +2167,7 @@ namespace Gooey
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Rightward ? 1f : -1f;
 
-                    float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
+                    float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
                     child.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
@@ -2110,6 +2180,23 @@ namespace Gooey
 
             void TickLayoutHorizontalExpandRight()
             {
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutHorizontalEquidistant)
+                {
+                    float width = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        width += Mathf.Abs(bounds[i].HorizontalMax - bounds[i].HorizontalMin);
+
+                    width = Mathf.Max(0f, reference.Width - width);
+                    int count = _layoutHorizontalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    widthPadding = width / count;
+                }
+
                 float offset = _layoutHorizontalPadEdges
                 ? widthPadding
                 : 0f;
@@ -2117,8 +2204,7 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Upward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Upward);
@@ -2126,7 +2212,7 @@ namespace Gooey
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Leftward ? 1f : -1f;
 
-                    float width = Mathf.Abs(bounds.HorizontalMax - bounds.HorizontalMin);
+                    float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
                     child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
@@ -2236,6 +2322,15 @@ namespace Gooey
             
             void TickLayoutVerticalExpandCentre()
             {
+                if (_layoutVerticalEquidistant)
+                {
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    heightPadding = reference.Height / count;
+                }
+
                 float offset = 0f;
                 float[] positions = new float[Children.Count];
             
@@ -2268,6 +2363,19 @@ namespace Gooey
                 float offset = _layoutVerticalPadEdges
                 ? heightPadding
                 : 0f;
+
+                if (_layoutVerticalEquidistant)
+                {
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    heightPadding = reference.Height / count;
+
+                    offset = _layoutVerticalPadEdges
+                        ? heightPadding / 2f
+                        : 0f;
+                }
             
                 for (int i = 0; i < Children.Count; i++)
                 {
@@ -2286,7 +2394,20 @@ namespace Gooey
                 float offset = _layoutVerticalPadEdges
                 ? heightPadding
                 : 0f;
-            
+
+                if (_layoutVerticalEquidistant)
+                {
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count
+                        : Mathf.Max(Children.Count - 1, 1);
+
+                    heightPadding = reference.Height / count;
+
+                    offset = _layoutVerticalPadEdges
+                        ? heightPadding / 2f
+                        : 0f;
+                }
+
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
@@ -2328,19 +2449,35 @@ namespace Gooey
             {
                 float offset = 0f;
 
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutVerticalEquidistant)
+                {
+                    float height = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        height += Mathf.Abs(bounds[i].VerticalMax - bounds[i].VerticalMin);
+
+                    height = Mathf.Max(0f, reference.Height - height);
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    heightPadding = height / count;
+                }
+
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Rightward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Rightward);
-                    
+
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Downward ? 1f : -1f;
 
-                    float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
+                    float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset - (height / 2f) - (sign * difference.magnitude);
 
                     child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
@@ -2359,6 +2496,23 @@ namespace Gooey
 
             void TickLayoutVerticalExpandBottom()
             {
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutVerticalEquidistant)
+                {
+                    float height = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        height += Mathf.Abs(bounds[i].VerticalMax - bounds[i].VerticalMin);
+
+                    height = Mathf.Max(0f, reference.Height - height);
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    heightPadding = height / count;
+                }
+
                 float offset = _layoutVerticalPadEdges
                 ? heightPadding
                 : 0f;
@@ -2366,8 +2520,7 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Rightward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Rightward);
@@ -2375,7 +2528,7 @@ namespace Gooey
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Upward ? 1f : -1f;
 
-                    float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
+                    float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
                     child.PositionVerticalAlignment   = AlignmentVertical.BOTTOM;
@@ -2388,6 +2541,23 @@ namespace Gooey
 
             void TickLayoutVerticalExpandTop()
             {
+                Bounds[] bounds = new Bounds[Children.Count];
+                for (int i = 0; i < Children.Count; i++)
+                    bounds[i] = Children[i].GetBoundsRemote(this);
+
+                if (_layoutVerticalEquidistant)
+                {
+                    float height = 0f;
+                    for (int i = 0; i < bounds.Length; i++)
+                        height += Mathf.Abs(bounds[i].VerticalMax - bounds[i].VerticalMin);
+
+                    height = Mathf.Max(0f, reference.Height - height);
+                    int count = _layoutVerticalPadEdges
+                        ? Children.Count + 1
+                        : Mathf.Max(Children.Count - 1, 1);
+                    heightPadding = height / count;
+                }
+
                 float offset = _layoutVerticalPadEdges
                 ? heightPadding
                 : 0f;
@@ -2395,8 +2565,7 @@ namespace Gooey
                 for (int i = 0; i < Children.Count; i++)
                 {
                     Goo child = Children[i];
-
-                    Bounds bounds = child.GetBoundsRemote(this);
+                    Bounds bound = bounds[i];
 
                     Vector3 projectedPivot  = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Pivot , Forward), Rightward);
                     Vector3 projectedCentre = Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(child.Centre, Forward), Rightward);
@@ -2404,7 +2573,7 @@ namespace Gooey
                     Vector3 difference = projectedPivot - projectedCentre;
                     float sign = difference.normalized == Downward ? 1f : -1f;
 
-                    float height = Mathf.Abs(bounds.VerticalMax - bounds.VerticalMin);
+                    float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
                     child.PositionVerticalAlignment   = AlignmentVertical.TOP;
