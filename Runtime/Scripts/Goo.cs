@@ -730,9 +730,7 @@ namespace Gooey
         private void TickChildren()
         {
             for (int i = 0; i < Children.Count; i++)
-            {
                 Children[i].Tick();
-            }
         }
         #endregion
 
@@ -1665,7 +1663,7 @@ namespace Gooey
 
         private void TickConstraintPositionHorizontal()
         {
-            if (_positionConstraintHorizontal != PositionConstraintHorizontal.NONE)
+            if (_positionConstraintHorizontal == PositionConstraintHorizontal.NONE)
                 return;
 
             if (_sizeHorizontal == Gooey.Size.SHRINK)
