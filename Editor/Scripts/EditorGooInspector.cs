@@ -2078,7 +2078,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].DirtyLayoutHorizontal = true;
+                        _goo[i].DirtyLayoutVertical = true;
                 });
 
             _buttonLayoutPaddingHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeLayoutHorizontalValue"     );

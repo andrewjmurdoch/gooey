@@ -381,18 +381,23 @@ namespace Gooey
         private void ValidateDirtyDownward()
         {
             // parent
-            // a goo will inherit its parents size dirtiness
-            if (_parent != null)
-            {
-                DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
-                DirtySizeVertical       |= _parent.DirtySizeVertical;
-            }
             // a parentless goo will inherit size dirtiness from rect transform
-            else
+            if (_parent == null)
             {
                 DirtySizeHorizontal |= _sizeDelta.x != _rectTransform.sizeDelta.x;
                 DirtySizeVertical   |= _sizeDelta.y != _rectTransform.sizeDelta.y;
                 _sizeDelta = _rectTransform.sizeDelta;
+            }
+            else
+            {
+                DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
+                DirtySizeVertical       |= _parent.DirtySizeVertical;
+
+                // dirty size/position if a part of a layout, and parent is dirty
+                DirtySizeHorizontal     |= _parent.LayoutHorizontal != Layout.NONE && _parent.Dirty;
+                DirtyPositionHorizontal |= _parent.LayoutHorizontal != Layout.NONE && _parent.Dirty;
+                DirtySizeVertical       |= _parent.LayoutVertical   != Layout.NONE && _parent.Dirty;
+                DirtyPositionVertical   |= _parent.LayoutVertical   != Layout.NONE && _parent.Dirty;
             }
 
             // transform
@@ -444,10 +449,10 @@ namespace Gooey
             // determine dirtiness for values which are dependent on children
             for (int i = 0; i < Children.Count; i++)
             {
-                DirtySizeHorizontal   |= SizeHorizontal   == Gooey.Size.SHRINK && Children[i].Dirty;
-                DirtySizeVertical     |= SizeVertical     == Gooey.Size.SHRINK && Children[i].Dirty;
-                DirtyLayoutHorizontal |= LayoutHorizontal != Layout.NONE       && Children[i].Dirty;
-                DirtyLayoutVertical   |= LayoutVertical   != Layout.NONE       && Children[i].Dirty;
+                DirtySizeHorizontal   |= _sizeHorizontal   == Gooey.Size.SHRINK && Children[i].Dirty;
+                DirtySizeVertical     |= _sizeVertical     == Gooey.Size.SHRINK && Children[i].Dirty;
+                DirtyLayoutHorizontal |= Children[i].Dirty;
+                DirtyLayoutVertical   |= Children[i].Dirty;
             }
 
             ValidateDirtyDependencies();
@@ -480,17 +485,13 @@ namespace Gooey
                     || _sizeDeltaMatching == SizeMatching.MIN
                     || _sizeDeltaMatching == SizeMatching.MAX);
 
-            // if horizontal size has changed and horizontal layout is dependent on size, dirty
-            DirtyLayoutHorizontal |= DirtySizeHorizontal &&
-                (  _layoutHorizontal           == Layout    .SHRINK 
-                || _layoutHorizontalMode       == LayoutMode.BOUNDS
-                || _layoutHorizontalValue.Type == ValueType .PERCENTAGE);
+            // if size is dependent on children and layout is dirty, size is dirty
+            DirtySizeHorizontal |= DirtyLayoutHorizontal && _sizeHorizontal == Gooey.Size.SHRINK;
+            DirtySizeVertical   |= DirtyLayoutVertical   && _sizeVertical   == Gooey.Size.SHRINK;
 
-            // if vertical size has changed and vertical layout is dependent on size, dirty
-            DirtyLayoutVertical |= DirtySizeVertical &&
-                (  _layoutVertical           == Layout    .SHRINK 
-                || _layoutVerticalMode       == LayoutMode.BOUNDS
-                || _layoutVerticalValue.Type == ValueType .PERCENTAGE);
+            // if size is dirty, layout is dirty
+            DirtyLayoutHorizontal |= DirtySizeHorizontal;
+            DirtyLayoutVertical   |= DirtySizeVertical;
         }
 
         private void ValidateParent()
@@ -695,19 +696,32 @@ namespace Gooey
             // validate dirt upward to allow determining dirt in child dependent circumstances
             void ValidateDirtyRecursive(Goo goo)
             {
+                // inherit dirtiness downward
                 goo.ValidateDirtyDownward();
+
+                // disseminate dirtiness downward
                 for (int i = 0; i < goo.Children.Count; i++)
-                {
                     ValidateDirtyRecursive(goo.Children[i]);
-                }
+
+                // inherit dirtiness upward
                 goo.ValidateDirtyUpward();
+
+                // diesseminate upward inherit dirtiness downward
+                for (int i = 0; i < goo.Children.Count; i++)
+                    ValidateDirtyRecursive(goo.Children[i]);
             }
             ValidateDirtyRecursive(this);
 
             TickBoxColliders();
             TickChildren();
 
-            Dirty = false;
+            void CleanRecursive(Goo goo)
+            {
+                goo.Dirty = false;
+                for (int i = 0; i < goo.Children.Count; i++)
+                    CleanRecursive(goo.Children[i]);
+            }
+            CleanRecursive(this);
         }
 
         private void TickClean()
@@ -729,8 +743,6 @@ namespace Gooey
             ReTickLayout();
             ReTickSize();
             TickBoxColliders();
-
-            Dirty = false;
         }
 
         private void TickChildren()
