@@ -131,11 +131,13 @@ namespace Gooey
         private FloatFieldDraggable _floatFieldDraggableLayoutPaddingHorizontal;
         private Button _buttonLayoutPaddingHorizontalTypeValue      = null;
         private Button _buttonLayoutPaddingHorizontalTypePercentage = null;
+        private Button _buttonLayoutPaddingHorizontalEquidistant    = null;
         private Button _buttonLayoutPaddingHorizontalEdges          = null;
 
         private FloatFieldDraggable _floatFieldDraggableLayoutPaddingVertical;
         private Button _buttonLayoutPaddingVerticalTypeValue        = null;
         private Button _buttonLayoutPaddingVerticalTypePercentage   = null;
+        private Button _buttonLayoutPaddingVerticalEquidistant      = null;
         private Button _buttonLayoutPaddingVerticalEdges            = null;
                                                                     
         private Button _buttonLayoutModeHorizontalBounds            = null;
@@ -317,11 +319,13 @@ namespace Gooey
                 _buttonLayoutPaddingHorizontalTypeValue      .SetEnabled(true);
                 _buttonLayoutPaddingHorizontalTypePercentage .SetEnabled(true);
                 _buttonLayoutPaddingHorizontalEdges          .SetEnabled(true);
+                _buttonLayoutPaddingHorizontalEquidistant    .SetEnabled(true);
                 
                 _floatFieldDraggableLayoutPaddingVertical    .Enable();
                 _buttonLayoutPaddingVerticalTypeValue        .SetEnabled(true);
                 _buttonLayoutPaddingVerticalTypePercentage   .SetEnabled(true);
                 _buttonLayoutPaddingVerticalEdges            .SetEnabled(true);
+                _buttonLayoutPaddingVerticalEquidistant      .SetEnabled(true);
                 
                 _buttonLayoutModeHorizontalBounds            .SetEnabled(true);
                 _buttonLayoutModeHorizontalPivot             .SetEnabled(true);
@@ -478,12 +482,16 @@ namespace Gooey
                     // cannot size shrink
                     _buttonSizeTypeHorizontalShrink         .SetEnabled(false);
 
-                    // cannot layout align, cannot use bounds nor pivot mode
-                    _buttonLayoutAlignmentHorizontalLeft    .SetEnabled(false);
-                    _buttonLayoutAlignmentHorizontalCentre  .SetEnabled(false);
-                    _buttonLayoutAlignmentHorizontalRight   .SetEnabled(false);
-                    _buttonLayoutModeHorizontalBounds       .SetEnabled(false);
-                    _buttonLayoutModeHorizontalPivot        .SetEnabled(false);
+                    // cannot layout align, cannot use bounds nor pivot mode, cannot equidistant padding
+                    _buttonLayoutAlignmentHorizontalLeft     .SetEnabled(false);
+                    _buttonLayoutAlignmentHorizontalCentre   .SetEnabled(false);
+                    _buttonLayoutAlignmentHorizontalRight    .SetEnabled(false);
+                    _buttonLayoutModeHorizontalBounds        .SetEnabled(false);
+                    _buttonLayoutModeHorizontalPivot         .SetEnabled(false);
+                    _buttonLayoutPaddingHorizontalEquidistant.SetEnabled(false);
+
+                    goo.LayoutHorizontalEquidistant = false;
+                    _buttonLayoutPaddingHorizontalEquidistant.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                 }
 
                 if (goo.LayoutVertical == Layout.SHRINK)
@@ -491,12 +499,32 @@ namespace Gooey
                     // cannot size shrink
                     _buttonSizeTypeVerticalShrink           .SetEnabled(false);
 
-                    // cannot layout align, cannot use bounds nor pivot mode
+                    // cannot layout align, cannot use bounds nor pivot mode, cannot equidistant padding
                     _buttonLayoutAlignmentVerticalTop       .SetEnabled(false);
                     _buttonLayoutAlignmentVerticalCentre    .SetEnabled(false);
                     _buttonLayoutAlignmentVerticalBottom    .SetEnabled(false);
                     _buttonLayoutModeVerticalBounds         .SetEnabled(false);
                     _buttonLayoutModeVerticalPivot          .SetEnabled(false);
+                    _buttonLayoutPaddingVerticalEquidistant .SetEnabled(false);
+
+                    goo.LayoutVerticalEquidistant = false;
+                    _buttonLayoutPaddingVerticalEquidistant.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+                }
+
+                if (goo.LayoutHorizontalEquidistant)
+                {
+                    // if padding is equidistant, can't set padding value
+                    _floatFieldDraggableLayoutPaddingHorizontal.Disable();
+                    _buttonLayoutPaddingHorizontalTypeValue     .SetEnabled(false);
+                    _buttonLayoutPaddingHorizontalTypePercentage.SetEnabled(false);
+                }
+
+                if (goo.LayoutVerticalEquidistant)
+                {
+                    // if padding is equidistant, can't set padding value
+                    _floatFieldDraggableLayoutPaddingVertical.Disable();
+                    _buttonLayoutPaddingVerticalTypeValue     .SetEnabled(false);
+                    _buttonLayoutPaddingVerticalTypePercentage.SetEnabled(false);
                 }
 
                 if (goo.Parent == null)
@@ -2157,7 +2185,33 @@ namespace Gooey
 
                 Validate();
             };
-            
+
+            _buttonLayoutPaddingHorizontalEquidistant = root.Q<Button>("ButtonLayoutHorizontalEquidistant");
+
+            if (_goo.All(goo => goo.LayoutHorizontalEquidistant))
+                _buttonLayoutPaddingHorizontalEquidistant.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+            _buttonLayoutPaddingHorizontalEquidistant.clicked += () =>
+            {
+                if (_goo.All(goo => goo.LayoutHorizontalEquidistant))
+                {
+                    _buttonLayoutPaddingHorizontalEquidistant.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                    for (int i = 0; i < _goo.Length; i++)
+                        _goo[i].LayoutHorizontalEquidistant = false;
+
+                    Validate();
+                    return;
+                }
+
+                _buttonLayoutPaddingHorizontalEquidistant.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                
+                for (int i = 0; i < _goo.Length; i++)
+                    _goo[i].LayoutHorizontalEquidistant = true;
+
+                Validate();
+            };
+
             _buttonLayoutPaddingVerticalTypeValue      = root.Q<Button>("ButtonValueTypeLayoutVerticalValue"     );
             _buttonLayoutPaddingVerticalTypePercentage = root.Q<Button>("ButtonValueTypeLayoutVerticalPercentage");
 
@@ -2225,6 +2279,32 @@ namespace Gooey
                 
                 for (int i = 0; i < _goo.Length; i++)
                     _goo[i].LayoutVerticalPadEdges = true;
+
+                Validate();
+            };
+
+            _buttonLayoutPaddingVerticalEquidistant = root.Q<Button>("ButtonLayoutVerticalEquidistant");
+
+            if (_goo.All(goo => goo.LayoutVerticalEquidistant))
+                _buttonLayoutPaddingVerticalEquidistant.AddToClassList(TOGGLE_BUTTON_PRESSED);
+
+            _buttonLayoutPaddingVerticalEquidistant.clicked += () =>
+            {
+                if (_goo.All(goo => goo.LayoutVerticalEquidistant))
+                {
+                    _buttonLayoutPaddingVerticalEquidistant.RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
+
+                    for (int i = 0; i < _goo.Length; i++)
+                        _goo[i].LayoutVerticalEquidistant = false;
+
+                    Validate();
+                    return;
+                }
+
+                _buttonLayoutPaddingVerticalEquidistant.AddToClassList(TOGGLE_BUTTON_PRESSED);
+                
+                for (int i = 0; i < _goo.Length; i++)
+                    _goo[i].LayoutVerticalEquidistant = true;
 
                 Validate();
             };
