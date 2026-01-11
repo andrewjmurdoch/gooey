@@ -384,6 +384,9 @@ namespace Gooey
                     _buttonConstraintsSizeHorizontalBoth     .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                     _buttonConstraintsSizeHorizontalRight    .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                     goo.SizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
+
+                    // cannot layout shrink
+                    _buttonLayoutTypeHorizontalShrink.SetEnabled(false);
                 }
 
                 if (goo.SizeVertical == Size.SHRINK)
@@ -434,6 +437,9 @@ namespace Gooey
                     _buttonConstraintsSizeVerticalBoth      .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                     _buttonConstraintsSizeVerticalTop       .RemoveFromClassList(TOGGLE_BUTTON_PRESSED);
                     goo.SizeConstraintVertical = SizeConstraintVertical.NONE;
+
+                    // cannot layout shrink
+                    _buttonLayoutTypeVerticalShrink.SetEnabled(false);
                 }
 
                 // size chaining
@@ -469,6 +475,10 @@ namespace Gooey
                 // layout
                 if (goo.LayoutHorizontal == Layout.SHRINK)
                 {
+                    // cannot size shrink
+                    _buttonSizeTypeHorizontalShrink         .SetEnabled(false);
+
+                    // cannot layout align, cannot use bounds nor pivot mode
                     _buttonLayoutAlignmentHorizontalLeft    .SetEnabled(false);
                     _buttonLayoutAlignmentHorizontalCentre  .SetEnabled(false);
                     _buttonLayoutAlignmentHorizontalRight   .SetEnabled(false);
@@ -478,6 +488,10 @@ namespace Gooey
 
                 if (goo.LayoutVertical == Layout.SHRINK)
                 {
+                    // cannot size shrink
+                    _buttonSizeTypeVerticalShrink           .SetEnabled(false);
+
+                    // cannot layout align, cannot use bounds nor pivot mode
                     _buttonLayoutAlignmentVerticalTop       .SetEnabled(false);
                     _buttonLayoutAlignmentVerticalCentre    .SetEnabled(false);
                     _buttonLayoutAlignmentVerticalBottom    .SetEnabled(false);
