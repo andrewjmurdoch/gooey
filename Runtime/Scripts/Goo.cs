@@ -459,6 +459,10 @@ namespace Gooey
             DirtySizeHorizontal |= DirtyPositionHorizontal && _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE;
             DirtySizeVertical   |= DirtyPositionVertical   && _sizeConstraintVertical   != SizeConstraintVertical  .NONE;
 
+            // if size is dirty and positino is dependent on size via constraint, dirty
+            DirtyPositionHorizontal |= DirtySizeHorizontal && _positionConstraintHorizontal != PositionConstraintHorizontal.NONE;
+            DirtyPositionVertical   |= DirtySizeVertical   && _positionConstraintVertical   != PositionConstraintVertical  .NONE;
+
             // if horizontal size is dirty and vertical size is dependent, dirty
             DirtySizeVertical |= DirtySizeHorizontal &&
                     (  _sizeChaining      == SizeChaining.HORIZONTAL
