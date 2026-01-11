@@ -790,7 +790,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtyPositionHorizontal = true;
                 });
 
             _floatFieldDraggablePositionVertical = new FloatFieldDraggable(
@@ -799,7 +799,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtyPositionVertical = true;
                 });
 
             _buttonPositionHorizontalTypeValue      = root.Q<Button>("ButtonValueTypePositionHorizontalValue"     );
@@ -1172,7 +1172,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtySizeHorizontal = true;
                 });
             _floatFieldDraggableSizeVertical   = new FloatFieldDraggable(
                 root.Q<FloatField>("SizeVerticalFloatField"), 
@@ -1180,7 +1180,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtySizeVertical = true;
                 });
 
             _buttonSizeHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeSizeHorizontalValue"     );
@@ -2056,7 +2056,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtyLayoutHorizontal = true;
                 });
             _floatFieldDraggableLayoutPaddingVertical   = new FloatFieldDraggable(
                 root.Q<FloatField>("LayoutVerticalFloatField"), 
@@ -2064,7 +2064,7 @@ namespace Gooey
                 (float value) =>
                 {
                     for (int i = 0; i < _goo.Length; i++)
-                        _goo[i].Dirty = true;
+                        _goo[i].DirtyLayoutHorizontal = true;
                 });
 
             _buttonLayoutPaddingHorizontalTypeValue      = root.Q<Button>("ButtonValueTypeLayoutHorizontalValue"     );

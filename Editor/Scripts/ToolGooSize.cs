@@ -323,7 +323,7 @@ namespace Gooey
             if (!EditorGUI.EndChangeCheck())
                 return false;
 
-            goo.Dirty = true;
+            goo.DirtySizeHorizontal = true;
 
             Undo.RecordObject(goo, "Changed Goo Size");
 
@@ -457,7 +457,7 @@ namespace Gooey
             if (!EditorGUI.EndChangeCheck())
                 return false;
 
-            goo.Dirty = true;
+            goo.DirtySizeVertical = true;
 
             Undo.RecordObject(goo, "Changed Goo Size");
 

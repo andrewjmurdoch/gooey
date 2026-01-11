@@ -136,7 +136,7 @@ namespace Gooey
                 return false;
 
             for (int i = 0; i < group.Count; i++)
-                group[i].Dirty = true;
+                group[i].DirtyPositionHorizontal = true;
 
             Undo.RecordObjects(group.ToArray(), "Changed Goo Position");
 
@@ -237,7 +237,7 @@ namespace Gooey
                 return false;
 
             for (int i = 0; i < group.Count; i++)
-                group[i].Dirty = true;
+                group[i].DirtyPositionVertical = true;
 
             Undo.RecordObjects(group.ToArray(), "Changed Goo Position");
 
@@ -337,7 +337,10 @@ namespace Gooey
                 return false;
 
             for (int i = 0; i < group.Count; i++)
-                group[i].Dirty = true;
+            {
+                group[i].DirtyPositionHorizontal = true;
+                group[i].DirtyPositionVertical   = true;
+            }
 
             Undo.RecordObjects(group.ToArray(), "Changed Goo Position");
 

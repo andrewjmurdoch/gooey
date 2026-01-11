@@ -381,14 +381,13 @@ namespace Gooey
         private void ValidateDirtyDownward()
         {
             // parent
-            // a goo will inherit it's parents position/size dirtiness
+            // a goo will inherit its parents size dirtiness
             if (_parent != null)
             {
-                DirtyPositionHorizontal |= _parent.DirtyPositionHorizontal;
-                DirtyPositionVertical   |= _parent.DirtyPositionVertical;
                 DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
                 DirtySizeVertical       |= _parent.DirtySizeVertical;
             }
+            // a parentless goo will inherit size dirtiness from rect transform
             else
             {
                 DirtySizeHorizontal |= _sizeDelta.x != _rectTransform.sizeDelta.x;
@@ -624,7 +623,8 @@ namespace Gooey
             if (!TryGetComponent(out TextMeshPro))
                 return;
 
-            void DirtyLayoutCallback() => Dirty = true;
+            void DirtyLayoutCallback() 
+                => Dirty = true;
 
             TextMeshPro.UnregisterDirtyLayoutCallback(DirtyLayoutCallback);
             TextMeshPro.RegisterDirtyLayoutCallback  (DirtyLayoutCallback);
@@ -638,7 +638,8 @@ namespace Gooey
             if (!TryGetComponent(out TextMeshProUGUI))
                 return;
             
-            void DirtyLayoutCallback() => Dirty = true;
+            void DirtyLayoutCallback() 
+                => Dirty = true;
 
             TextMeshProUGUI.UnregisterDirtyLayoutCallback(DirtyLayoutCallback);
             TextMeshProUGUI.RegisterDirtyLayoutCallback  (DirtyLayoutCallback);
