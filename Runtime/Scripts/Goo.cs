@@ -481,12 +481,16 @@ namespace Gooey
                     || _sizeDeltaMatching == SizeMatching.MAX);
 
             // if horizontal size has changed and horizontal layout is dependent on size, dirty
-            DirtyLayoutHorizontal |= DirtySizeHorizontal && 
-                (_layoutHorizontal == Layout.SHRINK || _layoutHorizontalValue.Type == ValueType.PERCENTAGE);
+            DirtyLayoutHorizontal |= DirtySizeHorizontal &&
+                (  _layoutHorizontal           == Layout    .SHRINK 
+                || _layoutHorizontalMode       == LayoutMode.BOUNDS
+                || _layoutHorizontalValue.Type == ValueType .PERCENTAGE);
 
             // if vertical size has changed and vertical layout is dependent on size, dirty
-            DirtyLayoutVertical   |= DirtySizeVertical &&
-                (_layoutVertical == Layout.SHRINK || _layoutVerticalValue.Type == ValueType.PERCENTAGE);
+            DirtyLayoutVertical |= DirtySizeVertical &&
+                (  _layoutVertical           == Layout    .SHRINK 
+                || _layoutVerticalMode       == LayoutMode.BOUNDS
+                || _layoutVerticalValue.Type == ValueType .PERCENTAGE);
         }
 
         private void ValidateParent()
@@ -722,6 +726,7 @@ namespace Gooey
 
             TickChildren();
 
+            ReTickLayout();
             ReTickSize();
             TickBoxColliders();
 
@@ -1826,8 +1831,25 @@ namespace Gooey
         #region Layout
         private void TickLayout()
         {
-            TickLayoutHorizontal();
-            TickLayoutVertical  ();
+            bool tickHorizontal = DirtyLayoutHorizontal && !(_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
+            bool tickVertical   = DirtyLayoutVertical   && !(_layoutVertical   == Layout.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
+
+            if (tickHorizontal) TickLayoutHorizontal();
+            if (tickVertical  ) TickLayoutVertical  ();
+        }
+
+        private void ReTickLayout()
+        {
+            bool tickHorizontal = DirtyLayoutHorizontal && (_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
+            bool tickVertical   = DirtyLayoutVertical   && (_layoutVertical   == Layout.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
+
+            if (!tickHorizontal && !tickVertical)
+                return;
+
+            if (tickHorizontal) TickLayoutHorizontal();
+            if (tickVertical  ) TickLayoutVertical  ();
+
+            TickChildren();
         }
 
         private void TickLayoutHorizontal()
