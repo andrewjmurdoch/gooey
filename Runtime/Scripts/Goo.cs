@@ -392,12 +392,6 @@ namespace Gooey
             {
                 DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
                 DirtySizeVertical       |= _parent.DirtySizeVertical;
-
-                // dirty size/position if a part of a layout, and parent is dirty
-                DirtySizeHorizontal     |= _parent.LayoutHorizontal != Layout.NONE && _parent.Dirty;
-                DirtyPositionHorizontal |= _parent.LayoutHorizontal != Layout.NONE && _parent.Dirty;
-                DirtySizeVertical       |= _parent.LayoutVertical   != Layout.NONE && _parent.Dirty;
-                DirtyPositionVertical   |= _parent.LayoutVertical   != Layout.NONE && _parent.Dirty;
             }
 
             // transform
@@ -451,8 +445,8 @@ namespace Gooey
             {
                 DirtySizeHorizontal   |= _sizeHorizontal   == Gooey.Size.SHRINK && Children[i].Dirty;
                 DirtySizeVertical     |= _sizeVertical     == Gooey.Size.SHRINK && Children[i].Dirty;
-                DirtyLayoutHorizontal |= Children[i].Dirty;
-                DirtyLayoutVertical   |= Children[i].Dirty;
+                DirtyLayoutHorizontal |= _layoutHorizontal != Layout.NONE       && Children[i].Dirty;
+                DirtyLayoutVertical   |= _layoutHorizontal != Layout.NONE       && Children[i].Dirty;
             }
 
             ValidateDirtyDependencies();
@@ -485,13 +479,17 @@ namespace Gooey
                     || _sizeDeltaMatching == SizeMatching.MIN
                     || _sizeDeltaMatching == SizeMatching.MAX);
 
-            // if size is dependent on children and layout is dirty, size is dirty
-            DirtySizeHorizontal |= DirtyLayoutHorizontal && _sizeHorizontal == Gooey.Size.SHRINK;
-            DirtySizeVertical   |= DirtyLayoutVertical   && _sizeVertical   == Gooey.Size.SHRINK;
+            // if horizontal size has changed and horizontal layout is dependent on size, dirty
+            DirtyLayoutHorizontal |= DirtySizeHorizontal &&
+                (  _layoutHorizontal           == Layout    .SHRINK 
+                || _layoutHorizontalMode       == LayoutMode.BOUNDS
+                || _layoutHorizontalValue.Type == ValueType .PERCENTAGE);
 
-            // if size is dirty, layout is dirty
-            DirtyLayoutHorizontal |= DirtySizeHorizontal;
-            DirtyLayoutVertical   |= DirtySizeVertical;
+            // if vertical size has changed and vertical layout is dependent on size, dirty
+            DirtyLayoutVertical |= DirtySizeVertical &&
+                (  _layoutVertical           == Layout    .SHRINK 
+                || _layoutVerticalMode       == LayoutMode.BOUNDS
+                || _layoutVerticalValue.Type == ValueType .PERCENTAGE);
         }
 
         private void ValidateParent()
