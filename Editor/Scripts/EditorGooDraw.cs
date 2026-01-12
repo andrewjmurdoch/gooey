@@ -105,7 +105,7 @@ namespace Gooey
 
             void Draw(Drawn drawn)
             {
-                if (SceneVisibilityManager.instance.IsHidden(drawn.Goo.gameObject))
+                if (drawn.Goo == null || SceneVisibilityManager.instance.IsHidden(drawn.Goo.gameObject))
                     return;
 
                 Color color = drawn.Color;
