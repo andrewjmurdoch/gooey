@@ -2797,7 +2797,7 @@ namespace Gooey
             if (BoxCollider == null)
                 return;
 
-            BoxCollider.center = Centre - Pivot;
+            BoxCollider.center = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
             BoxCollider.size = new Vector3(RectTransform.rect.size.x, RectTransform.rect.size.y, BoxCollider.size.z);
         }
 
@@ -2805,8 +2805,8 @@ namespace Gooey
         {
             if (BoxCollider2D == null)
                 return;
-
-            BoxCollider2D.offset = Centre - Pivot;
+            
+            BoxCollider2D.offset = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
             BoxCollider2D.size = RectTransform.rect.size;
         }
         #endregion
