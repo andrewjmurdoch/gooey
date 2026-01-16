@@ -396,6 +396,8 @@ namespace Gooey
             {
                 DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
                 DirtySizeVertical       |= _parent.DirtySizeVertical;
+                DirtyPositionHorizontal |= _parent.DirtySizeHorizontal;
+                DirtyPositionVertical   |= _parent.DirtySizeVertical;
             }
 
             // transform
