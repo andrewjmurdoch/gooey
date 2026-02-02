@@ -9,8 +9,6 @@ namespace Gooey
 {
     public partial class EditorGoo : Editor
     {
-        private bool _draw = true;
-
         private const float LINE_THICKNESS     = 2f;
         private const float HANDLE_SCALE_PIVOT = 18.00f;
         private const float ALPHA_RANGE        = 5f;
@@ -87,7 +85,7 @@ namespace Gooey
                 drawn.Add(new Drawn(goo, GetColor(goo, depth), GetAlpha(goo, depth)));
 
                 for (int i = 0; i < goo.Children.Count; i++)
-                    GetDrawn(goo.Children[i], depth + 1);                
+                    GetDrawn(goo.Children[i], depth + 1);
             }
             GetDrawn(root, 0);
 
@@ -96,20 +94,13 @@ namespace Gooey
 
         public void Draw()
         {
-            if (Event.current.type == EventType.Layout)
-                return;
-
-            if (!_draw)
-                return;
-            _draw = false;
-
             void Draw(Drawn drawn)
             {
                 if (drawn.Goo == null || SceneVisibilityManager.instance.IsHidden(drawn.Goo.gameObject))
                     return;
 
                 Color color = drawn.Color;
-                color.a = drawn.Alpha;
+                color.a = drawn.Alpha / _goo.Length;
                 Handles.color = color;
 
                 Handles.DrawLine(drawn.Goo.A, drawn.Goo.B, LINE_THICKNESS);

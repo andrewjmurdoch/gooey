@@ -15,7 +15,6 @@ namespace Gooey
         public void OnEnable()
         {
             EditorApplication.update += Tick;
-            EditorApplication.update += Redraw;
 
             List<Goo> goo = new List<Goo>();
             for (int i = 0; i < Selection.gameObjects.Length; i++)
@@ -52,7 +51,6 @@ namespace Gooey
         public void OnDisable()
         {
             EditorApplication.update -= Tick;
-            EditorApplication.update -= Redraw;
         }
 
         public void OnSceneGUI()
@@ -86,11 +84,6 @@ namespace Gooey
             }
 
             _inspector.style.display = DisplayStyle.None;
-        }
-
-        private void Redraw()
-        {
-            _draw = true;
         }
     }
 }
