@@ -1889,6 +1889,9 @@ namespace Gooey
         #region Layout
         private void TickLayout()
         {
+            if (Children.Count <= 0)
+                return;
+
             bool tickHorizontal = DirtyLayoutHorizontal && !(_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
             bool tickVertical   = DirtyLayoutVertical   && !(_layoutVertical   == Layout.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
 
