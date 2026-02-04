@@ -1984,8 +1984,7 @@ namespace Gooey
         private void TickLayoutHorizontalExpandPivot()
         {
             Goo reference = this;
-            if ((_sizeHorizontal == Gooey.Size.SHRINK || _sizeHorizontalValue.Float <= 0f)
-                && !GetReferenceSizeHorizontal(out reference))
+            if (_sizeHorizontal == Gooey.Size.SHRINK && !GetReferenceSizeHorizontal(out reference))
                 return;
                 
             float widthPadding;
@@ -2109,10 +2108,9 @@ namespace Gooey
         private void TickLayoutHorizontalExpandBounds()
         {
             Goo reference = this;
-            if ((_sizeHorizontal == Gooey.Size.SHRINK || _sizeHorizontalValue.Float <= 0f)
-                && !GetReferenceSizeHorizontal(out reference))
+            if (_sizeHorizontal == Gooey.Size.SHRINK && !GetReferenceSizeHorizontal(out reference))
                 return;
-                
+
             float widthPadding;
             switch (_layoutHorizontalValue.Type)
             {
@@ -2121,7 +2119,6 @@ namespace Gooey
                 default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
             }
 
-            //float r = reference.Width   != 0 ? reference.Width   : 1f;
             float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
 
             void TickLayoutHorizontalExpandCentre()
@@ -2346,10 +2343,9 @@ namespace Gooey
         private void TickLayoutVerticalExpandPivot()
         {
             Goo reference = this;
-            if ((_sizeVertical == Gooey.Size.SHRINK || _sizeVerticalValue.Float <= 0f)
-                && !GetReferenceSizeVertical(out reference))
+            if (_sizeVertical == Gooey.Size.SHRINK && !GetReferenceSizeVertical(out reference))
                 return;
-                
+
             float heightPadding;
             switch (_layoutVerticalValue.Type)
             {
@@ -2471,10 +2467,9 @@ namespace Gooey
         private void TickLayoutVerticalExpandBounds()
         {
             Goo reference = this;
-            if ((_sizeVertical == Gooey.Size.SHRINK || _sizeVerticalValue.Float <= 0f)
-                && !GetReferenceSizeVertical(out reference))
+            if (_sizeVertical == Gooey.Size.SHRINK && !GetReferenceSizeVertical(out reference))
                 return;
-                
+
             float heightPadding;
             switch (_layoutVerticalValue.Type)
             {
