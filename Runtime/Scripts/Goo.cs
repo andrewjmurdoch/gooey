@@ -394,10 +394,18 @@ namespace Gooey
             }
             else
             {
+                // inherit dirty size + position from parent with dirty size
                 DirtySizeHorizontal     |= _parent.DirtySizeHorizontal;
                 DirtySizeVertical       |= _parent.DirtySizeVertical;
                 DirtyPositionHorizontal |= _parent.DirtySizeHorizontal;
                 DirtyPositionVertical   |= _parent.DirtySizeVertical;
+
+                // dirty position if parent goo has moved, and child goo position reference isn't parent goo
+                GetReferencePositionHorizontal(out Goo referencePositionHorizontal);
+                GetReferencePositionVertical  (out Goo referencePositionVertical  );
+
+                DirtyPositionHorizontal |= _parent.DirtyPositionHorizontal && _parent != referencePositionHorizontal;
+                DirtyPositionVertical   |= _parent.DirtyPositionVertical   && _parent != referencePositionVertical;
             }
 
             // transform
