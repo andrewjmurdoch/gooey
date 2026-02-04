@@ -1284,8 +1284,23 @@ namespace Gooey
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yR = _parent.Scale.y != 0f ? _parent.Scale.y : 1f;
 
-            sizeDelta.y = (_ratioHeight * (Width / xL)) - (_parent.Height / yR);
+            float height = _ratioHeight * (Width / xL);
+            sizeDelta.y = height - (_parent.Height / yR);
             RectTransform.sizeDelta = sizeDelta;
+
+            if (!GetReferenceSizeVertical(out Goo reference))
+                return;
+
+            float r = reference.RectTransform.rect.height != 0f 
+                ? reference.RectTransform.rect.height
+                : 0f;
+            
+            switch (_sizeVerticalValue.Type)
+            {
+                case ValueType.DELTA     : _sizeVerticalValue.Float = sizeDelta.y; break;
+                case ValueType.PERCENTAGE: _sizeVerticalValue.Float = (height / r) * 100f; break;
+                case ValueType.VALUE     : _sizeVerticalValue.Float = height; break;
+            }
         }
 
         private void TickSizeChainingVertical()
@@ -1297,8 +1312,23 @@ namespace Gooey
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
 
-            sizeDelta.x = (_ratioWidth * (Height / yL)) - (_parent.Width / xR);
+            float width = _ratioWidth * (Height / yL);
+            sizeDelta.x = width - (_parent.Width / xR);
             RectTransform.sizeDelta = sizeDelta;
+
+            if (!GetReferenceSizeHorizontal(out Goo reference))
+                return;
+
+            float r = reference.RectTransform.rect.width != 0f 
+                ? reference.RectTransform.rect.width
+                : 0f;
+            
+            switch (_sizeHorizontalValue.Type)
+            {
+                case ValueType.DELTA     : _sizeHorizontalValue.Float = sizeDelta.x; break;
+                case ValueType.PERCENTAGE: _sizeHorizontalValue.Float = (width / r) * 100f; break;
+                case ValueType.VALUE     : _sizeHorizontalValue.Float = width; break;
+            }
         }
 
         private void SetWidthPercentage(float width)
