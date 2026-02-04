@@ -479,23 +479,25 @@ namespace Gooey
 
             // if horizontal size is dirty and vertical size is dependent, dirty
             DirtySizeVertical |= DirtySizeHorizontal &&
-                    (  _sizeChaining      == SizeChaining.HORIZONTAL
-                    || _sizeMatching      == SizeMatching.HORIZONTAL
-                    || _sizeMatching      == SizeMatching.MIN
-                    || _sizeMatching      == SizeMatching.MAX
-                    || _sizeDeltaMatching == SizeMatching.HORIZONTAL
-                    || _sizeDeltaMatching == SizeMatching.MIN
-                    || _sizeDeltaMatching == SizeMatching.MAX);
+                    (  _sizeChaining             == SizeChaining.HORIZONTAL
+                    || _sizeMatching             == SizeMatching.HORIZONTAL
+                    || _sizeMatching             == SizeMatching.MIN
+                    || _sizeMatching             == SizeMatching.MAX
+                    || _sizeDeltaMatching        == SizeMatching.HORIZONTAL
+                    || _sizeDeltaMatching        == SizeMatching.MIN
+                    || _sizeDeltaMatching        == SizeMatching.MAX
+                    || _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE);
 
             // if vertical size is dirty and horizontal size is dependent, dirty
             DirtySizeHorizontal |= DirtySizeVertical &&
-                    (  _sizeChaining      == SizeChaining.VERTICAL
-                    || _sizeMatching      == SizeMatching.VERTICAL
-                    || _sizeMatching      == SizeMatching.MIN
-                    || _sizeMatching      == SizeMatching.MAX
-                    || _sizeDeltaMatching == SizeMatching.VERTICAL
-                    || _sizeDeltaMatching == SizeMatching.MIN
-                    || _sizeDeltaMatching == SizeMatching.MAX);
+                    (  _sizeChaining           == SizeChaining.VERTICAL
+                    || _sizeMatching           == SizeMatching.VERTICAL
+                    || _sizeMatching           == SizeMatching.MIN
+                    || _sizeMatching           == SizeMatching.MAX
+                    || _sizeDeltaMatching      == SizeMatching.VERTICAL
+                    || _sizeDeltaMatching      == SizeMatching.MIN
+                    || _sizeDeltaMatching      == SizeMatching.MAX
+                    || _sizeConstraintVertical != SizeConstraintVertical.NONE);
 
             // if horizontal size has changed and horizontal layout is dependent on size, dirty
             DirtyLayoutHorizontal |= DirtySizeHorizontal &&
@@ -1466,8 +1468,11 @@ namespace Gooey
                 return;
             }
 
-            TickConstraintSizeHorizontal();
-            TickConstraintSizeVertical  ();
+            if ((DirtySizeHorizontal || DirtyPositionHorizontal) && _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE)
+                TickConstraintSizeHorizontal();
+
+            if ((DirtySizeVertical || DirtyPositionVertical) && _sizeConstraintVertical != SizeConstraintVertical.NONE)
+                TickConstraintSizeVertical();
         }
 
         private void TickConstraintSizeBoth()
