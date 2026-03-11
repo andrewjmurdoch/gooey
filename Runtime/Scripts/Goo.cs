@@ -2826,6 +2826,16 @@ namespace Gooey
 
             return bounds;
         }
+
+        public bool InBounds(Goo goo, float tolerance = 0f)
+        {
+            Bounds bounds = GetBoundsLocal(goo);
+
+            return (Height / 2f) + tolerance >= bounds.VerticalMax
+               &&  (Width  / 2f) + tolerance >= bounds.HorizontalMax
+               && -(Height / 2f) - tolerance <= bounds.VerticalMin
+               && -(Width  / 2f) - tolerance <= bounds.HorizontalMin;
+        }
         #endregion
 
         #region BoxColliders
