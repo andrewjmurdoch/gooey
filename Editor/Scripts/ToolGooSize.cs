@@ -290,7 +290,8 @@ namespace Gooey
         private bool HandleSizeChangeHorizontalSingle(Group group)
         {
             Goo goo = group.Members[0].Goo;
-            if (!goo.GetReferenceSizeHorizontal(out Goo reference));
+            if (!goo.GetReferenceSizeHorizontal(out Goo reference))
+                return false;
 
             Vector3 position  = goo.PivotHorizontal > 0 ?  goo.Left      : goo.Right;
             Vector3 direction = goo.PivotHorizontal > 0 ? -goo.Rightward : goo.Rightward;
@@ -424,7 +425,8 @@ namespace Gooey
         private bool HandleSizeChangeVerticalSingle(Group group)
         {
             Goo goo = group.Members[0].Goo;
-            if (!goo.GetReferenceSizeVertical(out Goo reference));
+            if (!goo.GetReferenceSizeVertical(out Goo reference))
+                return false;
 
             Vector3 position  = goo.PivotVertical > 0 ?  goo.Bottom : goo.Top;
             Vector3 direction = goo.PivotVertical > 0 ? -goo.Upward : goo.Upward;

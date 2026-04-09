@@ -67,12 +67,12 @@ namespace Gooey
             }
         }
 
-        public bool DirtyPositionHorizontal = true;
-        public bool DirtyPositionVertical   = true;
-        public bool DirtySizeHorizontal     = true;
-        public bool DirtySizeVertical       = true;
-        public bool DirtyLayoutHorizontal   = true;
-        public bool DirtyLayoutVertical     = true;
+        [HideInInspector] public bool DirtyPositionHorizontal = true;
+        [HideInInspector] public bool DirtyPositionVertical   = true;
+        [HideInInspector] public bool DirtySizeHorizontal     = true;
+        [HideInInspector] public bool DirtySizeVertical       = true;
+        [HideInInspector] public bool DirtyLayoutHorizontal   = true;
+        [HideInInspector] public bool DirtyLayoutVertical     = true;
 
         // goo transform
         private Vector3    _localPosition = Vector3.zero;
@@ -86,9 +86,7 @@ namespace Gooey
             set 
             { 
                 DirtyPositionHorizontal = true;
-
-                float pivotHorizontal = _pivotHorizontal;
-                _pivotHorizontal = value;
+                _pivotHorizontal        = value;
                 
                 ValidateChildReferencesHorizontal();
             }
@@ -100,9 +98,7 @@ namespace Gooey
             set 
             { 
                 DirtyPositionVertical = true;
-
-                float pivotVertical = _pivotVertical;
-                _pivotVertical = value;
+                _pivotVertical        = value;
 
                 ValidateChildReferencesVertical();
             }
@@ -112,7 +108,6 @@ namespace Gooey
         [Space(SPACER)]
         [SerializeField, Range(-1f, 1f)] private float _pivotHorizontal = 0f;
         [SerializeField, Range(-1f, 1f)] private float _pivotVertical   = 0f;
-
         
         public Goo ReferencePositionHorizontalOverride { get { return _referencePositionHorizontalOverride; } set { DirtyPositionHorizontal = true; _referencePositionHorizontalOverride = value; } }
         public Goo ReferencePositionVerticalOverride   { get { return _referencePositionVerticalOverride;   } set { DirtyPositionVertical   = true; _referencePositionVerticalOverride   = value; } }
@@ -1347,6 +1342,9 @@ namespace Gooey
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
             sizeDelta.x = Mathf.Max(-reference, width - reference);
+            if (float.IsInfinity(sizeDelta.x) || float.IsNaN((sizeDelta.x)))
+                sizeDelta.x = 1f;
+            
             RectTransform.sizeDelta = sizeDelta;
         }
 
@@ -1356,6 +1354,9 @@ namespace Gooey
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
             sizeDelta.x = Mathf.Max(-reference, width);
+            if (float.IsInfinity(sizeDelta.x) || float.IsNaN((sizeDelta.x)))
+                sizeDelta.x = 1f;
+            
             RectTransform.sizeDelta = sizeDelta;
         }
 
@@ -1373,6 +1374,9 @@ namespace Gooey
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
             sizeDelta.y = Mathf.Max(-reference, height - reference);
+            if (float.IsInfinity(sizeDelta.y) || float.IsNaN((sizeDelta.y)))
+                sizeDelta.y = 1f;
+            
             RectTransform.sizeDelta = sizeDelta;
         }
 
@@ -1382,6 +1386,9 @@ namespace Gooey
             Vector2 sizeDelta = RectTransform.sizeDelta;
 
             sizeDelta.y = Mathf.Max(-reference, height);
+            if (float.IsInfinity(sizeDelta.y) || float.IsNaN((sizeDelta.y)))
+                sizeDelta.y = 1f;
+            
             RectTransform.sizeDelta = sizeDelta;
         }
         #endregion
