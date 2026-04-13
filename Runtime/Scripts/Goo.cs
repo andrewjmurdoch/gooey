@@ -698,9 +698,6 @@ namespace Gooey
 
         private void TickParentless()
         {
-            if (InPrefabMode)
-                return;
-
             RectTransform.anchorMin   = Vector3.zero;
             RectTransform.anchorMax   = Vector3.zero;
 
