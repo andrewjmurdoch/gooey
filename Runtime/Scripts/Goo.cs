@@ -287,7 +287,7 @@ namespace Gooey
 
             _sizeDeltaMatching             = SizeMatching.NONE;
 
-            if (_parent == null)
+            if (!_parent)
             {
                 _sizeHorizontalValue.Type  = ValueType.VALUE;
                 _sizeHorizontalValue.Float = 1f;
@@ -549,7 +549,7 @@ namespace Gooey
         private void ValidateRoot()
         {
             _root = this;
-            while (_root.Parent != null)
+            while (_root.Parent)
                 _root = _root.Parent;
         }
 
@@ -790,7 +790,7 @@ namespace Gooey
         {
             reference = _parent;
 
-            if (reference == null)
+            if (!reference)
                 return false;
 
             if (reference.SizeHorizontal == Gooey.Size.SHRINK)
@@ -860,50 +860,22 @@ namespace Gooey
 
         public bool GetReferencePositionHorizontal(out Goo reference)
         {
-            if (_referencePositionHorizontalOverride != null)
-            {
-                reference = _referencePositionHorizontalOverride;
-                return true;
-            }
-
-            reference = _referencePositionHorizontal;
-            return reference;
+            return reference = _referencePositionHorizontalOverride? _referencePositionHorizontalOverride : _referencePositionHorizontal;
         }
 
         public bool GetReferencePositionVertical(out Goo reference)
         {
-            if (_referencePositionVerticalOverride != null)
-            {
-                reference = _referencePositionVerticalOverride;
-                return true;
-            }
-
-            reference = _referencePositionVertical;
-            return reference;
+            return reference = _referencePositionVerticalOverride? _referencePositionVerticalOverride : _referencePositionVertical;
         }
 
         public bool GetReferenceSizeHorizontal(out Goo reference)
         {
-            if (_referenceSizeHorizontalOverride != null)
-            {
-                reference = _referenceSizeHorizontalOverride;
-                return true;
-            }
-
-            reference = _referenceSizeHorizontal;
-            return reference;
+            return reference = _referenceSizeHorizontalOverride? _referenceSizeHorizontalOverride : _referenceSizeHorizontal;
         }
 
         public bool GetReferenceSizeVertical(out Goo reference)
         {
-            if (_referenceSizeVerticalOverride)
-            {
-                reference = _referenceSizeVerticalOverride;
-                return true;
-            }
-
-            reference = _referenceSizeVertical;
-            return reference;
+            return reference = _referenceSizeVerticalOverride? _referenceSizeVerticalOverride : _referenceSizeVertical;
         }
         #endregion
 

@@ -157,7 +157,7 @@ namespace Gooey
 
             for (int i = 0; i < _parents.Length; i++)
             {
-                if (_parents[i] == null)
+                if (!_parents[i])
                     continue;
 
                 _inspector.style.display = DisplayStyle.Flex;
@@ -527,7 +527,7 @@ namespace Gooey
                     _buttonLayoutPaddingVerticalTypePercentage.SetEnabled(false);
                 }
 
-                if (goo.Parent == null)
+                if (!goo.Parent)
                     continue;
 
                 if (goo.Parent.LayoutHorizontal == Layout.EXPAND)
