@@ -383,9 +383,9 @@ namespace Gooey
             // a parentless goo will inherit size dirtiness from rect transform
             if (!_parent)
             {
-                DirtySizeHorizontal |= !Mathf.Approximately(_sizeDelta.x, _rectTransform.sizeDelta.x);
-                DirtySizeVertical   |= !Mathf.Approximately(_sizeDelta.y, _rectTransform.sizeDelta.y);
-                _sizeDelta          =  _rectTransform.sizeDelta;
+                DirtySizeHorizontal |= _sizeDelta.x != _rectTransform.sizeDelta.x;
+                DirtySizeVertical   |= _sizeDelta.y != _rectTransform.sizeDelta.y;
+                _sizeDelta = _rectTransform.sizeDelta;
             }
             else
             {
@@ -405,12 +405,12 @@ namespace Gooey
 
             // transform
             // if position has changed, dirty
-            DirtyPositionHorizontal |= !Mathf.Approximately(_localPosition.x, RectTransform.localPosition.x);
-            DirtyPositionVertical   |= !Mathf.Approximately(_localPosition.y, RectTransform.localPosition.y);
+            DirtyPositionHorizontal |= _localPosition.x != RectTransform.localPosition.x;
+            DirtyPositionVertical   |= _localPosition.y != RectTransform.localPosition.y;
 
             // if size has changed, dirty
-            DirtySizeHorizontal |= !Mathf.Approximately(_localScale.x, RectTransform.localScale.x);
-            DirtySizeVertical   |= !Mathf.Approximately(_localScale.y, RectTransform.localScale.y);
+            DirtySizeHorizontal |= _localScale.x != RectTransform.localScale.x;
+            DirtySizeVertical   |= _localScale.y != RectTransform.localScale.y;
 
             // if rotation has changed, and position or size has constraints, dirty
             if (_rotation != RectTransform.rotation)
