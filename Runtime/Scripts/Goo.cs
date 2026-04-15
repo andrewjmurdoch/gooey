@@ -330,10 +330,10 @@ namespace Gooey
 
             Goo root = _root;
 
-            if (root != null)
+            if (root)
                 root.Tick();
 
-            if (_root != null)
+            if (_root)
                 _root.Tick();
         }
 
@@ -345,16 +345,16 @@ namespace Gooey
 
             Goo root = _root;
 
-            if (root != null)
+            if (root)
                 root.Tick();
 
-            if (_root != null)
+            if (_root)
                 _root.Tick();
         }
 
         public void OnDestroy()
         {
-            if (_parent == null)
+            if (!_parent)
                 return;
 
             _parent.Children.Remove(this);
@@ -381,11 +381,11 @@ namespace Gooey
         {
             // parent
             // a parentless goo will inherit size dirtiness from rect transform
-            if (_parent == null)
+            if (!_parent)
             {
-                DirtySizeHorizontal |= _sizeDelta.x != _rectTransform.sizeDelta.x;
-                DirtySizeVertical   |= _sizeDelta.y != _rectTransform.sizeDelta.y;
-                _sizeDelta = _rectTransform.sizeDelta;
+                DirtySizeHorizontal |= !Mathf.Approximately(_sizeDelta.x, _rectTransform.sizeDelta.x);
+                DirtySizeVertical   |= !Mathf.Approximately(_sizeDelta.y, _rectTransform.sizeDelta.y);
+                _sizeDelta          =  _rectTransform.sizeDelta;
             }
             else
             {
@@ -405,12 +405,12 @@ namespace Gooey
 
             // transform
             // if position has changed, dirty
-            DirtyPositionHorizontal |= _localPosition.x != RectTransform.localPosition.x;
-            DirtyPositionVertical   |= _localPosition.y != RectTransform.localPosition.y;
+            DirtyPositionHorizontal |= !Mathf.Approximately(_localPosition.x, RectTransform.localPosition.x);
+            DirtyPositionVertical   |= !Mathf.Approximately(_localPosition.y, RectTransform.localPosition.y);
 
             // if size has changed, dirty
-            DirtySizeHorizontal |= _localScale.x != RectTransform.localScale.x;
-            DirtySizeVertical   |= _localScale.y != RectTransform.localScale.y;
+            DirtySizeHorizontal |= !Mathf.Approximately(_localScale.x, RectTransform.localScale.x);
+            DirtySizeVertical   |= !Mathf.Approximately(_localScale.y, RectTransform.localScale.y);
 
             // if rotation has changed, and position or size has constraints, dirty
             if (_rotation != RectTransform.rotation)
@@ -468,7 +468,7 @@ namespace Gooey
             DirtySizeHorizontal |= DirtyPositionHorizontal && _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE;
             DirtySizeVertical   |= DirtyPositionVertical   && _sizeConstraintVertical   != SizeConstraintVertical  .NONE;
 
-            // if size is dirty and positino is dependent on size via constraint, dirty
+            // if size is dirty and position is dependent on size via constraint, dirty
             DirtyPositionHorizontal |= DirtySizeHorizontal && _positionConstraintHorizontal != PositionConstraintHorizontal.NONE;
             DirtyPositionVertical   |= DirtySizeVertical   && _positionConstraintVertical   != PositionConstraintVertical  .NONE;
 
@@ -511,20 +511,20 @@ namespace Gooey
         {
             Transform parent = RectTransform.parent;
 
-            if (_parent != null)
+            if (_parent)
             {
                 _parent.Children.Remove(this);
                 _parent.Dirty = true;
             }
 
-            if (parent == null)
+            if (!parent)
             {
                 _parent = null;
                 return;
             }
 
             _parent = parent.GetComponent<Goo>();
-            if (_parent == null || !isActiveAndEnabled)
+            if (!_parent || !isActiveAndEnabled)
                 return;
 
             _parent.ValidateChildren();
@@ -570,12 +570,12 @@ namespace Gooey
             if (Children.Contains(_referenceSizeHorizontalOverride))
                 _referenceSizeHorizontalOverride = null;
 
-            if (   _referencePositionHorizontal != null 
+            if (   _referencePositionHorizontal
                 && _referencePositionHorizontal.GetReferencePositionHorizontal(out Goo referencePositionHorizontal) 
                 && referencePositionHorizontal == this)
                 _referencePositionHorizontal = null;
 
-             if (  _referenceSizeHorizontal != null
+            if (  _referenceSizeHorizontal
                 && _referenceSizeHorizontal.GetReferenceSizeHorizontal(out Goo referenceSizeHorizontal) 
                 && referenceSizeHorizontal == this)
                 _referenceSizeHorizontal = null;
@@ -592,12 +592,12 @@ namespace Gooey
             if (Children.Contains(_referenceSizeVerticalOverride))
                 _referenceSizeVerticalOverride = null;
 
-            if (   _referencePositionVertical != null 
+            if (   _referencePositionVertical
                 && _referencePositionVertical.GetReferencePositionVertical(out Goo referencePositionVertical) 
                 && referencePositionVertical == this)
                 _referencePositionVertical = null;
 
-             if (  _referenceSizeVertical != null
+            if (  _referenceSizeVertical
                 && _referenceSizeVertical.GetReferenceSizeVertical(out Goo referenceSizeVertical) 
                 && referenceSizeVertical == this)
                 _referenceSizeVertical = null;
@@ -617,7 +617,7 @@ namespace Gooey
 
         private void ValidateBoxCollider()
         {
-            if (BoxCollider != null)
+            if (BoxCollider)
                 return;
 
             if (!TryGetComponent(out BoxCollider))
@@ -626,7 +626,7 @@ namespace Gooey
 
         private void ValidateBoxCollider2D()
         {
-            if (BoxCollider2D != null)
+            if (BoxCollider2D)
                 return;
 
             if (!TryGetComponent(out BoxCollider2D))
@@ -635,7 +635,7 @@ namespace Gooey
 
         private void ValidateTextMeshPro()
         {
-            if (TextMeshPro != null)
+            if (TextMeshPro)
                 return;
 
             if (!TryGetComponent(out TextMeshPro))
@@ -650,7 +650,7 @@ namespace Gooey
 
         private void ValidateTextMeshProUGUI()
         {
-            if (TextMeshProUGUI != null)
+            if (TextMeshProUGUI)
                 return;
 
             if (!TryGetComponent(out TextMeshProUGUI))
@@ -667,11 +667,12 @@ namespace Gooey
         #region Tick
         public void Update()
         {
-            if (_parent != null)
+            if (_parent)
                 return;
-#if UNITY_EDITOR
+            
+            #if UNITY_EDITOR
             Validate();
-#endif
+            #endif
 
             Tick();
         }
@@ -681,7 +682,7 @@ namespace Gooey
             if (!isActiveAndEnabled)
                 return;
 
-            if (_parent == null)
+            if (!_parent)
             {
                 TickParentless();
                 return;
@@ -701,7 +702,7 @@ namespace Gooey
             RectTransform.anchorMin   = Vector3.zero;
             RectTransform.anchorMax   = Vector3.zero;
 
-            // validate dirt through enitre hierarchy
+            // validate dirt through entire hierarchy
             // validate dirt downward to allow inheritance of dirt from parent
             // validate dirt upward to allow determining dirt in child dependent circumstances
             void ValidateDirtyRecursive(Goo goo)
@@ -716,7 +717,7 @@ namespace Gooey
                 // inherit dirtiness upward
                 goo.ValidateDirtyUpward();
 
-                // diesseminate upward inherit dirtiness downward
+                // disseminate upward inherit dirtiness downward
                 for (int i = 0; i < goo.Children.Count; i++)
                     ValidateDirtyRecursive(goo.Children[i]);
             }
@@ -799,7 +800,7 @@ namespace Gooey
         {
             reference = _parent;
 
-            if (reference == null)
+            if (!reference)
                 return false;
 
             if (reference.SizeHorizontal == Gooey.Size.SHRINK)
@@ -812,7 +813,7 @@ namespace Gooey
         {
             reference = _parent;
 
-            if (reference == null)
+            if (!reference)
                 return false;
 
             if (reference.SizeVertical == Gooey.Size.SHRINK)
@@ -835,7 +836,7 @@ namespace Gooey
         {
             reference = _parent;
 
-            if (reference == null)
+            if (!reference)
                 return false;
 
             if (reference.SizeVertical == Gooey.Size.SHRINK)
@@ -853,7 +854,7 @@ namespace Gooey
             }
 
             reference = _referencePositionHorizontal;
-            return reference != null;
+            return reference;
         }
 
         public bool GetReferencePositionVertical(out Goo reference)
@@ -865,7 +866,7 @@ namespace Gooey
             }
 
             reference = _referencePositionVertical;
-            return reference != null;
+            return reference;
         }
 
         public bool GetReferenceSizeHorizontal(out Goo reference)
@@ -877,19 +878,19 @@ namespace Gooey
             }
 
             reference = _referenceSizeHorizontal;
-            return reference != null;
+            return reference;
         }
 
         public bool GetReferenceSizeVertical(out Goo reference)
         {
-            if (_referenceSizeVerticalOverride != null)
+            if (_referenceSizeVerticalOverride)
             {
                 reference = _referenceSizeVerticalOverride;
                 return true;
             }
 
             reference = _referenceSizeVertical;
-            return reference != null;
+            return reference;
         }
         #endregion
 
@@ -993,14 +994,14 @@ namespace Gooey
             }
             GetHierarchyBounds(this);
 
-            if (TextMeshPro != null)
+            if (TextMeshPro)
             {
                 Bounds bounds = GetBoundsTextMeshPro(TextMeshPro);
                 left  = Mathf.Min(left , bounds.HorizontalMin / s);
                 right = Mathf.Max(right, bounds.HorizontalMax / s);
             }
 
-            if (TextMeshProUGUI != null)
+            if (TextMeshProUGUI)
             {
                 Bounds bounds = GetBoundsTextMeshPro(TextMeshProUGUI);
                 left  = Mathf.Min(left , bounds.HorizontalMin / s);
@@ -1008,7 +1009,7 @@ namespace Gooey
             }
 
             float value = (_sizeHorizontalValue.Type == ValueType.PERCENTAGE && GetReferenceSizeHorizontal(out Goo reference))
-                ? value = (_sizeHorizontalValue.Float / 100f) * reference.RectTransform.rect.width
+                ? (_sizeHorizontalValue.Float / 100f) * reference.RectTransform.rect.width
                 : _sizeHorizontalValue.Float;
 
             float GetWidthValueCentre()
@@ -1075,14 +1076,14 @@ namespace Gooey
             }
             GetHierarchyBounds(this);
 
-            if (TextMeshPro != null)
+            if (TextMeshPro)
             {
                 Bounds bounds = GetBoundsTextMeshPro(TextMeshPro);
                 bottom  = Mathf.Min(bottom, bounds.VerticalMin / s);
                 top     = Mathf.Max(top   , bounds.VerticalMax / s);
             }
 
-            if (TextMeshProUGUI != null)
+            if (TextMeshProUGUI)
             {
                 Bounds bounds = GetBoundsTextMeshPro(TextMeshProUGUI);
                 bottom  = Mathf.Min(bottom, bounds.VerticalMin / s);
@@ -1090,7 +1091,7 @@ namespace Gooey
             }
 
             float value = (_sizeVerticalValue.Type == ValueType.PERCENTAGE && GetReferenceSizeVertical(out Goo reference))
-                ? value = (_sizeVerticalValue.Float / 100f) * reference.RectTransform.rect.height
+                ? (_sizeVerticalValue.Float / 100f) * reference.RectTransform.rect.height
                 : _sizeVerticalValue.Float;
 
             float GetHeightValueCentre()
@@ -1803,7 +1804,6 @@ namespace Gooey
 
                 RectTransform.position += constraintLeft;
                 RectTransform.position += (GetConstraintRight() / 2f);
-                return;
             }
 
             switch (_positionConstraintHorizontal)
@@ -1883,7 +1883,6 @@ namespace Gooey
 
                 RectTransform.position += constraintBottom;
                 RectTransform.position += (GetConstraintTop() / 2f);
-                return;
             }
 
             switch (_positionConstraintVertical)
@@ -2026,8 +2025,6 @@ namespace Gooey
                 // find relative positions
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Goo child = Children[i];
-
                     positions[i] = offset;
                     offset += widthPadding;
                 }
@@ -2385,8 +2382,6 @@ namespace Gooey
                 // find relative positions
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Goo child = Children[i];
-            
                     positions[i] = offset;
                     offset += heightPadding;
                 }
@@ -2851,7 +2846,7 @@ namespace Gooey
 
         private void TickBoxCollider()
         {
-            if (BoxCollider == null)
+            if (!BoxCollider)
                 return;
 
             BoxCollider.center = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
@@ -2860,7 +2855,7 @@ namespace Gooey
 
         private void TickBoxCollider2D()
         {
-            if (BoxCollider2D == null)
+            if (!BoxCollider2D)
                 return;
             
             BoxCollider2D.offset = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
