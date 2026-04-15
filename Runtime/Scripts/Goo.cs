@@ -707,6 +707,19 @@ namespace Gooey
             // validate dirt upward to allow determining dirt in child dependent circumstances
             void ValidateDirtyRecursive(Goo goo)
             {
+                if (!goo.isActiveAndEnabled)
+                {
+                    Dirty                   = false;
+                    DirtyPositionHorizontal = false;
+                    DirtyPositionVertical   = false;
+                    DirtySizeHorizontal     = false;
+                    DirtySizeVertical       = false;
+                    DirtyLayoutHorizontal   = false;
+                    DirtyLayoutVertical     = false;
+                    
+                    return;
+                }
+                
                 // inherit dirtiness downward
                 goo.ValidateDirtyDownward();
 
