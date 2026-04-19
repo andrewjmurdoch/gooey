@@ -116,8 +116,8 @@ namespace Gooey
         [SerializeField, Range(-1f, 1f)] private float _pivotHorizontal = 0f;
         [SerializeField, Range(-1f, 1f)] private float _pivotVertical   = 0f;
         
-        public Goo ReferencePositionHorizontalOverride { get { return _referencePositionHorizontalOverride; } set { DirtyPositionHorizontal = true; _referencePositionHorizontalOverride = value; } }
-        public Goo ReferencePositionVerticalOverride   { get { return _referencePositionVerticalOverride;   } set { DirtyPositionVertical   = true; _referencePositionVerticalOverride   = value; } }
+        public Goo ReferencePositionHorizontalOverride { get { return _referencePositionHorizontalOverride; } set { DirtyPositionHorizontal |= _referencePositionHorizontalOverride != value; _referencePositionHorizontalOverride = value; } }
+        public Goo ReferencePositionVerticalOverride   { get { return _referencePositionVerticalOverride;   } set { DirtyPositionVertical   |= _referencePositionVerticalOverride   != value; _referencePositionVerticalOverride   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Goo _referencePositionHorizontal         = null;
@@ -127,10 +127,10 @@ namespace Gooey
         [SerializeField] private Goo _referencePositionVertical           = null;
         [SerializeField] private Goo _referencePositionVerticalOverride   = null;
 
-        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { DirtyPositionHorizontal = true; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
-        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { DirtyPositionVertical   = true; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
-        public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { DirtyPositionHorizontal = true; _positionHorizontalValue = value; } }
-        public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { DirtyPositionVertical   = true; _positionVerticalValue = value;   } }
+        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { DirtyPositionHorizontal |= _positionHorizontalAlignment != value; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
+        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { DirtyPositionVertical   |= _positionVerticalAlignment   != value; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
+        public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { DirtyPositionHorizontal |= _positionHorizontalValue != value; _positionHorizontalValue = value; } }
+        public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { DirtyPositionVertical   |= _positionVerticalValue   != value; _positionVerticalValue = value;   } }
 
         [Space(SPACER)]
         [SerializeField] private AlignmentHorizontal _positionHorizontalAlignment = AlignmentHorizontal.CENTRE;
@@ -140,15 +140,15 @@ namespace Gooey
         [SerializeField] private AlignmentVertical   _positionVerticalAlignment   = AlignmentVertical.CENTRE;
         [SerializeField] private Value               _positionVerticalValue       = new Value(ValueType.PERCENTAGE, 0f);
 
-        public PositionConstraintHorizontal PositionConstraintHorizontal { get { return _positionConstraintHorizontal; } set { DirtyPositionHorizontal = true; _positionConstraintHorizontal = value; } }
-        public PositionConstraintVertical   PositionConstraintVertical   { get { return _positionConstraintVertical;   } set { DirtyPositionVertical   = true; _positionConstraintVertical   = value; } }
+        public PositionConstraintHorizontal PositionConstraintHorizontal { get { return _positionConstraintHorizontal; } set { DirtyPositionHorizontal |= _positionConstraintHorizontal != value; _positionConstraintHorizontal = value; } }
+        public PositionConstraintVertical   PositionConstraintVertical   { get { return _positionConstraintVertical;   } set { DirtyPositionVertical   |= _positionConstraintVertical   != value; _positionConstraintVertical   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private PositionConstraintHorizontal _positionConstraintHorizontal = PositionConstraintHorizontal.NONE;
         [SerializeField] private PositionConstraintVertical   _positionConstraintVertical   = PositionConstraintVertical  .NONE;
 
-        public Goo ReferenceSizeHorizontalOverride { get { return _referenceSizeHorizontalOverride; } set { DirtySizeHorizontal = true; _referenceSizeHorizontalOverride = value; } }
-        public Goo ReferenceSizeVerticalOverride   { get { return _referenceSizeVerticalOverride;   } set { DirtySizeVertical   = true; _referenceSizeVerticalOverride   = value; } }
+        public Goo ReferenceSizeHorizontalOverride { get { return _referenceSizeHorizontalOverride; } set { DirtySizeHorizontal |= _referenceSizeHorizontalOverride != value; _referenceSizeHorizontalOverride = value; } }
+        public Goo ReferenceSizeVerticalOverride   { get { return _referenceSizeVerticalOverride;   } set { DirtySizeVertical   |= _referenceSizeVerticalOverride   != value; _referenceSizeVerticalOverride   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Goo _referenceSizeHorizontal         = null;
@@ -158,10 +158,10 @@ namespace Gooey
         [SerializeField] private Goo _referenceSizeVertical           = null;
         [SerializeField] private Goo _referenceSizeVerticalOverride   = null;
 
-        public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { DirtySizeHorizontal = true; _sizeHorizontalValue = value; } }
-        public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { DirtySizeVertical   = true; _sizeVerticalValue = value;   } }
-        public Size SizeHorizontal { get { return _sizeHorizontal; } set { DirtySizeHorizontal = true; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
-        public Size SizeVertical   { get { return _sizeVertical;   } set { DirtySizeVertical   = true; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
+        public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { DirtySizeHorizontal |= _sizeHorizontalValue != value; _sizeHorizontalValue = value; } }
+        public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { DirtySizeVertical   |= _sizeVerticalValue   != value; _sizeVerticalValue = value;   } }
+        public Size SizeHorizontal { get { return _sizeHorizontal; } set { DirtySizeHorizontal |= _sizeHorizontal != value; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
+        public Size SizeVertical   { get { return _sizeVertical;   } set { DirtySizeVertical   |= _sizeVertical   != value; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
 
         [Space(SPACER)]
         [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
@@ -171,28 +171,28 @@ namespace Gooey
         [SerializeField] private Size  _sizeVertical        = Gooey.Size.EXPAND;
         [SerializeField] private Value _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 50f);
 
-        public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeMatching      = value; } }
-        public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeDeltaMatching = value; } }
-        public SizeChaining SizeChaining      { get { return _sizeChaining;      } set { DirtySizeHorizontal = true; DirtySizeVertical = true; _sizeChaining      = value; } }
+        public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { DirtySizeHorizontal |= _sizeMatching      != value; DirtySizeVertical |= _sizeMatching      != value; _sizeMatching      = value; } }
+        public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { DirtySizeHorizontal |= _sizeDeltaMatching != value; DirtySizeVertical |= _sizeDeltaMatching != value; _sizeDeltaMatching = value; } }
+        public SizeChaining SizeChaining      { get { return _sizeChaining;      } set { DirtySizeHorizontal |= _sizeChaining      != value; DirtySizeVertical |= _sizeChaining      != value; _sizeChaining      = value; } }
 
         [Space(SPACER)]                                                            
         [SerializeField] private SizeMatching _sizeMatching        = SizeMatching.NONE;
         [SerializeField] private SizeMatching _sizeDeltaMatching   = SizeMatching.NONE;
         [SerializeField] private SizeChaining _sizeChaining        = SizeChaining.NONE;
 
-        public SizeConstraintHorizontal SizeConstraintHorizontal { get { return _sizeConstraintHorizontal; } set { DirtySizeHorizontal = true; _sizeConstraintHorizontal = value; } }
-        public SizeConstraintVertical   SizeConstraintVertical   { get { return _sizeConstraintVertical;   } set { DirtySizeVertical   = true; _sizeConstraintVertical   = value; } }
+        public SizeConstraintHorizontal SizeConstraintHorizontal { get { return _sizeConstraintHorizontal; } set { DirtySizeHorizontal |= _sizeConstraintHorizontal != value; _sizeConstraintHorizontal = value; } }
+        public SizeConstraintVertical   SizeConstraintVertical   { get { return _sizeConstraintVertical;   } set { DirtySizeVertical   |= _sizeConstraintVertical   != value; _sizeConstraintVertical   = value; } }
 
         [Space(SPACER)]
         [SerializeField] private SizeConstraintHorizontal _sizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
         [SerializeField] private SizeConstraintVertical   _sizeConstraintVertical   = SizeConstraintVertical  .NONE;
 
-        public Layout              LayoutHorizontal            { get { return _layoutHorizontal;            } set { DirtyLayoutHorizontal = true; _layoutHorizontal            = value; } }
-        public LayoutMode          LayoutHorizontalMode        { get { return _layoutHorizontalMode;        } set { DirtyLayoutHorizontal = true; _layoutHorizontalMode        = value; } }
-        public AlignmentHorizontal LayoutHorizontalAlignment   { get { return _layoutHorizontalAlignment;   } set { DirtyLayoutHorizontal = true; _layoutHorizontalAlignment   = value; } }
-        public Value               LayoutHorizontalValue       { get { return _layoutHorizontalValue;       } set { DirtyLayoutHorizontal = true; _layoutHorizontalValue       = value; } }
-        public bool                LayoutHorizontalPadEdges    { get { return _layoutHorizontalPadEdges;    } set { DirtyLayoutHorizontal = true; _layoutHorizontalPadEdges    = value; } }
-        public bool                LayoutHorizontalEquidistant { get { return _layoutHorizontalEquidistant; } set { DirtyLayoutHorizontal = true; _layoutHorizontalEquidistant = value; } }
+        public Layout              LayoutHorizontal            { get { return _layoutHorizontal;            } set { DirtyLayoutHorizontal |= _layoutHorizontal            != value; _layoutHorizontal            = value; } }
+        public LayoutMode          LayoutHorizontalMode        { get { return _layoutHorizontalMode;        } set { DirtyLayoutHorizontal |= _layoutHorizontalMode        != value; _layoutHorizontalMode        = value; } }
+        public AlignmentHorizontal LayoutHorizontalAlignment   { get { return _layoutHorizontalAlignment;   } set { DirtyLayoutHorizontal |= _layoutHorizontalAlignment   != value; _layoutHorizontalAlignment   = value; } }
+        public Value               LayoutHorizontalValue       { get { return _layoutHorizontalValue;       } set { DirtyLayoutHorizontal |= _layoutHorizontalValue       != value; _layoutHorizontalValue       = value; } }
+        public bool                LayoutHorizontalPadEdges    { get { return _layoutHorizontalPadEdges;    } set { DirtyLayoutHorizontal |= _layoutHorizontalPadEdges    != value; _layoutHorizontalPadEdges    = value; } }
+        public bool                LayoutHorizontalEquidistant { get { return _layoutHorizontalEquidistant; } set { DirtyLayoutHorizontal |= _layoutHorizontalEquidistant != value; _layoutHorizontalEquidistant = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Layout              _layoutHorizontal            = Layout.NONE;
@@ -202,12 +202,12 @@ namespace Gooey
         [SerializeField] private bool                _layoutHorizontalPadEdges    = true;
         [SerializeField] private bool                _layoutHorizontalEquidistant = false;
 
-        public Layout              LayoutVertical            { get { return _layoutVertical;            } set { DirtyLayoutVertical = true; _layoutVertical            = value; } }
-        public LayoutMode          LayoutVerticalMode        { get { return _layoutVerticalMode;        } set { DirtyLayoutVertical = true; _layoutVerticalMode        = value; } }
-        public AlignmentVertical   LayoutVerticalAlignment   { get { return _layoutVerticalAlignment;   } set { DirtyLayoutVertical = true; _layoutVerticalAlignment   = value; } }
-        public Value               LayoutVerticalValue       { get { return _layoutVerticalValue;       } set { DirtyLayoutVertical = true; _layoutVerticalValue       = value; } }
-        public bool                LayoutVerticalPadEdges    { get { return _layoutVerticalPadEdges;    } set { DirtyLayoutVertical = true; _layoutVerticalPadEdges    = value; } }
-        public bool                LayoutVerticalEquidistant { get { return _layoutVerticalEquidistant; } set { DirtyLayoutVertical = true; _layoutVerticalEquidistant = value; } }
+        public Layout              LayoutVertical            { get { return _layoutVertical;            } set { DirtyLayoutVertical |= _layoutVertical            != value; _layoutVertical            = value; } }
+        public LayoutMode          LayoutVerticalMode        { get { return _layoutVerticalMode;        } set { DirtyLayoutVertical |= _layoutVerticalMode        != value; _layoutVerticalMode        = value; } }
+        public AlignmentVertical   LayoutVerticalAlignment   { get { return _layoutVerticalAlignment;   } set { DirtyLayoutVertical |= _layoutVerticalAlignment   != value; _layoutVerticalAlignment   = value; } }
+        public Value               LayoutVerticalValue       { get { return _layoutVerticalValue;       } set { DirtyLayoutVertical |= _layoutVerticalValue       != value; _layoutVerticalValue       = value; } }
+        public bool                LayoutVerticalPadEdges    { get { return _layoutVerticalPadEdges;    } set { DirtyLayoutVertical |= _layoutVerticalPadEdges    != value; _layoutVerticalPadEdges    = value; } }
+        public bool                LayoutVerticalEquidistant { get { return _layoutVerticalEquidistant; } set { DirtyLayoutVertical |= _layoutVerticalEquidistant != value; _layoutVerticalEquidistant = value; } }
 
         [Space(SPACER)]
         [SerializeField] private Layout              _layoutVertical            = Layout.NONE;
