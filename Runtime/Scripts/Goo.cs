@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
+
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
 #endif
@@ -423,6 +425,10 @@ namespace Gooey
         {
             _dirtyPositionHorizontal = true;
 
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
+
             // if size is dependent on position via constraint, dirty
             DirtySizeHorizontal |= _sizeConstraintHorizontal != SizeConstraintHorizontal.NONE;
 
@@ -447,6 +453,10 @@ namespace Gooey
         {
             _dirtyPositionVertical = true;
 
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
+
             // if size is dependent on position via constraint, dirty
             DirtySizeVertical |= _sizeConstraintVertical != SizeConstraintVertical.NONE;
 
@@ -470,6 +480,10 @@ namespace Gooey
         public void SendDirtSizeHorizontal()
         {
             _dirtySizeHorizontal = true;
+
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
 
             // if position is dependent on size via constraint, dirty
             DirtyPositionHorizontal |= _positionConstraintHorizontal != PositionConstraintHorizontal.NONE;
@@ -518,6 +532,10 @@ namespace Gooey
         public void SendDirtSizeVertical()
         {
             _dirtySizeVertical = true;
+
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
             
             // if position is dependent on size via constraint, dirty
             DirtyPositionVertical |= _positionConstraintVertical != PositionConstraintVertical.NONE;
@@ -567,6 +585,10 @@ namespace Gooey
         {
             _dirtyLayoutHorizontal = true;
 
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
+
             for (int i = 0; i < Children.Count; i++)
                 Children[i].ReceiveDirtLayoutHorizontalDownward();
 
@@ -588,6 +610,10 @@ namespace Gooey
         public void SendDirtLayoutVertical()
         {
             _dirtyLayoutVertical = true;
+
+            #if UNITY_EDITOR
+            EditorUtility.SetDirty(this);
+            #endif
             
             for (int i = 0; i < Children.Count; i++)
                 Children[i].ReceiveDirtLayoutVerticalDownward();
