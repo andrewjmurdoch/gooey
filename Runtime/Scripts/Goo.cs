@@ -83,6 +83,8 @@ namespace Gooey
         private Quaternion _rotation      = Quaternion.identity;
         private Vector3    _sizeDelta     = Vector2.zero;
 
+        [SerializeField, HideInInspector] private Vector2 _sizeLiteral = Vector2.zero;
+
         public float PivotHorizontal 
         {
             get { return _pivotHorizontal; } 
@@ -316,6 +318,15 @@ namespace Gooey
             Dirty = true;
 
             _parent?.OnTransformChildrenChanged();
+
+            if (_parent == null && InPrefabMode)
+            {
+                _rectTransform.anchorMin        = Vector3.zero;
+                _rectTransform.anchorMax        = Vector3.zero;
+                _rectTransform.anchoredPosition = Vector3.zero;
+                _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _sizeLiteral.x);
+                _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical  , _sizeLiteral.y);
+            }
         }
 
         public void OnDisable()
@@ -838,8 +849,11 @@ namespace Gooey
 
         private void TickParentless()
         {
-            RectTransform.anchorMin   = Vector3.zero;
-            RectTransform.anchorMax   = Vector3.zero;
+            RectTransform.anchorMin        = Vector3.zero;
+            RectTransform.anchorMax        = Vector3.zero;
+            RectTransform.anchoredPosition = Vector2.zero;
+            
+            _sizeLiteral = _rectTransform.rect.size;
 
             void SendDirtRecursive(Goo goo)
             {
@@ -889,6 +903,8 @@ namespace Gooey
             ReTickLayout();
             ReTickSize();
             TickBoxColliders();
+
+            _sizeLiteral = _rectTransform.rect.size;
         }
 
         private void TickChildren()
