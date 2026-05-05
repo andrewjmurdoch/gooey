@@ -33,18 +33,12 @@ namespace Gooey
 
         [SerializeField, HideInInspector] public List<Goo> Children = new List<Goo>();
 
-        [Serializable]
-        public class InspectorSettings
-        {
-            public bool FoldoutTransform    = true;
-            public bool FoldoutPivot        = false;
-            public bool FoldoutPosition     = true;
-            public bool FoldoutSize         = true;
-            public bool FoldoutSizeMatching = false;
-            public bool FoldoutConstraints  = false;
-            public bool FoldoutLayout       = false;
-        }
-        [SerializeField] public InspectorSettings Inspector = new InspectorSettings();
+        [HideInInspector] public static bool FoldoutPivot         = false;
+        [HideInInspector] public static bool FoldoutPosition      = false;
+        [HideInInspector] public static bool FoldoutSize          = false;
+        [HideInInspector] public static bool FoldoutSizeMatching  = false;
+        [HideInInspector] public static bool FoldoutConstraints   = false;
+        [HideInInspector] public static bool FoldoutLayout        = false;
 
         public bool Dirty
         {

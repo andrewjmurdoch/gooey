@@ -175,15 +175,14 @@ namespace Gooey
             VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
             inspectorDefault.CloneTree(root);
 
-            CreateInspectorFoldout(root, "Pivot"       , _goo.Any(goo => goo.Inspector.FoldoutPivot       ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutPivot        = value; }); });
-            CreateInspectorFoldout(root, "Position"    , _goo.Any(goo => goo.Inspector.FoldoutPosition    ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutPosition     = value; }); });
-            CreateInspectorFoldout(root, "Size"        , _goo.Any(goo => goo.Inspector.FoldoutSize        ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutSize         = value; }); });
-            CreateInspectorFoldout(root, "SizeMatching", _goo.Any(goo => goo.Inspector.FoldoutSizeMatching), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutSizeMatching = value; }); });
-            CreateInspectorFoldout(root, "Constraints" , _goo.Any(goo => goo.Inspector.FoldoutConstraints ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutConstraints  = value; }); });
-            CreateInspectorFoldout(root, "Layout"      , _goo.Any(goo => goo.Inspector.FoldoutLayout      ), (bool value) => { Array.ForEach(_goo, (Goo goo) => { goo.Inspector.FoldoutLayout       = value; }); });
+            CreateInspectorFoldout(root, "Pivot"       , Goo.FoldoutPivot       , (bool value) => { Goo.FoldoutPivot        = value; });
+            CreateInspectorFoldout(root, "Position"    , Goo.FoldoutPosition    , (bool value) => { Goo.FoldoutPosition     = value; });
+            CreateInspectorFoldout(root, "Size"        , Goo.FoldoutSize        , (bool value) => { Goo.FoldoutSize         = value; });
+            CreateInspectorFoldout(root, "SizeMatching", Goo.FoldoutSizeMatching, (bool value) => { Goo.FoldoutSizeMatching = value; });
+            CreateInspectorFoldout(root, "Constraints" , Goo.FoldoutConstraints , (bool value) => { Goo.FoldoutConstraints  = value; });
+            CreateInspectorFoldout(root, "Layout"      , Goo.FoldoutLayout      , (bool value) => { Goo.FoldoutLayout       = value; });
 
             //CreateDefaultInspectorFoldout     (root);
-            //CreateInspectorTransform          (goo, root);
             CreateInspectorPivot              (root);
             CreateInspectorPositionReference  (root);
             CreateInspectorPositionAlignment  (root);
