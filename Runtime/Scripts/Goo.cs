@@ -163,11 +163,11 @@ namespace Gooey
 
         [Space(SPACER)]
         [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
-        [SerializeField] private Value _sizeHorizontalValue = new Value(ValueType.PERCENTAGE, 50f);
+        [SerializeField] private Value _sizeHorizontalValue = new Value(ValueType.PERCENTAGE, 100f);
                                                                                    
         [Space(SPACER)]                                                            
         [SerializeField] private Size  _sizeVertical        = Gooey.Size.EXPAND;
-        [SerializeField] private Value _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 50f);
+        [SerializeField] private Value _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 100f);
 
         public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { DirtySizeHorizontal |= _sizeMatching      != value; DirtySizeVertical |= _sizeMatching      != value; _sizeMatching      = value; } }
         public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { DirtySizeHorizontal |= _sizeDeltaMatching != value; DirtySizeVertical |= _sizeDeltaMatching != value; _sizeDeltaMatching = value; } }
@@ -284,11 +284,11 @@ namespace Gooey
                                           
             _sizeHorizontal                = Gooey.Size.EXPAND;
             _sizeHorizontalValue.Type      = ValueType.PERCENTAGE;
-            _sizeHorizontalValue.Float     = 50f;
+            _sizeHorizontalValue.Float     = 100f;
                                           
             _sizeVertical                  = Gooey.Size.EXPAND;
             _sizeVerticalValue.Type        = ValueType.PERCENTAGE;
-            _sizeVerticalValue.Float       = 50f;
+            _sizeVerticalValue.Float       = 100f;
 
             _sizeDeltaMatching             = SizeMatching.NONE;
 
