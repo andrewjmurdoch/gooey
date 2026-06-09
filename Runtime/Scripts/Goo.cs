@@ -323,7 +323,6 @@ namespace Gooey
             {
                 _rectTransform.anchorMin        = Vector3.zero;
                 _rectTransform.anchorMax        = Vector3.zero;
-                _rectTransform.anchoredPosition = Vector3.zero;
                 _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _sizeLiteral.x);
                 _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical  , _sizeLiteral.y);
             }
@@ -851,7 +850,6 @@ namespace Gooey
         {
             RectTransform.anchorMin        = Vector3.zero;
             RectTransform.anchorMax        = Vector3.zero;
-            RectTransform.anchoredPosition = Vector2.zero;
 
             void SendDirtRecursive(Goo goo)
             {
@@ -868,9 +866,10 @@ namespace Gooey
 
             if (Dirty)
             {
-                TickLayout();
-                TickChildren();
-                ReTickLayout();
+                TickPivot       ();
+                TickLayout      ();
+                TickChildren    ();
+                ReTickLayout    ();
                 TickBoxColliders();
 
                 _sizeLiteral = _rectTransform.rect.size;
@@ -900,18 +899,16 @@ namespace Gooey
 
         private void TickDirty()
         {
-            TickPivot();
-            TickSize();
-            TickPosition();
-            TickConstraintSize();
+            TickPivot             ();
+            TickSize              ();
+            TickPosition          ();
+            TickConstraintSize    ();
             TickConstraintPosition();
-            TickLayout();
-
-            TickChildren();
-
-            ReTickLayout();
-            ReTickSize();
-            TickBoxColliders();
+            TickLayout            ();
+            TickChildren          ();
+            ReTickLayout          ();
+            ReTickSize            ();
+            TickBoxColliders      ();
 
             _sizeLiteral = _rectTransform.rect.size;
         }

@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="project://database/Packages/com.veryevildemons.gooey/Editor/Resources/goo.uss?fileID=7433441132597879392&amp;guid=21c323a029205c6488692dc37837a556&amp;type=3#goo" />
+    <ui:VisualElement name="FoldoutPivot" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
+        <ui:Button text="Pivot" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutPivot" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
+        </ui:Button>
+    </ui:VisualElement>
+    <ui:VisualElement name="ContainerFoldoutPivot" style="flex-grow: 0; min-width: 0;">
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
+        <ui:VisualElement name="PivotHorizontal" style="flex-grow: 1; flex-direction: row; width: 100%;">
+            <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
+                <ui:Label style="margin-top: 2px; width: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+            <ui:Label text="X" name="PivotHorizontalLabel" style="height: 100%; margin-top: 2px; width: 4%;" />
+            <ui:FloatField value="100" name="PivotHorizontalFloatField" binding-path="_pivotHorizontal" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;" />
+            <ui:Slider high-value="1" name="PivotHorizontalSlider" binding-path="_pivotHorizontal" low-value="-1" style="width: 32%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="PivotVertical" style="flex-grow: 1; flex-direction: row; width: 100%;">
+            <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
+                <ui:Label style="margin-top: 2px; width: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+            <ui:Label text="Y" name="PivotVerticalLabel" style="height: 100%; margin-top: 2px; width: 4%;" />
+            <ui:FloatField value="100" name="PivotVerticalFloatField" binding-path="_pivotVertical" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;" />
+            <ui:Slider high-value="1" name="PivotVerticalSlider" binding-path="_pivotVertical" low-value="-1" style="width: 32%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

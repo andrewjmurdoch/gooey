@@ -16,6 +16,7 @@ namespace Gooey
         private VisualElement _inspectorRoot   = null;
         private VisualElement _inspector       = null;
         private VisualElement _inspectorNewGoo = null;
+        private VisualElement _inspectorPivot  = null;
         private VisualElement _inspectorLayout = null;
 
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
@@ -151,12 +152,14 @@ namespace Gooey
             _inspectorRoot = new VisualElement();
 
             _inspectorNewGoo = CreateInspectorNewGoo();
+            _inspectorPivot  = CreateInspectorPivot ();
             _inspector       = CreateInspector      ();
             _inspectorLayout = CreateInspectorLayout();
 
             Validate();
 
             _inspectorRoot.Add(_inspectorNewGoo);
+            _inspectorRoot.Add(_inspectorPivot );
             _inspectorRoot.Add(_inspector      );
             _inspectorRoot.Add(_inspectorLayout);
 
@@ -171,34 +174,6 @@ namespace Gooey
 
             _inspector.style.display = DisplayStyle.None;
             return _inspectorRoot;
-        }
-
-        private VisualElement CreateInspector()
-        {
-            VisualElement root = new VisualElement();
-
-            VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
-            inspectorDefault.CloneTree(root);
-
-            CreateInspectorFoldout(root, "Pivot"       , Goo.FoldoutPivot       , (bool value) => { Goo.FoldoutPivot        = value; });
-            CreateInspectorFoldout(root, "Position"    , Goo.FoldoutPosition    , (bool value) => { Goo.FoldoutPosition     = value; });
-            CreateInspectorFoldout(root, "Size"        , Goo.FoldoutSize        , (bool value) => { Goo.FoldoutSize         = value; });
-            CreateInspectorFoldout(root, "SizeMatching", Goo.FoldoutSizeMatching, (bool value) => { Goo.FoldoutSizeMatching = value; });
-            CreateInspectorFoldout(root, "Constraints" , Goo.FoldoutConstraints , (bool value) => { Goo.FoldoutConstraints  = value; });
-
-            //CreateDefaultInspectorFoldout     (root);
-            CreateInspectorPivot              (root);
-            CreateInspectorPositionReference  (root);
-            CreateInspectorPositionAlignment  (root);
-            CreateInspectorPosition           (root);
-            CreateInspectorPositionConstraints(root);
-            CreateInspectorSizeReference      (root);
-            CreateInspectorSizeType           (root);
-            CreateInspectorSize               (root);
-            CreateInspectorSizeConstraints    (root);
-            CreateInspectorSizeMatching       (root);
-
-            return root;
         }
 
         private VisualElement CreateInspectorNewGoo()
@@ -233,6 +208,47 @@ namespace Gooey
             return root;
         }
 
+        private VisualElement CreateInspectorPivot()
+        {
+            VisualElement root = new VisualElement();
+
+            VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooPivot.uxml");
+            inspectorDefault.CloneTree(root);
+
+            CreateInspectorFoldout(root, "Pivot", Goo.FoldoutPivot, (bool value) => { Goo.FoldoutPivot = value; });
+
+            CreateInspectorPivot(root);
+
+            return root;
+        }
+
+
+        private VisualElement CreateInspector()
+        {
+            VisualElement root = new VisualElement();
+
+            VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/goo.uxml");
+            inspectorDefault.CloneTree(root);
+
+            CreateInspectorFoldout(root, "Position"    , Goo.FoldoutPosition    , (bool value) => { Goo.FoldoutPosition     = value; });
+            CreateInspectorFoldout(root, "Size"        , Goo.FoldoutSize        , (bool value) => { Goo.FoldoutSize         = value; });
+            CreateInspectorFoldout(root, "SizeMatching", Goo.FoldoutSizeMatching, (bool value) => { Goo.FoldoutSizeMatching = value; });
+            CreateInspectorFoldout(root, "Constraints" , Goo.FoldoutConstraints , (bool value) => { Goo.FoldoutConstraints  = value; });
+
+            //CreateDefaultInspectorFoldout     (root);
+            CreateInspectorPositionReference  (root);
+            CreateInspectorPositionAlignment  (root);
+            CreateInspectorPosition           (root);
+            CreateInspectorPositionConstraints(root);
+            CreateInspectorSizeReference      (root);
+            CreateInspectorSizeType           (root);
+            CreateInspectorSize               (root);
+            CreateInspectorSizeConstraints    (root);
+            CreateInspectorSizeMatching       (root);
+
+            return root;
+        }
+
         private VisualElement CreateInspectorLayout()
         {
             VisualElement root = new VisualElement();
@@ -242,10 +258,10 @@ namespace Gooey
 
             CreateInspectorFoldout(root, "Layout", Goo.FoldoutLayout, (bool value) => { Goo.FoldoutLayout = value; });
 
-            CreateInspectorLayoutType         (root);
-            CreateInspectorLayoutAlignment    (root);
-            CreateInspectorLayoutPadding      (root);
-            CreateInspectorLayoutMode         (root);
+            CreateInspectorLayoutType     (root);
+            CreateInspectorLayoutAlignment(root);
+            CreateInspectorLayoutPadding  (root);
+            CreateInspectorLayoutMode     (root);
 
             Validate();
 
