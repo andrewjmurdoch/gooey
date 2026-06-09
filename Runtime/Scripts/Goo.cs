@@ -852,8 +852,6 @@ namespace Gooey
             RectTransform.anchorMin        = Vector3.zero;
             RectTransform.anchorMax        = Vector3.zero;
             RectTransform.anchoredPosition = Vector2.zero;
-            
-            _sizeLiteral = _rectTransform.rect.size;
 
             void SendDirtRecursive(Goo goo)
             {
@@ -868,8 +866,19 @@ namespace Gooey
             }
             SendDirtRecursive(this);
 
-            TickBoxColliders();
-            TickChildren();
+            if (Dirty)
+            {
+                TickLayout();
+                TickChildren();
+                ReTickLayout();
+                TickBoxColliders();
+
+                _sizeLiteral = _rectTransform.rect.size;
+            }
+            else
+            {
+                TickChildren();
+            }
 
             void CleanRecursive(Goo goo)
             {

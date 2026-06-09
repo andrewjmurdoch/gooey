@@ -5,4 +5,5 @@
             <ui:VisualElement name="VisualElement" tooltip="Create new child Goo." style="flex-grow: 0; background-image: resource(&apos;goo_icon_new&apos;); flex-shrink: 0; width: 16px; height: 16px; align-items: center; align-self: center;" />
         </ui:Button>
     </ui:VisualElement>
+    <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
 </ui:UXML>

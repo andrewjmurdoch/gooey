@@ -13,9 +13,10 @@ namespace Gooey
 {
     public partial class EditorGoo : Editor
     {
-        private VisualElement _inspectorRoot       = null;
-        private VisualElement _inspector           = null;
-        private VisualElement _inspectorParentless = null;
+        private VisualElement _inspectorRoot   = null;
+        private VisualElement _inspector       = null;
+        private VisualElement _inspectorNewGoo = null;
+        private VisualElement _inspectorLayout = null;
 
         private const string TOGGLE_BUTTON_PRESSED = "toggle-button-pressed";
         private const string FOLDOUT_OUT           = "foldout-out";
@@ -149,11 +150,15 @@ namespace Gooey
         {
             _inspectorRoot = new VisualElement();
 
-            _inspectorParentless = CreateInspectorParentless();
-            _inspector = CreateInspector();
+            _inspectorNewGoo = CreateInspectorNewGoo();
+            _inspector       = CreateInspector      ();
+            _inspectorLayout = CreateInspectorLayout();
 
-            _inspectorRoot.Add(_inspectorParentless);
-            _inspectorRoot.Add(_inspector);
+            Validate();
+
+            _inspectorRoot.Add(_inspectorNewGoo);
+            _inspectorRoot.Add(_inspector      );
+            _inspectorRoot.Add(_inspectorLayout);
 
             for (int i = 0; i < _parents.Length; i++)
             {
@@ -180,7 +185,6 @@ namespace Gooey
             CreateInspectorFoldout(root, "Size"        , Goo.FoldoutSize        , (bool value) => { Goo.FoldoutSize         = value; });
             CreateInspectorFoldout(root, "SizeMatching", Goo.FoldoutSizeMatching, (bool value) => { Goo.FoldoutSizeMatching = value; });
             CreateInspectorFoldout(root, "Constraints" , Goo.FoldoutConstraints , (bool value) => { Goo.FoldoutConstraints  = value; });
-            CreateInspectorFoldout(root, "Layout"      , Goo.FoldoutLayout      , (bool value) => { Goo.FoldoutLayout       = value; });
 
             //CreateDefaultInspectorFoldout     (root);
             CreateInspectorPivot              (root);
@@ -193,21 +197,15 @@ namespace Gooey
             CreateInspectorSize               (root);
             CreateInspectorSizeConstraints    (root);
             CreateInspectorSizeMatching       (root);
-            CreateInspectorLayoutType         (root);
-            CreateInspectorLayoutAlignment    (root);
-            CreateInspectorLayoutPadding      (root);
-            CreateInspectorLayoutMode         (root);
-
-            Validate();
 
             return root;
         }
 
-        private VisualElement CreateInspectorParentless()
+        private VisualElement CreateInspectorNewGoo()
         {
             VisualElement root = new VisualElement();
 
-            VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooParentless.uxml");
+            VisualTreeAsset inspectorParentless = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooNewGoo.uxml");
             inspectorParentless.CloneTree(root);
 
             Button buttonAddChildGoo = root.Q<Button>("ButtonAddChildGoo");
@@ -231,6 +229,25 @@ namespace Gooey
                 if (!Application.isPlaying)
                     EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             };
+
+            return root;
+        }
+
+        private VisualElement CreateInspectorLayout()
+        {
+            VisualElement root = new VisualElement();
+
+            VisualTreeAsset inspectorDefault = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.veryevildemons.gooey/Editor/Resources/gooLayout.uxml");
+            inspectorDefault.CloneTree(root);
+
+            CreateInspectorFoldout(root, "Layout", Goo.FoldoutLayout, (bool value) => { Goo.FoldoutLayout = value; });
+
+            CreateInspectorLayoutType         (root);
+            CreateInspectorLayoutAlignment    (root);
+            CreateInspectorLayoutPadding      (root);
+            CreateInspectorLayoutMode         (root);
+
+            Validate();
 
             return root;
         }
@@ -2129,11 +2146,8 @@ namespace Gooey
                     if (goo.LayoutHorizontalValue.Type == ValueType.VALUE)
                         return;
 
-                    if (!goo.GetReferenceSizeHorizontal(out Goo reference))
-                        continue;
-
                     goo.LayoutHorizontalValue.Type  = ValueType.VALUE;
-                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / 100f) * reference.RectTransform.rect.width;
+                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / 100f) * goo.RectTransform.rect.width;
                 }
                 Validate();
             };
@@ -2150,11 +2164,8 @@ namespace Gooey
                     if (goo.LayoutHorizontalValue.Type == ValueType.PERCENTAGE)
                         return;
 
-                    if (!goo.GetReferenceSizeHorizontal(out Goo reference))
-                        continue;
-
                     goo.LayoutHorizontalValue.Type  = ValueType.PERCENTAGE;
-                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / reference.RectTransform.rect.width) * 100f;
+                    goo.LayoutHorizontalValue.Float = (goo.LayoutHorizontalValue.Float / goo.RectTransform.rect.width) * 100f;
                 }
                 Validate();
             };

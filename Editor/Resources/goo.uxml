@@ -1,106 +1,105 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <Style src="project://database/Packages/com.veryevildemons.gooey/Editor/Resources/goo.uss?fileID=7433441132597879392&amp;guid=21c323a029205c6488692dc37837a556&amp;type=3#goo"/>
-    <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+    <Style src="project://database/Packages/com.veryevildemons.gooey/Editor/Resources/goo.uss?fileID=7433441132597879392&amp;guid=21c323a029205c6488692dc37837a556&amp;type=3#goo" />
     <ui:VisualElement name="FoldoutPivot" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
         <ui:Button text="Pivot" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutPivot" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="ContainerFoldoutPivot" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <ui:VisualElement name="PivotHorizontal" style="flex-grow: 1; flex-direction: row; width: 100%;">
             <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                <ui:Label style="margin-top: 2px; width: 100%;"/>
+                <ui:Label style="margin-top: 2px; width: 100%;" />
             </ui:VisualElement>
-            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-            <ui:Label text="X" name="PivotHorizontalLabel" style="height: 100%; margin-top: 2px; width: 4%;"/>
-            <ui:FloatField value="100" name="PivotHorizontalFloatField" binding-path="_pivotHorizontal" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;"/>
-            <ui:Slider high-value="1" name="PivotHorizontalSlider" binding-path="_pivotHorizontal" low-value="-1" style="width: 32%;"/>
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+            <ui:Label text="X" name="PivotHorizontalLabel" style="height: 100%; margin-top: 2px; width: 4%;" />
+            <ui:FloatField value="100" name="PivotHorizontalFloatField" binding-path="_pivotHorizontal" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;" />
+            <ui:Slider high-value="1" name="PivotHorizontalSlider" binding-path="_pivotHorizontal" low-value="-1" style="width: 32%;" />
         </ui:VisualElement>
         <ui:VisualElement name="PivotVertical" style="flex-grow: 1; flex-direction: row; width: 100%;">
             <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                <ui:Label style="margin-top: 2px; width: 100%;"/>
+                <ui:Label style="margin-top: 2px; width: 100%;" />
             </ui:VisualElement>
-            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-            <ui:Label text="Y" name="PivotVerticalLabel" style="height: 100%; margin-top: 2px; width: 4%;"/>
-            <ui:FloatField value="100" name="PivotVerticalFloatField" binding-path="_pivotVertical" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;"/>
-            <ui:Slider high-value="1" name="PivotVerticalSlider" binding-path="_pivotVertical" low-value="-1" style="width: 32%;"/>
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
+            <ui:Label text="Y" name="PivotVerticalLabel" style="height: 100%; margin-top: 2px; width: 4%;" />
+            <ui:FloatField value="100" name="PivotVerticalFloatField" binding-path="_pivotVertical" style="width: 33%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 7%; max-width: none; min-width: auto;" />
+            <ui:Slider high-value="1" name="PivotVerticalSlider" binding-path="_pivotVertical" low-value="-1" style="width: 32%;" />
         </ui:VisualElement>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
     </ui:VisualElement>
     <ui:VisualElement name="FoldoutPosition" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
         <ui:Button text="Position" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutPosition" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="ContainerFoldoutPosition" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Reference" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&#39;s position is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&apos;s position is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&#39;s horizontal position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referencePositionHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&apos;s horizontal position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&#39;s vertical position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referencePositionVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&apos;s vertical position is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferencePositionVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
         <uie:PropertyField name="ReferenceOverride" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&#39;s position is derived." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&apos;s position is derived." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&#39;s horizontal position is derived." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referencePositionHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" allow-scene-objects="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&apos;s horizontal position is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" allow-scene-objects="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&#39;s vertical position is derived." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referencePositionVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" focusable="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&apos;s vertical position is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referencePositionVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" focusable="true" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Alignment" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Alignment" tooltip="The alignment of this Goo&#39;s position in respect to reference Goo(s)." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Alignment" tooltip="The alignment of this Goo&apos;s position in respect to reference Goo(s)." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The alignment of this Goo&#39;s horizontal position in respect to horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="X" name="Label" tooltip="The alignment of this Goo&apos;s horizontal position in respect to horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonAlignmentHorizontalLeft" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_left&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_left&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonAlignmentHorizontalCentre" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_horizontal&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonAlignmentHorizontalRight" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_right&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_right&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The alignment of this Goo&#39;s vertical position in respect to vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="Y" name="Label" tooltip="The alignment of this Goo&apos;s vertical position in respect to vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonAlignmentVerticalTop" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_top&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_top&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonAlignmentVerticalCentre" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_vertical&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonAlignmentVerticalBottom" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&quot;goo_icon_align_bottom&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&apos;goo_icon_align_bottom&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -108,107 +107,107 @@
         <uie:PropertyField name="Position" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Position" style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Position" style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="PositionHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="0" name="PositionHorizontalFloatField" binding-path="_positionHorizontalValue._float" style="width: 60%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+                    <ui:Label text="X" name="PositionHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <ui:FloatField value="0" name="PositionHorizontalFloatField" binding-path="_positionHorizontalValue._float" style="width: 60%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonValueTypePositionHorizontalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
+                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypePositionHorizontalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to horizontal reference Goo."/>
+                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to horizontal reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y " name="PositionVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="0" name="PositionVerticalFloatField" binding-path="_positionVerticalValue._float" is-delayed="false" style="width: 60%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+                    <ui:Label text="Y " name="PositionVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <ui:FloatField value="0" name="PositionVerticalFloatField" binding-path="_positionVerticalValue._float" is-delayed="false" style="width: 60%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonValueTypePositionVerticalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
+                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypePositionVerticalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to vertical reference Goo."/>
+                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to vertical reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
     </ui:VisualElement>
     <ui:VisualElement name="FoldoutSize" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
         <ui:Button text="Size" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutSize" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="ContainerFoldoutSize" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Reference" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&#39;s position is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Reference" tooltip="The reference Goo(s) from which this Goo&apos;s position is derived. Default is parent Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&#39;s horizontal size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referenceSizeHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo from which this Goo&apos;s horizontal size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeHorizontal" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeHorizontal" allow-scene-objects="false" focusable="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&#39;s vertical size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referenceSizeVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo from which this Goo&apos;s vertical size is derived. Default is parent Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeVertical" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectFieldReferenceSizeVertical" focusable="false" allow-scene-objects="false" picking-mode="Ignore" class="read-only unity-disabled" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
         <uie:PropertyField name="ReferenceOverride" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&#39;s size is derived." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Override" tooltip="The reference Goo(s) overrides from which this Goo&apos;s size is derived." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&#39;s horizontal size is derived." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referenceSizeHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="X" name="Label" tooltip="The reference Goo override from which this Goo&apos;s horizontal size is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeHorizontalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&#39;s vertical size is derived." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <uie:ObjectField binding-path="_referenceSizeVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;"/>
+                    <ui:Label text="Y" name="Label" tooltip="The reference Goo override from which this Goo&apos;s vertical size is derived." style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <uie:ObjectField binding-path="_referenceSizeVerticalOverride" type="Gooey.Goo, com.veryevildemons.Gooey" name="ObjectField" style="width: 90%; margin-right: 0; margin-bottom: 0; margin-left: 0; margin-top: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Size" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Type" tooltip="How this Goo determines its size. Grow to fit parent&#39;s size, or shrink to fit children&#39;s size." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Type" tooltip="How this Goo determines its size. Grow to fit parent&apos;s size, or shrink to fit children&apos;s size." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="How this Goo should determine its horizontal size. Grow to fit parent&#39;s horizontal size, or shrink to fit children&#39;s horizontal size." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="X" name="Label" tooltip="How this Goo should determine its horizontal size. Grow to fit parent&apos;s horizontal size, or shrink to fit children&apos;s horizontal size." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonSizeHorizontalExpand" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_horizontal&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeHorizontalShrink" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&quot;goo_icon_shrink_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&apos;goo_icon_shrink_horizontal&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="How this Goo should determine its vertical size. Grow to fit parent&#39;s vertical size, or shrink to fit children&#39;s vertical size." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="Y" name="Label" tooltip="How this Goo should determine its vertical size. Grow to fit parent&apos;s vertical size, or shrink to fit children&apos;s vertical size." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonSizeVerticalExpand" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_vertical&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeVerticalShrink" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&quot;goo_icon_shrink_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&apos;goo_icon_shrink_vertical&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -216,361 +215,207 @@
         <uie:PropertyField name="Value" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label name="Label" text="Size" style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label name="Label" text="Size" style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="SizeHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="100" name="SizeHorizontalFloatField" binding-path="_sizeHorizontalValue._float" readonly="false" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+                    <ui:Label text="X" name="SizeHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <ui:FloatField value="100" name="SizeHorizontalFloatField" binding-path="_sizeHorizontalValue._float" readonly="false" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonSizeHorizontalChain" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Lock horizontal size to current proportion of vertical size." style="background-image: resource(&quot;goo_icon_lock&quot;); width: 16px; height: 16px; align-self: center;"/>
+                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Lock horizontal size to current proportion of vertical size." style="background-image: resource(&apos;goo_icon_lock&apos;); width: 16px; height: 16px; align-self: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeHorizontalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
+                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeHorizontalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to horizontal reference Goo."/>
+                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to horizontal reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeHorizontalDelta" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="&#916;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is difference in literal value, in respect to horizontal reference Goo."/>
+                            <ui:Label tabindex="-1" text="Δ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is difference in literal value, in respect to horizontal reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="SizeVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="100" name="SizeVerticalFloatField" binding-path="_sizeVerticalValue._float" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
+                    <ui:Label text="Y" name="SizeVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
+                    <ui:FloatField value="100" name="SizeVerticalFloatField" binding-path="_sizeVerticalValue._float" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonSizeVerticalChain" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Lock vertical size to current proportion of horizontal size." style="background-image: resource(&quot;goo_icon_lock&quot;); width: 16px; height: 16px; align-self: center;"/>
+                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Lock vertical size to current proportion of horizontal size." style="background-image: resource(&apos;goo_icon_lock&apos;); width: 16px; height: 16px; align-self: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeVerticalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
+                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeVerticalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to vertical reference Goo."/>
+                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to vertical reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonValueTypeSizeVerticalDelta" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="&#916;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is difference in literal value, in respect to vertical reference Goo."/>
+                            <ui:Label tabindex="-1" text="Δ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is difference in literal value, in respect to vertical reference Goo." />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
     </ui:VisualElement>
     <ui:VisualElement name="FoldoutSizeMatching" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
         <ui:Button text="Size Matching" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutSizeMatching" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="ContainerFoldoutSizeMatching" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="SizeTotal" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Size" tooltip="Match size of one axis to another. " style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Size" tooltip="Match size of one axis to another. " style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 6.2%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 6.2%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Size" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 74%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Button name="ButtonSizeMatchingHorizontal" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="X" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match vertical size to horizontal size." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="X" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match vertical size to horizontal size." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeMatchingVertical" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="Y" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match horizontal size to vertical size." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="Y" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match horizontal size to vertical size." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeMatchingMinimum" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="MIN" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match greater of both axes to lesser of both axes." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="MIN" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match greater of both axes to lesser of both axes." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeMatchingMaximum" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="MAX" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match lesser of both axes to greater of both axes." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="MAX" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match lesser of both axes to greater of both axes." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
             </ui:VisualElement>
         </uie:PropertyField>
         <uie:PropertyField name="SizeDelta" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Size &#916;" tooltip="Match size of one axis to another in regard to difference in size between Goo and reference Goo." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Size Δ" tooltip="Match size of one axis to another in regard to difference in size between Goo and reference Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 6.2%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 6.2%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Size" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 74%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Button name="ButtonSizeDeltaMatchingHorizontal" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="X" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match vertical size difference to horizontal size difference." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="X" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match vertical size difference to horizontal size difference." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeDeltaMatchingVertical" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="Y" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match horizontal size difference to vertical size difference." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="Y" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match horizontal size difference to vertical size difference." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeDeltaMatchingMinimum" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="MIN" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match greater of both axes size differences to lesser of both axes size differences." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="MIN" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match greater of both axes size differences to lesser of both axes size differences." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                     <ui:Button name="ButtonSizeDeltaMatchingMaximum" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 25%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="MAX" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match lesser of both axes size differences to greater of both axes size differences." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;"/>
+                            <ui:Label tabindex="-1" text="MAX" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Match lesser of both axes size differences to greater of both axes size differences." style="width: 100%; align-self: center; justify-content: space-between; align-items: center;" />
                         </ui:VisualElement>
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
     </ui:VisualElement>
     <ui:VisualElement name="FoldoutConstraints" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
         <ui:Button text="Constraints" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutConstraints" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
+            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;" />
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="ContainerFoldoutConstraints" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Position" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Position " tooltip="Constrain Goo&#39;s position to prevent it exceeding the confines of its reference Goo." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Position " tooltip="Constrain Goo&apos;s position to prevent it exceeding the confines of its reference Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="Constrain Goo&#39;s horizontal position to prevent it exceeding the confines of its horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="X" name="Label" tooltip="Constrain Goo&apos;s horizontal position to prevent it exceeding the confines of its horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonPositionConstraintHorizontalLeft" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_left&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_left&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonPositionConstraintHorizontalBoth" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_horizontal&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonPositionConstraintHorizontalRight" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_right&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_right&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="Constrain Goo&#39;s vertical position to prevent it exceeding the confines of its vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="Y" name="Label" tooltip="Constrain Goo&apos;s vertical position to prevent it exceeding the confines of its vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonPositionConstraintVerticalTop" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_top&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_top&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonPositionConstraintVerticalBoth" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_vertical&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonPositionConstraintVerticalBottom" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_bottom&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_bottom&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
         <uie:PropertyField name="Size" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
             <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
                 <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Size" tooltip="Constrain Goo&#39;s size to prevent it exceeding the confines of its reference Goo." style="margin-top: 2px; width: 100%;"/>
+                    <ui:Label text="Size" tooltip="Constrain Goo&apos;s size to prevent it exceeding the confines of its reference Goo." style="margin-top: 2px; width: 100%;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="Constrain Goo&#39;s horizontal position to prevent it exceeding the confines of its horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="X" name="Label" tooltip="Constrain Goo&apos;s horizontal position to prevent it exceeding the confines of its horizontal reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonSizeConstraintHorizontalLeft" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_left&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_left&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeConstraintHorizontalBoth" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_horizontal&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeConstraintHorizontalRight" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_right&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_right&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
+                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="Constrain Goo&#39;s vertical position to prevent it exceeding the confines of its vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;"/>
+                    <ui:Label text="Y" name="Label" tooltip="Constrain Goo&apos;s vertical position to prevent it exceeding the confines of its vertical reference Goo." style="height: 100%; margin-top: 2px; width: 10%;" />
                     <ui:Button name="ButtonSizeConstraintVerticalTop" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_top&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_top&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeConstraintVerticalBoth" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Both" style="flex-grow: 1; background-image: resource(&apos;goo_icon_grow_vertical&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                     <ui:Button name="ButtonSizeConstraintVerticalBottom" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_bottom&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
+                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&apos;goo_icon_constraint_bottom&apos;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
-    </ui:VisualElement>
-    <ui:VisualElement name="FoldoutLayout" style="flex-grow: 0; flex-shrink: 0; width: 100%; height: 20px; align-items: auto; align-self: auto; justify-content: space-between; background-color: rgb(62, 62, 62); flex-direction: row;">
-        <ui:Button text="Layout" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ButtonFoldoutLayout" style="width: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-            <ui:VisualElement name="VisualElement" class="foldout-in" style="flex-grow: 0; align-items: auto; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; margin-right: 0; margin-bottom: 0; margin-left: 1px; justify-content: space-between; transform-origin: left;"/>
-        </ui:Button>
-    </ui:VisualElement>
-    <ui:VisualElement name="ContainerFoldoutLayout" style="flex-grow: 0; min-width: 0;">
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
-        <uie:PropertyField name="Layout" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
-            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
-                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Type" tooltip="How this Goo arranges its children Goo. Grow past this Goo&#39;s confines or shrink children Goo to fit within them." style="margin-top: 2px; width: 100%;"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="Layout children Goo horizontally. Grow past Goo confines or shrink to fit within them." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutHorizontalExpand" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutHorizontalShrink" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&quot;goo_icon_shrink_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="Layout children Goo vertically. Grow past Goo confines or shrink to fit within them." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutVerticalExpand" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Grow" style="flex-grow: 1; background-image: resource(&quot;goo_icon_grow_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutVerticalShrink" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Shrink" style="flex-grow: 1; background-image: resource(&quot;goo_icon_shrink_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
-        <uie:PropertyField name="Alignment" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
-            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
-                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Alignment" tooltip="The alignment of each layout. Determines origin point and direction of expansion." style="margin-top: 2px; width: 100%;"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="The alignment of the horizontal layout. Determines origin point and direction of expansion." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutAlignmentHorizontalLeft" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Left" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_left&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutAlignmentHorizontalCentre" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_horizontal&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutAlignmentHorizontalRight" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Right" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_right&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="The alignment of the vertical layout. Determines origin point and direction of expansion." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutAlignmentVerticalTop" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Top" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_top&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutAlignmentVerticalCentre" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Centre" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_vertical&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutAlignmentVerticalBottom" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bottom" style="flex-grow: 1; background-image: resource(&quot;goo_icon_layout_bottom&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </uie:PropertyField>
-        <uie:PropertyField name="Padding" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
-            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
-                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label name="Label" text="Padding" tooltip="The amount of space between children Goo." style="margin-top: 2px; width: 100%;"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="LayoutHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="100" name="LayoutHorizontalFloatField" binding-path="_layoutHorizontalValue._float" readonly="false" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-                    <ui:Button name="ButtonValueTypeLayoutHorizontalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonValueTypeLayoutHorizontalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to horizontal size of Goo."/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutHorizontalEquidistant" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Uniformly distribute padding between children Goo." style="background-image: resource(&quot;goo_icon_shrink_horizontal&quot;); width: 16px; height: 16px; align-self: center;"/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutHorizontalPadding" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Apply padding between first &amp; last children Goo." style="background-image: resource(&quot;goo_icon_padding&quot;); width: 16px; height: 16px; align-self: center;"/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y " name="LayoutVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:FloatField value="100" name="LayoutVerticalFloatField" binding-path="_layoutVerticalValue._float" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
-                    <ui:Button name="ButtonValueTypeLayoutVerticalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&#39;s scale."/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonValueTypeLayoutVerticalPercentage" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" text="%" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Value is percentage value, in respect to vertical size of Goo."/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutVerticalEquidistant" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Uniformly distribute padding between children Goo." style="background-image: resource(&quot;goo_icon_shrink_vertical&quot;); width: 16px; height: 16px; align-self: center;"/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutVerticalPadding" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
-                        <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
-                            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" tooltip="Apply padding between first &amp; last children Goo." style="background-image: resource(&quot;goo_icon_padding&quot;); width: 16px; height: 16px; align-self: center;"/>
-                        </ui:VisualElement>
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </uie:PropertyField>
-        <uie:PropertyField name="Mode" style="background-size: 100% 100%; -unity-background-scale-mode: stretch-to-fill; height: 20px;">
-            <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; background-size: 100% 100%; height: 100%;">
-                <ui:VisualElement name="Title" style="flex-grow: 0; flex-basis: auto; min-width: 0; min-height: 0; width: 20%; height: 100%; flex-shrink: 0; max-width: 30%;">
-                    <ui:Label text="Mode " tooltip="How children Goo are arranged. Consider children Goo bounds, or arrange by distance between pivot points." style="margin-top: 2px; width: 100%;"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="X" name="Label" tooltip="How children Goo are horizontally arranged. Consider children Goo bounds, or arrange by distance between pivot points." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutModeHorizontalBounds" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bounds" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_both&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutModeHorizontalPivot" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Pivot" style="flex-grow: 1; background-image: resource(&quot;goo_icon_pivot&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;"/>
-                <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
-                    <ui:Label text="Y" name="Label" tooltip="How children Goo are vertically arranged. Consider children Goo bounds, or arrange by distance between pivot points." style="height: 100%; margin-top: 2px; width: 10%;"/>
-                    <ui:Button name="ButtonLayoutModeVerticalBounds" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Bounds" style="flex-grow: 1; background-image: resource(&quot;goo_icon_constraint_both&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                    <ui:Button name="ButtonLayoutModeVerticalPivot" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 30%;">
-                        <ui:VisualElement tooltip="Pivot" style="flex-grow: 1; background-image: resource(&quot;goo_icon_pivot&quot;); background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;"/>
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </uie:PropertyField>
-        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;"/>
+        <ui:VisualElement name="Spacer" style="flex-grow: 0; height: 10px; flex-shrink: 0;" />
     </ui:VisualElement>
 </ui:UXML>
