@@ -451,6 +451,9 @@ namespace Gooey
         public void ReceiveDirtPositionHorizontalUpward()
         {
             DirtySizeHorizontal |= _sizeHorizontal == Gooey.Size.SHRINK;
+
+            DirtyLayoutHorizontal |= _layoutHorizontal == Layout.SHRINK 
+                || (_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
         }
 
         public void SendDirtPositionVertical()
@@ -479,6 +482,9 @@ namespace Gooey
         public void ReceiveDirtPositionVerticalUpward()
         {
             DirtySizeVertical |= _sizeVertical == Gooey.Size.SHRINK;
+
+            DirtyLayoutVertical |= (_layoutVertical != Layout.NONE)
+                || (_layoutVertical == Layout.EXPAND && _layoutVerticalMode == LayoutMode.BOUNDS);
         }
 
         public void SendDirtSizeHorizontal()
