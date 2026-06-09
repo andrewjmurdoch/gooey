@@ -93,20 +93,20 @@ namespace Gooey
 
             // scale thumb in accordance to total scrollable area
             float thumbScale = (1f - (_total / gooScrollableReference.RectTransform.rect.height)) * 100f;
-            _gooScrollThumb.SizeVerticalValue.Type = ValueType.PERCENTAGE;
-            _gooScrollThumb.SizeVerticalValue.Float = Mathf.Max(thumbScale, MIN_THUMB_SCALE);
+            _gooScrollThumb.SizeVertical.Type = ValueType.PERCENTAGE;
+            _gooScrollThumb.SizeVertical.Float = Mathf.Max(thumbScale, MIN_THUMB_SCALE);
             _gooScrollThumb.Tick();
 
             // position thumb in accordance with normalized position / total
             float thumbPadding = ((_gooScrollThumb.Height / 2f) / _gooScrollTrack.Height) * 100f;
-            _gooScrollThumb.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
-            _gooScrollThumb.PositionVerticalValue.Type  = ValueType.PERCENTAGE;
-            _gooScrollThumb.PositionVerticalValue.Float = Mathf.Lerp(50f - thumbPadding, -50f + thumbPadding, Normal);
+            _gooScrollThumb.PositionAlignmentVertical = AlignmentVertical.CENTRE;
+            _gooScrollThumb.PositionVertical.Type     = ValueType.PERCENTAGE;
+            _gooScrollThumb.PositionVertical.Float    = Mathf.Lerp(50f - thumbPadding, -50f + thumbPadding, Normal);
 
             // position scrollable
-            _gooScrollable.PositionVerticalAlignment   = AlignmentVertical.TOP;
-            _gooScrollable.PositionVerticalValue.Type  = ValueType.VALUE;
-            _gooScrollable.PositionVerticalValue.Float = -Position;
+            _gooScrollable.PositionAlignmentVertical = AlignmentVertical.TOP;
+            _gooScrollable.PositionVertical.Type     = ValueType.VALUE;
+            _gooScrollable.PositionVertical.Float    = -Position;
 
             // update previous values
             _previousNormal   = Normal;

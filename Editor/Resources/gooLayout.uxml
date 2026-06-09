@@ -76,7 +76,7 @@
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Horizontal" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="X" name="LayoutHorizontalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
-                    <ui:FloatField value="100" name="LayoutHorizontalFloatField" binding-path="_layoutHorizontalValue._float" readonly="false" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:FloatField value="100" name="LayoutHorizontalFloatField" binding-path="_layoutHorizontalPadding._float" readonly="false" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonValueTypeLayoutHorizontalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
                             <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />
@@ -101,7 +101,7 @@
                 <ui:VisualElement name="Spacer" style="flex-grow: 0; flex-shrink: 0; width: 2.5%; max-width: none; min-width: auto;" />
                 <ui:VisualElement name="Vertical" style="flex-grow: 0; flex-direction: row; flex-basis: auto; min-width: auto; min-height: 0; justify-content: space-around; align-items: stretch; width: 37.5%; height: 100%; flex-shrink: 0; max-width: none;">
                     <ui:Label text="Y " name="LayoutVerticalLabel" style="height: 100%; margin-top: 2px; width: 10%;" />
-                    <ui:FloatField value="100" name="LayoutVerticalFloatField" binding-path="_layoutVerticalValue._float" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:FloatField value="100" name="LayoutVerticalFloatField" binding-path="_layoutVerticalPadding._float" style="width: 30%; justify-content: space-between; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                     <ui:Button name="ButtonValueTypeLayoutVerticalValue" style="flex-grow: 1; height: 100%; margin-right: 0; margin-left: 0; margin-top: 0; width: 15%;">
                         <ui:VisualElement style="flex-grow: 1; background-image: none; background-size: 16px 16px; width: 100%; min-width: 0; min-height: 0;">
                             <ui:Label tabindex="-1" text="V" parse-escape-sequences="true" display-tooltip-when-elided="true" tooltip="Value is literal unit value, affected by Transform&apos;s scale." />

@@ -167,10 +167,10 @@ namespace Gooey
                 float xv = w / s;
                 float xp = (w / r) * 100f;
 
-                switch (goo.PositionHorizontalValue.Type)
+                switch (goo.PositionHorizontal.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionHorizontalValue.Float = xp; break;
-                    case ValueType.VALUE     : goo.PositionHorizontalValue.Float = xv; break;
+                    case ValueType.PERCENTAGE: goo.PositionHorizontal.Float = xp; break;
+                    case ValueType.VALUE     : goo.PositionHorizontal.Float = xv; break;
                 }
             }
 
@@ -185,10 +185,10 @@ namespace Gooey
                 float xv = w / s;
                 float xp = (w / r) * 100f;
                 
-                switch (goo.PositionHorizontalValue.Type)
+                switch (goo.PositionHorizontal.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionHorizontalValue.Float = xp; break;
-                    case ValueType.VALUE     : goo.PositionHorizontalValue.Float = xv; break;
+                    case ValueType.PERCENTAGE: goo.PositionHorizontal.Float = xp; break;
+                    case ValueType.VALUE     : goo.PositionHorizontal.Float = xv; break;
                 }
             }
 
@@ -203,14 +203,14 @@ namespace Gooey
                 float xv = w / s;
                 float xp = (w / r) * 100f;
                 
-                switch (goo.PositionHorizontalValue.Type)
+                switch (goo.PositionHorizontal.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionHorizontalValue.Float = xp; break;
-                    case ValueType.VALUE     : goo.PositionHorizontalValue.Float = xv; break;
+                    case ValueType.PERCENTAGE: goo.PositionHorizontal.Float = xp; break;
+                    case ValueType.VALUE     : goo.PositionHorizontal.Float = xv; break;
                 }
             }
 
-            switch (goo.PositionHorizontalAlignment)
+            switch (goo.PositionAlignmentHorizontal)
             {
                 case AlignmentHorizontal.CENTRE: HandlePositionChangeHorizontalCentre(); break;
                 case AlignmentHorizontal.LEFT  : HandlePositionChangeHorizontalLeft  (); break;
@@ -268,10 +268,10 @@ namespace Gooey
                 float yv = h / s;
                 float yp = (h / r) * 100f;
 
-                switch (goo.PositionVerticalValue.Type)
+                switch (goo.PositionVertical.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionVerticalValue.Float = yp; break;
-                    case ValueType.VALUE     : goo.PositionVerticalValue.Float = yv; break;
+                    case ValueType.PERCENTAGE: goo.PositionVertical.Float = yp; break;
+                    case ValueType.VALUE     : goo.PositionVertical.Float = yv; break;
                 }
             }
 
@@ -286,10 +286,10 @@ namespace Gooey
                 float yv = h / s;
                 float yp = (h / r) * 100f;
                 
-                switch (goo.PositionVerticalValue.Type)
+                switch (goo.PositionVertical.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionVerticalValue.Float = yp; break;
-                    case ValueType.VALUE     : goo.PositionVerticalValue.Float = yv; break;
+                    case ValueType.PERCENTAGE: goo.PositionVertical.Float = yp; break;
+                    case ValueType.VALUE     : goo.PositionVertical.Float = yv; break;
                 }
             }
 
@@ -304,14 +304,14 @@ namespace Gooey
                 float yv = h / s;
                 float yp = (h / r) * 100f;
                 
-                switch (goo.PositionVerticalValue.Type)
+                switch (goo.PositionVertical.Type)
                 {
-                    case ValueType.PERCENTAGE: goo.PositionVerticalValue.Float = yp; break;
-                    case ValueType.VALUE     : goo.PositionVerticalValue.Float = yv; break;
+                    case ValueType.PERCENTAGE: goo.PositionVertical.Float = yp; break;
+                    case ValueType.VALUE     : goo.PositionVertical.Float = yv; break;
                 }
             }
 
-            switch (goo.PositionVerticalAlignment)
+            switch (goo.PositionAlignmentVertical)
             {
                 case AlignmentVertical.CENTRE: HandlePositionChangeVerticalCentre(); break;
                 case AlignmentVertical.BOTTOM: HandlePositionChangeVerticalBottom(); break;

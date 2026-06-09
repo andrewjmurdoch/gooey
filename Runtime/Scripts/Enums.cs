@@ -39,7 +39,7 @@ namespace Gooey
         BOTH
     }
 
-    public enum Size
+    public enum SizeType
     {
         EXPAND,
         SHRINK
@@ -84,7 +84,7 @@ namespace Gooey
         DELTA
     }
 
-    public enum Layout
+    public enum LayoutType
     {
         NONE,
         SHRINK,

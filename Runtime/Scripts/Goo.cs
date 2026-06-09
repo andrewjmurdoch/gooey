@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
-
 #if UNITY_EDITOR
+using UnityEditor;
 using UnityEditor.SceneManagement;
 #endif
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Gooey
 {
@@ -77,13 +77,13 @@ namespace Gooey
         private bool _dirtyLayoutHorizontal   = true;
         private bool _dirtyLayoutVertical     = true;
 
-        // goo transform
         private Vector3    _localPosition = Vector3.zero;
         private Vector3    _localScale    = Vector3.one;
         private Quaternion _rotation      = Quaternion.identity;
         private Vector3    _sizeDelta     = Vector2.zero;
 
-        [SerializeField, HideInInspector] private Vector2 _sizeLiteral = Vector2.zero;
+        [SerializeField, HideInInspector]
+        private Vector2 _sizeLiteral = Vector2.zero;
 
         public float PivotHorizontal 
         {
@@ -125,10 +125,10 @@ namespace Gooey
         [SerializeField] private Goo _referencePositionVertical           = null;
         [SerializeField] private Goo _referencePositionVerticalOverride   = null;
 
-        public AlignmentHorizontal PositionHorizontalAlignment { get { return _positionHorizontalAlignment; } set { DirtyPositionHorizontal |= _positionHorizontalAlignment != value; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
-        public AlignmentVertical   PositionVerticalAlignment   { get { return _positionVerticalAlignment;   } set { DirtyPositionVertical   |= _positionVerticalAlignment   != value; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
-        public Value PositionHorizontalValue { get { return _positionHorizontalValue; } set { DirtyPositionHorizontal |= _positionHorizontalValue != value; _positionHorizontalValue = value; } }
-        public Value PositionVerticalValue   { get { return _positionVerticalValue;   } set { DirtyPositionVertical   |= _positionVerticalValue   != value; _positionVerticalValue = value;   } }
+        public AlignmentHorizontal PositionAlignmentHorizontal { get { return _positionHorizontalAlignment; } set { DirtyPositionHorizontal |= _positionHorizontalAlignment != value; _positionHorizontalAlignment = value; ValidateReferenceHorizontal(); } }
+        public AlignmentVertical   PositionAlignmentVertical   { get { return _positionVerticalAlignment;   } set { DirtyPositionVertical   |= _positionVerticalAlignment   != value; _positionVerticalAlignment   = value; ValidateReferenceVertical  (); } }
+        public Value PositionHorizontal { get { return _positionHorizontalValue; } set { DirtyPositionHorizontal |= _positionHorizontalValue != value; _positionHorizontalValue = value; } }
+        public Value PositionVertical   { get { return _positionVerticalValue;   } set { DirtyPositionVertical   |= _positionVerticalValue   != value; _positionVerticalValue = value;   } }
 
         [Space(SPACER)]
         [SerializeField] private AlignmentHorizontal _positionHorizontalAlignment = AlignmentHorizontal.CENTRE;
@@ -156,18 +156,20 @@ namespace Gooey
         [SerializeField] private Goo _referenceSizeVertical           = null;
         [SerializeField] private Goo _referenceSizeVerticalOverride   = null;
 
-        public Value SizeHorizontalValue { get { return _sizeHorizontalValue; } set { DirtySizeHorizontal |= _sizeHorizontalValue != value; _sizeHorizontalValue = value; } }
-        public Value SizeVerticalValue   { get { return _sizeVerticalValue;   } set { DirtySizeVertical   |= _sizeVerticalValue   != value; _sizeVerticalValue = value;   } }
-        public Size SizeHorizontal { get { return _sizeHorizontal; } set { DirtySizeHorizontal |= _sizeHorizontal != value; _sizeHorizontal = value; ValidateChildReferencesHorizontal(); } }
-        public Size SizeVertical   { get { return _sizeVertical;   } set { DirtySizeVertical   |= _sizeVertical   != value; _sizeVertical   = value; ValidateChildReferencesVertical();   } }
+        public Value SizeHorizontal { get { return _sizeHorizontalValue; } set { DirtySizeHorizontal |= _sizeHorizontalValue != value; _sizeHorizontalValue = value; } }
+        public Value SizeVertical   { get { return _sizeVerticalValue;   } set { DirtySizeVertical   |= _sizeVerticalValue   != value; _sizeVerticalValue = value;   } }
+        public SizeType SizeTypeHorizontal { get { return _sizeHorizontalType; } set { DirtySizeHorizontal |= _sizeHorizontalType != value; _sizeHorizontalType = value; ValidateChildReferencesHorizontal(); } }
+        public SizeType SizeTypeVertical   { get { return _sizeVerticalType;   } set { DirtySizeVertical   |= _sizeVerticalType   != value; _sizeVerticalType   = value; ValidateChildReferencesVertical();   } }
 
         [Space(SPACER)]
-        [SerializeField] private Size  _sizeHorizontal      = Gooey.Size.EXPAND;
-        [SerializeField] private Value _sizeHorizontalValue = new Value(ValueType.PERCENTAGE, 100f);
+        [FormerlySerializedAs("_sizeHorizontal")]
+        [SerializeField] private SizeType _sizeHorizontalType  = SizeType.EXPAND;
+        [SerializeField] private Value    _sizeHorizontalValue = new Value(ValueType.PERCENTAGE, 100f);
                                                                                    
-        [Space(SPACER)]                                                            
-        [SerializeField] private Size  _sizeVertical        = Gooey.Size.EXPAND;
-        [SerializeField] private Value _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 100f);
+        [Space(SPACER)]
+        [FormerlySerializedAs("_sizeVertical")]
+        [SerializeField] private SizeType _sizeVerticalType    = SizeType.EXPAND;
+        [SerializeField] private Value    _sizeVerticalValue   = new Value(ValueType.PERCENTAGE, 100f);
 
         public SizeMatching SizeMatching      { get { return _sizeMatching;      } set { DirtySizeHorizontal |= _sizeMatching      != value; DirtySizeVertical |= _sizeMatching      != value; _sizeMatching      = value; } }
         public SizeMatching SizeDeltaMatching { get { return _sizeDeltaMatching; } set { DirtySizeHorizontal |= _sizeDeltaMatching != value; DirtySizeVertical |= _sizeDeltaMatching != value; _sizeDeltaMatching = value; } }
@@ -185,33 +187,37 @@ namespace Gooey
         [SerializeField] private SizeConstraintHorizontal _sizeConstraintHorizontal = SizeConstraintHorizontal.NONE;
         [SerializeField] private SizeConstraintVertical   _sizeConstraintVertical   = SizeConstraintVertical  .NONE;
 
-        public Layout              LayoutHorizontal            { get { return _layoutHorizontal;            } set { DirtyLayoutHorizontal |= _layoutHorizontal            != value; _layoutHorizontal            = value; } }
+        public LayoutType          LayoutHorizontalType        { get { return _layoutHorizontalType;        } set { DirtyLayoutHorizontal |= _layoutHorizontalType        != value; _layoutHorizontalType        = value; } }
         public LayoutMode          LayoutHorizontalMode        { get { return _layoutHorizontalMode;        } set { DirtyLayoutHorizontal |= _layoutHorizontalMode        != value; _layoutHorizontalMode        = value; } }
         public AlignmentHorizontal LayoutHorizontalAlignment   { get { return _layoutHorizontalAlignment;   } set { DirtyLayoutHorizontal |= _layoutHorizontalAlignment   != value; _layoutHorizontalAlignment   = value; } }
-        public Value               LayoutHorizontalValue       { get { return _layoutHorizontalValue;       } set { DirtyLayoutHorizontal |= _layoutHorizontalValue       != value; _layoutHorizontalValue       = value; } }
+        public Value               LayoutHorizontalPadding     { get { return _layoutHorizontalPadding;     } set { DirtyLayoutHorizontal |= _layoutHorizontalPadding     != value; _layoutHorizontalPadding     = value; } }
         public bool                LayoutHorizontalPadEdges    { get { return _layoutHorizontalPadEdges;    } set { DirtyLayoutHorizontal |= _layoutHorizontalPadEdges    != value; _layoutHorizontalPadEdges    = value; } }
         public bool                LayoutHorizontalEquidistant { get { return _layoutHorizontalEquidistant; } set { DirtyLayoutHorizontal |= _layoutHorizontalEquidistant != value; _layoutHorizontalEquidistant = value; } }
 
         [Space(SPACER)]
-        [SerializeField] private Layout              _layoutHorizontal            = Layout.NONE;
+        [FormerlySerializedAs("_layoutHorizontal")]
+        [SerializeField] private LayoutType          _layoutHorizontalType        = LayoutType.NONE;
         [SerializeField] private LayoutMode          _layoutHorizontalMode        = LayoutMode.BOUNDS;
         [SerializeField] private AlignmentHorizontal _layoutHorizontalAlignment   = AlignmentHorizontal.LEFT;
-        [SerializeField] private Value               _layoutHorizontalValue       = new Value(ValueType.PERCENTAGE, 0f);
+        [FormerlySerializedAs("_layoutHorizontalValue")]
+        [SerializeField] private Value               _layoutHorizontalPadding     = new Value(ValueType.PERCENTAGE, 0f);
         [SerializeField] private bool                _layoutHorizontalPadEdges    = true;
         [SerializeField] private bool                _layoutHorizontalEquidistant = false;
 
-        public Layout              LayoutVertical            { get { return _layoutVertical;            } set { DirtyLayoutVertical |= _layoutVertical            != value; _layoutVertical            = value; } }
+        public LayoutType          LayoutVerticalType        { get { return _layoutVerticalType;        } set { DirtyLayoutVertical |= _layoutVerticalType        != value; _layoutVerticalType        = value; } }
         public LayoutMode          LayoutVerticalMode        { get { return _layoutVerticalMode;        } set { DirtyLayoutVertical |= _layoutVerticalMode        != value; _layoutVerticalMode        = value; } }
         public AlignmentVertical   LayoutVerticalAlignment   { get { return _layoutVerticalAlignment;   } set { DirtyLayoutVertical |= _layoutVerticalAlignment   != value; _layoutVerticalAlignment   = value; } }
-        public Value               LayoutVerticalValue       { get { return _layoutVerticalValue;       } set { DirtyLayoutVertical |= _layoutVerticalValue       != value; _layoutVerticalValue       = value; } }
+        public Value               LayoutVerticalPadding     { get { return _layoutVerticalPadding;     } set { DirtyLayoutVertical |= _layoutVerticalPadding     != value; _layoutVerticalPadding     = value; } }
         public bool                LayoutVerticalPadEdges    { get { return _layoutVerticalPadEdges;    } set { DirtyLayoutVertical |= _layoutVerticalPadEdges    != value; _layoutVerticalPadEdges    = value; } }
         public bool                LayoutVerticalEquidistant { get { return _layoutVerticalEquidistant; } set { DirtyLayoutVertical |= _layoutVerticalEquidistant != value; _layoutVerticalEquidistant = value; } }
 
         [Space(SPACER)]
-        [SerializeField] private Layout              _layoutVertical            = Layout.NONE;
+        [FormerlySerializedAs("_layoutVertical")]
+        [SerializeField] private LayoutType          _layoutVerticalType        = LayoutType.NONE;
         [SerializeField] private LayoutMode          _layoutVerticalMode        = LayoutMode.BOUNDS;
         [SerializeField] private AlignmentVertical   _layoutVerticalAlignment   = AlignmentVertical.TOP;
-        [SerializeField] private Value               _layoutVerticalValue       = new Value(ValueType.PERCENTAGE, 0f);
+        [FormerlySerializedAs("_layoutVerticalValue")]
+        [SerializeField] private Value               _layoutVerticalPadding     = new Value(ValueType.PERCENTAGE, 0f);
         [SerializeField] private bool                _layoutVerticalPadEdges    = true;
         [SerializeField] private bool                _layoutVerticalEquidistant = false;
 
@@ -219,7 +225,6 @@ namespace Gooey
         [SerializeField] private float _ratioWidth  = 1f;
         [SerializeField] private float _ratioHeight = 1f;
 
-        // properties & utilities
         public Vector3    Pivot    => RectTransform.position;
         public Vector3    Centre   => RectTransform.position - (Rightward * _pivotHorizontal * (Width / 2f)) - (Upward * _pivotVertical * (Height / 2f));
         public Vector2    Size     => RectTransform.rect.size * RectTransform.lossyScale;
@@ -241,6 +246,7 @@ namespace Gooey
         public Vector3 Top    => Centre + Upward    * (Height / 2f);
         public Vector3 Bottom => Centre + Downward  * (Height / 2f);
 
+        // corner points, in clockwise order starting from top left corner
         public Vector3 A => Centre + (Leftward  * (Width / 2f)) + (Upward   * (Height / 2f));
         public Vector3 B => Centre + (Rightward * (Width / 2f)) + (Upward   * (Height / 2f));
         public Vector3 C => Centre + (Rightward * (Width / 2f)) + (Downward * (Height / 2f));
@@ -282,11 +288,11 @@ namespace Gooey
             _positionVerticalValue.Type    = ValueType.PERCENTAGE;
             _positionVerticalValue.Float   = 0;
                                           
-            _sizeHorizontal                = Gooey.Size.EXPAND;
+            _sizeHorizontalType            = SizeType.EXPAND;
             _sizeHorizontalValue.Type      = ValueType.PERCENTAGE;
             _sizeHorizontalValue.Float     = 100f;
                                           
-            _sizeVertical                  = Gooey.Size.EXPAND;
+            _sizeVerticalType              = SizeType.EXPAND;
             _sizeVerticalValue.Type        = ValueType.PERCENTAGE;
             _sizeVerticalValue.Float       = 100f;
 
@@ -321,8 +327,8 @@ namespace Gooey
 
             if (_parent == null && InPrefabMode)
             {
-                _rectTransform.anchorMin        = Vector3.zero;
-                _rectTransform.anchorMax        = Vector3.zero;
+                _rectTransform.anchorMin = Vector3.zero;
+                _rectTransform.anchorMax = Vector3.zero;
                 _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _sizeLiteral.x);
                 _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical  , _sizeLiteral.y);
             }
@@ -378,19 +384,19 @@ namespace Gooey
         #region Dirt
         public void SendDirtValues()
         {
-            DirtyPositionHorizontal |= PositionHorizontalValue.Dirty;
-            DirtyPositionVertical   |= PositionVerticalValue  .Dirty;
-            DirtySizeHorizontal     |= SizeHorizontalValue    .Dirty;
-            DirtySizeVertical       |= SizeVerticalValue      .Dirty;
-            DirtyLayoutHorizontal   |= LayoutHorizontalValue  .Dirty;
-            DirtyLayoutVertical     |= LayoutVerticalValue    .Dirty;
+            DirtyPositionHorizontal |= PositionHorizontal     .Dirty;
+            DirtyPositionVertical   |= PositionVertical       .Dirty;
+            DirtySizeHorizontal     |= SizeHorizontal         .Dirty;
+            DirtySizeVertical       |= SizeVertical           .Dirty;
+            DirtyLayoutHorizontal   |= LayoutHorizontalPadding.Dirty;
+            DirtyLayoutVertical     |= LayoutVerticalPadding  .Dirty;
 
-            PositionHorizontalValue.Dirty = false;
-            PositionVerticalValue  .Dirty = false;
-            SizeHorizontalValue    .Dirty = false;
-            SizeVerticalValue      .Dirty = false;
-            LayoutHorizontalValue  .Dirty = false;
-            LayoutVerticalValue    .Dirty = false;
+            PositionHorizontal     .Dirty = false;
+            PositionVertical       .Dirty = false;
+            SizeHorizontal         .Dirty = false;
+            SizeVertical           .Dirty = false;
+            LayoutHorizontalPadding.Dirty = false;
+            LayoutVerticalPadding  .Dirty = false;
         }
 
         public void SendDirtTransform()
@@ -450,10 +456,10 @@ namespace Gooey
 
         public void ReceiveDirtPositionHorizontalUpward()
         {
-            DirtySizeHorizontal |= _sizeHorizontal == Gooey.Size.SHRINK;
+            DirtySizeHorizontal |= _sizeHorizontalType == SizeType.SHRINK;
 
-            DirtyLayoutHorizontal |= _layoutHorizontal == Layout.SHRINK 
-                || (_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
+            DirtyLayoutHorizontal |= _layoutHorizontalType == LayoutType.SHRINK 
+                || (_layoutHorizontalType == LayoutType.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
         }
 
         public void SendDirtPositionVertical()
@@ -481,10 +487,10 @@ namespace Gooey
 
         public void ReceiveDirtPositionVerticalUpward()
         {
-            DirtySizeVertical |= _sizeVertical == Gooey.Size.SHRINK;
+            DirtySizeVertical |= _sizeVerticalType == SizeType.SHRINK;
 
-            DirtyLayoutVertical |= (_layoutVertical != Layout.NONE)
-                || (_layoutVertical == Layout.EXPAND && _layoutVerticalMode == LayoutMode.BOUNDS);
+            DirtyLayoutVertical |= (_layoutVerticalType != LayoutType.NONE)
+                || (_layoutVerticalType == LayoutType.EXPAND && _layoutVerticalMode == LayoutMode.BOUNDS);
         }
 
         public void SendDirtSizeHorizontal()
@@ -511,9 +517,9 @@ namespace Gooey
 
             // if horizontal layout is dependent on size, dirty
             DirtyLayoutHorizontal |=
-                (  _layoutHorizontal           == Layout    .SHRINK
-                || _layoutHorizontalMode       == LayoutMode.BOUNDS
-                || _layoutHorizontalValue.Type == ValueType .PERCENTAGE
+                (  _layoutHorizontalType         == LayoutType.SHRINK
+                || _layoutHorizontalMode         == LayoutMode.BOUNDS
+                || _layoutHorizontalPadding.Type == ValueType .PERCENTAGE
                 || _layoutHorizontalEquidistant);
         
             for (int i = 0; i < Children.Count; i++)
@@ -530,12 +536,12 @@ namespace Gooey
 
         public void ReceiveDirtSizeHorizontalUpward()
         {
-            DirtySizeHorizontal |= _sizeHorizontal == Gooey.Size.SHRINK;
+            DirtySizeHorizontal |= _sizeHorizontalType == SizeType.SHRINK;
 
             DirtyLayoutHorizontal |=
-                (  _layoutHorizontal           == Layout    .SHRINK
-                || _layoutHorizontalMode       == LayoutMode.BOUNDS
-                || _layoutHorizontalValue.Type == ValueType .PERCENTAGE
+                (  _layoutHorizontalType         == LayoutType.SHRINK
+                || _layoutHorizontalMode         == LayoutMode.BOUNDS
+                || _layoutHorizontalPadding.Type == ValueType .PERCENTAGE
                 || _layoutHorizontalEquidistant);
         }
 
@@ -563,9 +569,9 @@ namespace Gooey
 
             // if vertical layout is dependent on size, dirty
             DirtyLayoutVertical |=
-                (  _layoutVertical           == Layout    .SHRINK
-                || _layoutVerticalMode       == LayoutMode.BOUNDS
-                || _layoutVerticalValue.Type == ValueType .PERCENTAGE
+                (  _layoutVerticalType         == LayoutType.SHRINK
+                || _layoutVerticalMode         == LayoutMode.BOUNDS
+                || _layoutVerticalPadding.Type == ValueType .PERCENTAGE
                 || _layoutVerticalEquidistant);
         
             for (int i = 0; i < Children.Count; i++)
@@ -582,12 +588,12 @@ namespace Gooey
 
         public void ReceiveDirtSizeVerticalUpward()
         {
-            DirtySizeVertical |= _sizeVertical == Gooey.Size.SHRINK;
+            DirtySizeVertical |= _sizeVerticalType == SizeType.SHRINK;
 
             DirtyLayoutVertical |=
-                (  _layoutVertical           == Layout    .SHRINK
-                || _layoutVerticalMode       == LayoutMode.BOUNDS
-                || _layoutVerticalValue.Type == ValueType .PERCENTAGE
+                (  _layoutVerticalType         == LayoutType.SHRINK
+                || _layoutVerticalMode         == LayoutMode.BOUNDS
+                || _layoutVerticalPadding.Type == ValueType .PERCENTAGE
                 || _layoutVerticalEquidistant);
         }
 
@@ -614,7 +620,7 @@ namespace Gooey
 
         public void ReceiveDirtLayoutHorizontalUpward()
         {
-            DirtySizeHorizontal |= _sizeHorizontal == Gooey.Size.SHRINK;
+            DirtySizeHorizontal |= _sizeHorizontalType == SizeType.SHRINK;
         }
         
         public void SendDirtLayoutVertical()
@@ -640,7 +646,7 @@ namespace Gooey
 
         public void ReceiveDirtLayoutVerticalUpward()
         {
-            DirtySizeVertical |= _sizeVertical == Gooey.Size.SHRINK;
+            DirtySizeVertical |= _sizeVerticalType == SizeType.SHRINK;
         }
         #endregion
 
@@ -943,14 +949,14 @@ namespace Gooey
             if (!reference)
                 return false;
 
-            if (reference.SizeHorizontal == Gooey.Size.SHRINK)
+            if (reference.SizeTypeHorizontal == SizeType.SHRINK)
             {
                 if (   reference.PivotHorizontal <= -1f
-                    && PositionHorizontalAlignment == AlignmentHorizontal.LEFT)
+                    && PositionAlignmentHorizontal == AlignmentHorizontal.LEFT)
                     return true;
 
                 if (   reference.PivotHorizontal >= 1f 
-                    && PositionHorizontalAlignment == AlignmentHorizontal.RIGHT)
+                    && PositionAlignmentHorizontal == AlignmentHorizontal.RIGHT)
                     return true;
 
                 return reference.FindReferenceHorizontalPosition(out reference);
@@ -966,7 +972,7 @@ namespace Gooey
             if (!reference)
                 return false;
 
-            if (reference.SizeHorizontal == Gooey.Size.SHRINK)
+            if (reference.SizeTypeHorizontal == SizeType.SHRINK)
                 return reference.FindReferenceHorizontalSize(out reference);
 
             return true;
@@ -979,14 +985,14 @@ namespace Gooey
             if (!reference)
                 return false;
 
-            if (reference.SizeVertical == Gooey.Size.SHRINK)
+            if (reference.SizeTypeVertical == SizeType.SHRINK)
             {
                 if (   reference.PivotVertical <= -1f
-                    && PositionVerticalAlignment == AlignmentVertical.BOTTOM)
+                    && PositionAlignmentVertical == AlignmentVertical.BOTTOM)
                     return true;
 
                 if (   reference.PivotVertical >= 1f 
-                    && PositionVerticalAlignment == AlignmentVertical.TOP)
+                    && PositionAlignmentVertical == AlignmentVertical.TOP)
                     return true;
 
                 return reference.FindReferenceVerticalPosition(out reference);
@@ -1002,7 +1008,7 @@ namespace Gooey
             if (!reference)
                 return false;
 
-            if (reference.SizeVertical == Gooey.Size.SHRINK)
+            if (reference.SizeTypeVertical == SizeType.SHRINK)
                 return reference.FindReferenceVerticalSize(out reference);
 
             return true;
@@ -1038,8 +1044,8 @@ namespace Gooey
             TickSizeHorizontalExpand();
             TickSizeVerticalExpand  ();
 
-            if (   _sizeHorizontal == Gooey.Size.SHRINK
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             TickSizeMatching();
@@ -1047,8 +1053,8 @@ namespace Gooey
 
         private void ReTickSize()
         {
-            if (   _sizeHorizontal != Gooey.Size.SHRINK
-                && _sizeVertical   != Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType != SizeType.SHRINK
+                && _sizeVerticalType   != SizeType.SHRINK)
                 return;
 
             RectTransform.anchorMin = Vector3.zero;
@@ -1095,7 +1101,7 @@ namespace Gooey
 
         private void TickSizeHorizontalExpand()
         {
-            if (!DirtySizeHorizontal || _sizeHorizontal != Gooey.Size.EXPAND)
+            if (!DirtySizeHorizontal || _sizeHorizontalType != SizeType.EXPAND)
                 return;
 
             switch (_sizeHorizontalValue.Type)
@@ -1108,7 +1114,7 @@ namespace Gooey
 
         private void TickSizeHorizontalShrink()
         {
-            if (!DirtySizeHorizontal || _sizeHorizontal != Gooey.Size.SHRINK)
+            if (!DirtySizeHorizontal || _sizeHorizontalType != SizeType.SHRINK)
                 return;
 
             float left  = 0f;
@@ -1177,7 +1183,7 @@ namespace Gooey
 
         private void TickSizeVerticalExpand()
         {
-            if (!DirtySizeVertical || _sizeVertical != Gooey.Size.EXPAND)
+            if (!DirtySizeVertical || _sizeVerticalType != SizeType.EXPAND)
                 return; 
 
             switch (_sizeVerticalValue.Type)
@@ -1190,7 +1196,7 @@ namespace Gooey
 
         private void TickSizeVerticalShrink()
         {
-            if (!DirtySizeVertical || _sizeVertical != Gooey.Size.SHRINK)
+            if (!DirtySizeVertical || _sizeVerticalType != SizeType.SHRINK)
                 return;
 
             float bottom  = 0f;
@@ -1259,7 +1265,7 @@ namespace Gooey
 
         private void TickSizeMatchingHorizontal()
         {
-            if (_sizeVertical == Gooey.Size.SHRINK)
+            if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1272,7 +1278,7 @@ namespace Gooey
 
         private void TickSizeMatchingVertical()
         {
-            if (_sizeHorizontal == Gooey.Size.SHRINK)
+            if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1285,8 +1291,8 @@ namespace Gooey
 
         private void TickSizeMatchingMin()
         {
-            if (   _sizeHorizontal == Gooey.Size.SHRINK 
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK 
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1308,8 +1314,8 @@ namespace Gooey
 
         private void TickSizeMatchingMax()
         {
-            if (   _sizeHorizontal == Gooey.Size.SHRINK 
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK 
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1331,7 +1337,7 @@ namespace Gooey
 
         private void TickSizeDeltaMatchingHorizontal()
         {
-            if (_sizeVertical == Gooey.Size.SHRINK)
+            if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1345,7 +1351,7 @@ namespace Gooey
 
         private void TickSizeDeltaMatchingVertical()
         {
-            if (_sizeHorizontal == Gooey.Size.SHRINK)
+            if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1359,8 +1365,8 @@ namespace Gooey
 
         private void TickSizeDeltaMatchingMin()
         {
-            if (   _sizeHorizontal == Gooey.Size.SHRINK 
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK 
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1380,8 +1386,8 @@ namespace Gooey
 
         private void TickSizeDeltaMatchingMax()
         {
-            if (   _sizeHorizontal == Gooey.Size.SHRINK 
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK 
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1407,7 +1413,7 @@ namespace Gooey
 
         private void TickSizeChainingHorizontal()
         {
-            if (_sizeVertical == Gooey.Size.SHRINK)
+            if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1435,7 +1441,7 @@ namespace Gooey
 
         private void TickSizeChainingVertical()
         {
-            if (_sizeHorizontal == Gooey.Size.SHRINK)
+            if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
             Vector2 sizeDelta = RectTransform.sizeDelta;
@@ -1617,8 +1623,8 @@ namespace Gooey
 
         private void TickConstraintSizeBoth()
         {
-            if (   _sizeHorizontal == Gooey.Size.SHRINK
-                || _sizeVertical   == Gooey.Size.SHRINK)
+            if (   _sizeHorizontalType == SizeType.SHRINK
+                || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
             if (!GetReferenceSizeHorizontal(out Goo referenceHorizontal))
@@ -1719,7 +1725,7 @@ namespace Gooey
             if (_sizeConstraintHorizontal == SizeConstraintHorizontal.NONE)
                 return;
 
-            if (_sizeHorizontal == Gooey.Size.SHRINK)
+            if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
             if (!GetReferenceSizeHorizontal(out Goo reference))
@@ -1791,7 +1797,7 @@ namespace Gooey
             if (_sizeConstraintVertical == SizeConstraintVertical.NONE)
                 return;
 
-            if (_sizeVertical == Gooey.Size.SHRINK)
+            if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
             if (!GetReferenceSizeVertical(out Goo reference))
@@ -1875,7 +1881,7 @@ namespace Gooey
             if (_positionConstraintHorizontal == PositionConstraintHorizontal.NONE)
                 return;
 
-            if (_sizeHorizontal == Gooey.Size.SHRINK)
+            if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
             if (!GetReferencePositionHorizontal(out Goo reference))
@@ -1954,7 +1960,7 @@ namespace Gooey
             if (_positionConstraintVertical == PositionConstraintVertical.NONE) 
                 return;
 
-            if (_sizeVertical == Gooey.Size.SHRINK)
+            if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
             if (!GetReferencePositionVertical(out Goo reference))
@@ -2035,8 +2041,8 @@ namespace Gooey
             if (Children.Count <= 0)
                 return;
 
-            bool tickHorizontal = DirtyLayoutHorizontal && !(_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
-            bool tickVertical   = DirtyLayoutVertical   && !(_layoutVertical   == Layout.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
+            bool tickHorizontal = DirtyLayoutHorizontal && !(_layoutHorizontalType == LayoutType.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
+            bool tickVertical   = DirtyLayoutVertical   && !(_layoutVerticalType   == LayoutType.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
 
             if (tickHorizontal) TickLayoutHorizontal();
             if (tickVertical  ) TickLayoutVertical  ();
@@ -2044,8 +2050,8 @@ namespace Gooey
 
         private void ReTickLayout()
         {
-            bool tickHorizontal = DirtyLayoutHorizontal && (_layoutHorizontal == Layout.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
-            bool tickVertical   = DirtyLayoutVertical   && (_layoutVertical   == Layout.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
+            bool tickHorizontal = DirtyLayoutHorizontal && (_layoutHorizontalType == LayoutType.EXPAND && _layoutHorizontalMode == LayoutMode.BOUNDS);
+            bool tickVertical   = DirtyLayoutVertical   && (_layoutVerticalType   == LayoutType.EXPAND && _layoutVerticalMode   == LayoutMode.BOUNDS);
 
             if (!tickHorizontal && !tickVertical)
                 return;
@@ -2061,11 +2067,11 @@ namespace Gooey
             if (!DirtyLayoutHorizontal)
                 return;
 
-            switch (_layoutHorizontal)
+            switch (_layoutHorizontalType)
             {
-                case Layout.NONE  : break;
-                case Layout.SHRINK: TickLayoutHorizontalShrink(); break;
-                case Layout.EXPAND: TickLayoutHorizontalExpand(); break;
+                case LayoutType.NONE  : break;
+                case LayoutType.SHRINK: TickLayoutHorizontalShrink(); break;
+                case LayoutType.EXPAND: TickLayoutHorizontalExpand(); break;
             }
         }
 
@@ -2079,11 +2085,11 @@ namespace Gooey
                 : Children.Count - 1;
             
             float widthPadding;
-            switch (_layoutHorizontalValue.Type)
+            switch (_layoutHorizontalPadding.Type)
             {
-                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * Width; break;
-                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
-                default                  : widthPadding =  _layoutHorizontalValue.Float * Scale.x;       break;
+                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalPadding.Float / 100f) * Width; break;
+                case ValueType.VALUE     : widthPadding =  _layoutHorizontalPadding.Float * Scale.x;       break;
+                default                  : widthPadding =  _layoutHorizontalPadding.Float * Scale.x;       break;
             }
             widthPadding = Mathf.Min(widthPadding, Width / countPadding);
             
@@ -2102,17 +2108,17 @@ namespace Gooey
                 float s = widthChild;
                 s = (s / r) * 100f;
 
-                child.SizeHorizontal            = Gooey.Size.EXPAND;
-                child.SizeHorizontalValue.Type  = ValueType.PERCENTAGE;
-                child.SizeHorizontalValue.Float = s;
+                child.SizeTypeHorizontal   = SizeType.EXPAND;
+                child.SizeHorizontal.Type  = ValueType.PERCENTAGE;
+                child.SizeHorizontal.Float = s;
 
                 float x = offset + (widthChild / 2f);
                 x += child.PivotHorizontal * (child.Width / 2f);
                 x = ((-(Width / 2f) + x) / r) * 100f;
             
-                child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
-                child.PositionHorizontalValue.Type  = ValueType.PERCENTAGE;
-                child.PositionHorizontalValue.Float = x;
+                child.PositionAlignmentHorizontal = AlignmentHorizontal.CENTRE;
+                child.PositionHorizontal.Type     = ValueType.PERCENTAGE;
+                child.PositionHorizontal.Float    = x;
             
                 offset += widthChild + widthPadding;
             }
@@ -2130,15 +2136,15 @@ namespace Gooey
         private void TickLayoutHorizontalExpandPivot()
         {
             Goo reference = this;
-            if (_sizeHorizontal == Gooey.Size.SHRINK && !GetReferenceSizeHorizontal(out reference))
+            if (_sizeHorizontalType == SizeType.SHRINK && !GetReferenceSizeHorizontal(out reference))
                 return;
                 
             float widthPadding;
-            switch (_layoutHorizontalValue.Type)
+            switch (_layoutHorizontalPadding.Type)
             {
-                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * reference.Width; break;
-                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
-                default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
+                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalPadding.Float / 100f) * reference.Width; break;
+                case ValueType.VALUE     : widthPadding =  _layoutHorizontalPadding.Float * reference.Scale.x;       break;
+                default                  : widthPadding =  _layoutHorizontalPadding.Float * reference.Scale.x;       break;
             }
 
             float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
@@ -2173,9 +2179,9 @@ namespace Gooey
 
                     float x = positions[i] - (width / 2f);
 
-                    child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = x / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.CENTRE;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = x / s;
                 }
             }
 
@@ -2202,9 +2208,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = offset / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.LEFT;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = offset / s;
 
                     offset += widthPadding;
                 }
@@ -2233,9 +2239,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionHorizontalAlignment   = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = offset / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.RIGHT;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = offset / s;
 
                     offset += widthPadding;
                 }
@@ -2252,15 +2258,15 @@ namespace Gooey
         private void TickLayoutHorizontalExpandBounds()
         {
             Goo reference = this;
-            if (_sizeHorizontal == Gooey.Size.SHRINK && !GetReferenceSizeHorizontal(out reference))
+            if (_sizeHorizontalType == SizeType.SHRINK && !GetReferenceSizeHorizontal(out reference))
                 return;
 
             float widthPadding;
-            switch (_layoutHorizontalValue.Type)
+            switch (_layoutHorizontalPadding.Type)
             {
-                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalValue.Float / 100f) * reference.Width; break;
-                case ValueType.VALUE     : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
-                default                  : widthPadding =  _layoutHorizontalValue.Float * reference.Scale.x;       break;
+                case ValueType.PERCENTAGE: widthPadding = (_layoutHorizontalPadding.Float / 100f) * reference.Width; break;
+                case ValueType.VALUE     : widthPadding =  _layoutHorizontalPadding.Float * reference.Scale.x;       break;
+                default                  : widthPadding =  _layoutHorizontalPadding.Float * reference.Scale.x;       break;
             }
 
             float s = reference.Scale.x != 0 ? reference.Scale.x : 1f;
@@ -2300,9 +2306,9 @@ namespace Gooey
                     float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
-                    child.PositionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = centre / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.CENTRE;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -2310,7 +2316,7 @@ namespace Gooey
                 offset -= widthPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionHorizontalValue.Float -= ((offset / 2f) / s);
+                    Children[i].PositionHorizontal.Float -= ((offset / 2f) / s);
                 }
             }
 
@@ -2351,9 +2357,9 @@ namespace Gooey
                     float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
-                    child.PositionHorizontalAlignment   = AlignmentHorizontal.LEFT;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = centre / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.LEFT;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -2396,9 +2402,9 @@ namespace Gooey
                     float width = Mathf.Abs(bound.HorizontalMax - bound.HorizontalMin);
                     float centre = offset + (width / 2f) + (sign * difference.magnitude);
 
-                    child.PositionHorizontalAlignment = AlignmentHorizontal.RIGHT;
-                    child.PositionHorizontalValue.Type  = ValueType.VALUE;
-                    child.PositionHorizontalValue.Float = centre / s;
+                    child.PositionAlignmentHorizontal = AlignmentHorizontal.RIGHT;
+                    child.PositionHorizontal.Type     = ValueType.VALUE;
+                    child.PositionHorizontal.Float    = centre / s;
 
                     offset += width + widthPadding;
                 }
@@ -2418,11 +2424,11 @@ namespace Gooey
             if (!DirtyLayoutVertical)
                 return;
 
-            switch (_layoutVertical)
+            switch (_layoutVerticalType)
             {
-                case Layout.NONE  : break;
-                case Layout.SHRINK: TickLayoutVerticalShrink(); break;
-                case Layout.EXPAND: TickLayoutVerticalExpand(); break;
+                case LayoutType.NONE  : break;
+                case LayoutType.SHRINK: TickLayoutVerticalShrink(); break;
+                case LayoutType.EXPAND: TickLayoutVerticalExpand(); break;
             }
         }
 
@@ -2436,11 +2442,11 @@ namespace Gooey
                 : Children.Count - 1;
             
             float heightPadding;
-            switch (_layoutVerticalValue.Type)
+            switch (_layoutVerticalPadding.Type)
             {
-                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * Height; break;
-                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
-                default                  : heightPadding =  _layoutVerticalValue.Float * Scale.y;        break;
+                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalPadding.Float / 100f) * Height; break;
+                case ValueType.VALUE     : heightPadding =  _layoutVerticalPadding.Float * Scale.y;        break;
+                default                  : heightPadding =  _layoutVerticalPadding.Float * Scale.y;        break;
             }
             heightPadding = Mathf.Min(heightPadding, Height / countPadding);
             
@@ -2459,17 +2465,17 @@ namespace Gooey
                 float s = heightChild;
                 s = (s / r) * 100f;
 
-                child.SizeVertical            = Gooey.Size.EXPAND;
-                child.SizeVerticalValue.Type  = ValueType.PERCENTAGE;
-                child.SizeVerticalValue.Float = s;
+                child.SizeTypeVertical   = SizeType.EXPAND;
+                child.SizeVertical.Type  = ValueType.PERCENTAGE;
+                child.SizeVertical.Float = s;
 
                 float y = offset + (heightChild / 2f);
                 y += child.PivotVertical * (child.Height / 2f);
                 y = ((-(Height / 2f) + y) / r) * 100f;
             
-                child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
-                child.PositionVerticalValue.Type  = ValueType.PERCENTAGE;
-                child.PositionVerticalValue.Float = y;
+                child.PositionAlignmentVertical = AlignmentVertical.CENTRE;
+                child.PositionVertical.Type     = ValueType.PERCENTAGE;
+                child.PositionVertical.Float    = y;
             
                 offset += heightChild + heightPadding;
             }
@@ -2487,15 +2493,15 @@ namespace Gooey
         private void TickLayoutVerticalExpandPivot()
         {
             Goo reference = this;
-            if (_sizeVertical == Gooey.Size.SHRINK && !GetReferenceSizeVertical(out reference))
+            if (_sizeVerticalType == SizeType.SHRINK && !GetReferenceSizeVertical(out reference))
                 return;
 
             float heightPadding;
-            switch (_layoutVerticalValue.Type)
+            switch (_layoutVerticalPadding.Type)
             {
-                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * reference.Height; break;
-                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
-                default                  : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
+                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalPadding.Float / 100f) * reference.Height; break;
+                case ValueType.VALUE     : heightPadding =  _layoutVerticalPadding.Float * reference.Scale.y;       break;
+                default                  : heightPadding =  _layoutVerticalPadding.Float * reference.Scale.y;       break;
             }
 
             float s = reference.Scale.y != 0 ? reference.Scale.y : 1f;
@@ -2530,9 +2536,9 @@ namespace Gooey
 
                     float y = -positions[i] + (height / 2f);
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = y / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.CENTRE;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = y / s;
                 }
             }
             
@@ -2559,9 +2565,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = offset / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.BOTTOM;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = offset / s;
             
                     offset += heightPadding;
                 }
@@ -2590,9 +2596,9 @@ namespace Gooey
                 {
                     Goo child = Children[i];
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.TOP;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = offset / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.TOP;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = offset / s;
             
                     offset += heightPadding;
                 }
@@ -2609,15 +2615,15 @@ namespace Gooey
         private void TickLayoutVerticalExpandBounds()
         {
             Goo reference = this;
-            if (_sizeVertical == Gooey.Size.SHRINK && !GetReferenceSizeVertical(out reference))
+            if (_sizeVerticalType == SizeType.SHRINK && !GetReferenceSizeVertical(out reference))
                 return;
 
             float heightPadding;
-            switch (_layoutVerticalValue.Type)
+            switch (_layoutVerticalPadding.Type)
             {
-                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalValue.Float / 100f) * reference.Height; break;
-                case ValueType.VALUE     : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
-                default                  : heightPadding =  _layoutVerticalValue.Float * reference.Scale.y;       break;
+                case ValueType.PERCENTAGE: heightPadding = (_layoutVerticalPadding.Float / 100f) * reference.Height; break;
+                case ValueType.VALUE     : heightPadding =  _layoutVerticalPadding.Float * reference.Scale.y;       break;
+                default                  : heightPadding =  _layoutVerticalPadding.Float * reference.Scale.y;       break;
             }
 
             float s = reference.Scale.y != 0 ? reference.Scale.y : 1f;
@@ -2657,9 +2663,9 @@ namespace Gooey
                     float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset - (height / 2f) - (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.CENTRE;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = centre / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.CENTRE;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = centre / s;
 
                     offset -= height + heightPadding;
                 }
@@ -2667,7 +2673,7 @@ namespace Gooey
                 offset += heightPadding;
                 for (int i = 0; i < Children.Count; i++)
                 {
-                    Children[i].PositionVerticalValue.Float += ((Mathf.Abs(offset) / 2f) / s);
+                    Children[i].PositionVertical.Float += ((Mathf.Abs(offset) / 2f) / s);
                 }
             }
 
@@ -2708,9 +2714,9 @@ namespace Gooey
                     float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.BOTTOM;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = centre / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.BOTTOM;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = centre / s;
 
                     offset += height + heightPadding;
                 }
@@ -2753,9 +2759,9 @@ namespace Gooey
                     float height = Mathf.Abs(bound.VerticalMax - bound.VerticalMin);
                     float centre = offset + (height / 2f) + (sign * difference.magnitude);
 
-                    child.PositionVerticalAlignment   = AlignmentVertical.TOP;
-                    child.PositionVerticalValue.Type  = ValueType.VALUE;
-                    child.PositionVerticalValue.Float = centre / s;
+                    child.PositionAlignmentVertical = AlignmentVertical.TOP;
+                    child.PositionVertical.Type     = ValueType.VALUE;
+                    child.PositionVertical.Float    = centre / s;
 
                     offset += height + heightPadding;
                 }

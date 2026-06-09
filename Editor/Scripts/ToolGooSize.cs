@@ -37,10 +37,10 @@ namespace Gooey
                     Horizontal = horizontal;
                     Vertical   = vertical;
 
-                    if (goo.SizeHorizontalValue.Type == ValueType.DELTA && goo.GetReferenceSizeHorizontal(out Goo referenceHorizontal))
+                    if (goo.SizeHorizontal.Type == ValueType.DELTA && goo.GetReferenceSizeHorizontal(out Goo referenceHorizontal))
                         Width = referenceHorizontal.RectTransform.rect.width + width;
                     
-                    if (goo.SizeVerticalValue.Type == ValueType.DELTA && goo.GetReferenceSizeVertical(out Goo referenceVertical))
+                    if (goo.SizeVertical.Type == ValueType.DELTA && goo.GetReferenceSizeVertical(out Goo referenceVertical))
                         Height = referenceVertical.RectTransform.rect.height + height;
                 }
             }
@@ -66,10 +66,10 @@ namespace Gooey
                     float signVertical = differenceVertical.normalized == reference.Upward ? 1f : -1f;
 
                     Members.Add(new Member(goo[i],
-                        goo[i].SizeHorizontalValue    .Float,
-                        goo[i].SizeVerticalValue      .Float,
-                        goo[i].PositionHorizontalValue.Float,
-                        goo[i].PositionVerticalValue  .Float,
+                        goo[i].SizeHorizontal    .Float,
+                        goo[i].SizeVertical      .Float,
+                        goo[i].PositionHorizontal.Float,
+                        goo[i].PositionVertical  .Float,
                         signHorizontal * differenceHorizontal.magnitude,
                         signVertical   * differenceVertical  .magnitude)
                         );
@@ -267,10 +267,10 @@ namespace Gooey
             if (!member.Goo.GetReferencePositionHorizontal(out Goo reference))
                 return;
 
-            if (member.Goo.SizeHorizontalValue.Type == ValueType.DELTA)
-                member.Goo.SizeHorizontalValue.Float = ((member.Width / group.Width) * width) - reference.RectTransform.rect.width;
+            if (member.Goo.SizeHorizontal.Type == ValueType.DELTA)
+                member.Goo.SizeHorizontal.Float = ((member.Width / group.Width) * width) - reference.RectTransform.rect.width;
             else
-                member.Goo.SizeHorizontalValue.Float = (member.Width / group.Width) * width;
+                member.Goo.SizeHorizontal.Float = (member.Width / group.Width) * width;
 
             float horizontal = (member.Horizontal / group.Width) * width;
 
@@ -280,10 +280,10 @@ namespace Gooey
             
             float d = (horizontal - member.Horizontal) / s;
 
-            switch (member.Goo.PositionHorizontalValue.Type)
+            switch (member.Goo.PositionHorizontal.Type)
             {
-                case ValueType.PERCENTAGE: member.Goo.PositionHorizontalValue.Float = member.X + ((d / r) * 100f); break;
-                case ValueType.VALUE     : member.Goo.PositionHorizontalValue.Float = member.X + d               ; break;
+                case ValueType.PERCENTAGE: member.Goo.PositionHorizontal.Float = member.X + ((d / r) * 100f); break;
+                case ValueType.VALUE     : member.Goo.PositionHorizontal.Float = member.X + d               ; break;
             }
         }
 
@@ -346,11 +346,11 @@ namespace Gooey
             float w = width / s;
             float m = -(reference.Width / reference.Scale.x);
 
-            switch (goo.SizeHorizontalValue.Type)
+            switch (goo.SizeHorizontal.Type)
             {
-                case ValueType.PERCENTAGE: goo.SizeHorizontalValue.Float = Mathf.Max(0f, ((w / r) * 100f)); break;
-                case ValueType.VALUE     : goo.SizeHorizontalValue.Float = Mathf.Max(0f, w               ); break;
-                case ValueType.DELTA     : goo.SizeHorizontalValue.Float = Mathf.Max(m    , w - r           ); break;
+                case ValueType.PERCENTAGE: goo.SizeHorizontal.Float = Mathf.Max(0f, ((w / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeHorizontal.Float = Mathf.Max(0f, w               ); break;
+                case ValueType.DELTA     : goo.SizeHorizontal.Float = Mathf.Max(m    , w - r           ); break;
             }
 
             return true;
@@ -402,10 +402,10 @@ namespace Gooey
             if (!member.Goo.GetReferencePositionVertical(out Goo reference))
                 return;
 
-            if (member.Goo.SizeVerticalValue.Type == ValueType.DELTA)
-                member.Goo.SizeVerticalValue.Float = ((member.Height / group.Height) * height) - reference.RectTransform.rect.height;
+            if (member.Goo.SizeVertical.Type == ValueType.DELTA)
+                member.Goo.SizeVertical.Float = ((member.Height / group.Height) * height) - reference.RectTransform.rect.height;
             else
-                member.Goo.SizeVerticalValue.Float = (member.Height / group.Height) * height;
+                member.Goo.SizeVertical.Float = (member.Height / group.Height) * height;
 
             float vertical = (member.Vertical / group.Height) * height;
 
@@ -415,10 +415,10 @@ namespace Gooey
             
             float d = (vertical - member.Vertical) / s;
 
-            switch (member.Goo.PositionVerticalValue.Type)
+            switch (member.Goo.PositionVertical.Type)
             {
-                case ValueType.PERCENTAGE: member.Goo.PositionVerticalValue.Float = member.Y + ((d / r) * 100f); break;
-                case ValueType.VALUE     : member.Goo.PositionVerticalValue.Float = member.Y + d               ; break;
+                case ValueType.PERCENTAGE: member.Goo.PositionVertical.Float = member.Y + ((d / r) * 100f); break;
+                case ValueType.VALUE     : member.Goo.PositionVertical.Float = member.Y + d               ; break;
             }
         }
 
@@ -481,11 +481,11 @@ namespace Gooey
             float h = height / s;
             float m = -(reference.Height / reference.Scale.y);
 
-            switch (goo.SizeVerticalValue.Type)
+            switch (goo.SizeVertical.Type)
             {
-                case ValueType.PERCENTAGE: goo.SizeVerticalValue.Float = Mathf.Max(0f, ((h / r) * 100f)); break;
-                case ValueType.VALUE     : goo.SizeVerticalValue.Float = Mathf.Max(0f, h               ); break;
-                case ValueType.DELTA     : goo.SizeVerticalValue.Float = Mathf.Max(m    , h - r           ); break;
+                case ValueType.PERCENTAGE: goo.SizeVertical.Float = Mathf.Max(0f, ((h / r) * 100f)); break;
+                case ValueType.VALUE     : goo.SizeVertical.Float = Mathf.Max(0f, h               ); break;
+                case ValueType.DELTA     : goo.SizeVertical.Float = Mathf.Max(m    , h - r           ); break;
             }
             return true;
         }
