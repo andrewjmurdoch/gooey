@@ -225,21 +225,21 @@ namespace Gooey
         [SerializeField] private float _ratioWidth  = 1f;
         [SerializeField] private float _ratioHeight = 1f;
 
-        public Vector3    Pivot    => RectTransform.position;
-        public Vector3    Centre   => RectTransform.position - (Rightward * _pivotHorizontal * (Width / 2f)) - (Upward * _pivotVertical * (Height / 2f));
-        public Vector2    Size     => RectTransform.rect.size * RectTransform.lossyScale;
-        public Vector2    Scale    => RectTransform.lossyScale;
-        public Quaternion Rotation => RectTransform.rotation;
+        public Vector3    Pivot    => _rectTransform.position;
+        public Vector3    Centre   => _rectTransform.position - (Rightward * _pivotHorizontal * (Width / 2f)) - (Upward * _pivotVertical * (Height / 2f));
+        public Vector2    Size     => _rectTransform.rect.size * _rectTransform.lossyScale;
+        public Vector2    Scale    => _rectTransform.lossyScale;
+        public Quaternion Rotation => _rectTransform.rotation;
 
         public float Width  => Size.x;
         public float Height => Size.y;
 
-        public Vector3 Rightward =>  RectTransform.right;
-        public Vector3 Leftward  => -RectTransform.right;
-        public Vector3 Upward    =>  RectTransform.up;
-        public Vector3 Downward  => -RectTransform.up;
-        public Vector3 Forward   =>  RectTransform.forward;
-        public Vector3 Backward  => -RectTransform.forward;
+        public Vector3 Rightward =>  _rectTransform.right;
+        public Vector3 Leftward  => -_rectTransform.right;
+        public Vector3 Upward    =>  _rectTransform.up;
+        public Vector3 Downward  => -_rectTransform.up;
+        public Vector3 Forward   =>  _rectTransform.forward;
+        public Vector3 Backward  => -_rectTransform.forward;
 
         public Vector3 Left   => Centre + Leftward  * (Width  / 2f);
         public Vector3 Right  => Centre + Rightward * (Width  / 2f);
@@ -272,13 +272,13 @@ namespace Gooey
         {
             Validate();
 
-            RectTransform.localPosition    = Vector3.zero;
-            RectTransform.localRotation    = Quaternion.identity;
-            RectTransform.localScale       = Vector3.one;
+            _rectTransform.localPosition    = Vector3.zero;
+            _rectTransform.localRotation    = Quaternion.identity;
+            _rectTransform.localScale       = Vector3.one;
 
-            _localPosition                 = RectTransform.localPosition;
-            _localScale                    = RectTransform.localScale;
-            _rotation                      = RectTransform.rotation;
+            _localPosition                 = _rectTransform.localPosition;
+            _localScale                    = _rectTransform.localScale;
+            _rotation                      = _rectTransform.rotation;
 
             _positionHorizontalAlignment   = AlignmentHorizontal.CENTRE;
             _positionHorizontalValue.Type  = ValueType.PERCENTAGE;
@@ -306,9 +306,9 @@ namespace Gooey
                 _sizeVerticalValue.Type    = ValueType.VALUE;
                 _sizeVerticalValue.Float   = 1f;
 
-                RectTransform.anchorMin    = Vector3.zero;
-                RectTransform.anchorMax    = Vector3.zero;
-                RectTransform.sizeDelta    = new Vector2(1f, 1f);
+                _rectTransform.anchorMin    = Vector3.zero;
+                _rectTransform.anchorMax    = Vector3.zero;
+                _rectTransform.sizeDelta    = new Vector2(1f, 1f);
             }
         }
 
@@ -667,7 +667,7 @@ namespace Gooey
 
         private void ValidateParent()
         {
-            Transform parent = RectTransform.parent;
+            Transform parent = _rectTransform.parent;
 
             if (_parent)
             {
@@ -692,9 +692,9 @@ namespace Gooey
         private void ValidateChildren()
         {
             Children.Clear();
-            for (int i = 0; i < RectTransform.childCount; i++)
+            for (int i = 0; i < _rectTransform.childCount; i++)
             {
-                Transform child = RectTransform.GetChild(i);
+                Transform child = _rectTransform.GetChild(i);
                 if (   !child.gameObject.activeInHierarchy 
                     || !child.TryGetComponent(out Goo childGoo) 
                     || !childGoo.isActiveAndEnabled)
@@ -860,8 +860,8 @@ namespace Gooey
 
         private void TickParentless()
         {
-            RectTransform.anchorMin        = Vector3.zero;
-            RectTransform.anchorMax        = Vector3.zero;
+            _rectTransform.anchorMin        = Vector3.zero;
+            _rectTransform.anchorMax        = Vector3.zero;
 
             void SendDirtRecursive(Goo goo)
             {
@@ -937,7 +937,7 @@ namespace Gooey
         {
             _pivotHorizontal = Mathf.Clamp(_pivotHorizontal, -1f, 1f);
             _pivotVertical   = Mathf.Clamp(_pivotVertical  , -1f, 1f);
-            RectTransform.pivot = new Vector2((_pivotHorizontal + 1f) / 2f, (_pivotVertical + 1f) / 2f);
+            _rectTransform.pivot = new Vector2((_pivotHorizontal + 1f) / 2f, (_pivotVertical + 1f) / 2f);
         }
         #endregion
 
@@ -1038,8 +1038,8 @@ namespace Gooey
         #region Size
         private void TickSize()
         {
-            RectTransform.anchorMin = Vector3.zero;
-            RectTransform.anchorMax = Vector3.one;
+            _rectTransform.anchorMin = Vector3.zero;
+            _rectTransform.anchorMax = Vector3.one;
 
             TickSizeHorizontalExpand();
             TickSizeVerticalExpand  ();
@@ -1057,8 +1057,8 @@ namespace Gooey
                 && _sizeVerticalType   != SizeType.SHRINK)
                 return;
 
-            RectTransform.anchorMin = Vector3.zero;
-            RectTransform.anchorMax = Vector3.one;
+            _rectTransform.anchorMin = Vector3.zero;
+            _rectTransform.anchorMax = Vector3.one;
 
             TickSizeHorizontalShrink();
             TickSizeVerticalShrink  ();
@@ -1268,12 +1268,12 @@ namespace Gooey
             if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yR = _parent.Scale.y != 0f ? _parent.Scale.y : 1f;
 
             sizeDelta.y = (Width / xL) - (_parent.Height / yR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeMatchingVertical()
@@ -1281,12 +1281,12 @@ namespace Gooey
             if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
 
             sizeDelta.x = (Height / yL) - (_parent.Width / xR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeMatchingMin()
@@ -1295,7 +1295,7 @@ namespace Gooey
                 || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
@@ -1304,12 +1304,12 @@ namespace Gooey
             if (Width > Height)
             {
                 sizeDelta.x = (Height / yL) - (_parent.Width / xR);
-                RectTransform.sizeDelta = sizeDelta;
+                _rectTransform.sizeDelta = sizeDelta;
                 return;
             }
 
             sizeDelta.y = (Width / xL) - (_parent.Height / yR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeMatchingMax()
@@ -1318,7 +1318,7 @@ namespace Gooey
                 || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
@@ -1327,12 +1327,12 @@ namespace Gooey
             if (Width < Height)
             {
                 sizeDelta.x = (Height / yL) - (_parent.Width / xR);
-                RectTransform.sizeDelta = sizeDelta;
+                _rectTransform.sizeDelta = sizeDelta;
                 return;
             }
 
             sizeDelta.y = (Width / xL) - (_parent.Height / yR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeDeltaMatchingHorizontal()
@@ -1340,13 +1340,13 @@ namespace Gooey
             if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
             float yR = _parent.Scale.y != 0f ? _parent.Scale.y : 1f;
 
             sizeDelta.y = Mathf.Max(-(_parent.Height / yR), (Width / xL) - (_parent.Width / xR));
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeDeltaMatchingVertical()
@@ -1354,13 +1354,13 @@ namespace Gooey
             if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
             float yR = _parent.Scale.y != 0f ? _parent.Scale.y : 1f;
 
             sizeDelta.x = Mathf.Max(-(_parent.Width / xR), (Height / yL) - (_parent.Height / yR));
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeDeltaMatchingMin()
@@ -1369,7 +1369,7 @@ namespace Gooey
                 || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
@@ -1381,7 +1381,7 @@ namespace Gooey
 
             sizeDelta.x = Mathf.Max(-(_parent.Width  / xR), min);
             sizeDelta.y = Mathf.Max(-(_parent.Height / yR), min);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeDeltaMatchingMax()
@@ -1390,7 +1390,7 @@ namespace Gooey
                 || _sizeVerticalType   == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
@@ -1402,7 +1402,7 @@ namespace Gooey
 
             sizeDelta.x = max;
             sizeDelta.y = max;
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void TickSizeChainingNone()
@@ -1416,13 +1416,13 @@ namespace Gooey
             if (_sizeVerticalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float xL = Scale.x != 0f ? Scale.x : 1f;
             float yR = _parent.Scale.y != 0f ? _parent.Scale.y : 1f;
 
             float height = _ratioHeight * (Width / xL);
             sizeDelta.y = height - (_parent.Height / yR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
 
             if (!GetReferenceSizeVertical(out Goo reference))
                 return;
@@ -1444,13 +1444,13 @@ namespace Gooey
             if (_sizeHorizontalType == SizeType.SHRINK)
                 return;
 
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
             float yL = Scale.y != 0f ? Scale.y : 1f;
             float xR = _parent.Scale.x != 0f ? _parent.Scale.x : 1f;
 
             float width = _ratioWidth * (Height / yL);
             sizeDelta.x = width - (_parent.Width / xR);
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
 
             if (!GetReferenceSizeHorizontal(out Goo reference))
                 return;
@@ -1478,25 +1478,25 @@ namespace Gooey
         private void SetWidthValue(float width)
         {
             float reference = _parent.RectTransform.rect.width;
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
 
             sizeDelta.x = Mathf.Max(-reference, width - reference);
             if (float.IsInfinity(sizeDelta.x) || float.IsNaN((sizeDelta.x)))
                 sizeDelta.x = 1f;
             
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void SetWidthDelta(float width)
         {
             float reference = _parent.RectTransform.rect.width;
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
 
             sizeDelta.x = Mathf.Max(-reference, width);
             if (float.IsInfinity(sizeDelta.x) || float.IsNaN((sizeDelta.x)))
                 sizeDelta.x = 1f;
             
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void SetHeightPercentage(float height)
@@ -1510,25 +1510,25 @@ namespace Gooey
         private void SetHeightValue(float height)
         {
             float reference = _parent.RectTransform.rect.height;
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
 
             sizeDelta.y = Mathf.Max(-reference, height - reference);
             if (float.IsInfinity(sizeDelta.y) || float.IsNaN((sizeDelta.y)))
                 sizeDelta.y = 1f;
             
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
 
         private void SetHeightDelta(float height)
         {
             float reference = _parent.RectTransform.rect.height;
-            Vector2 sizeDelta = RectTransform.sizeDelta;
+            Vector2 sizeDelta = _rectTransform.sizeDelta;
 
             sizeDelta.y = Mathf.Max(-reference, height);
             if (float.IsInfinity(sizeDelta.y) || float.IsNaN((sizeDelta.y)))
                 sizeDelta.y = 1f;
             
-            RectTransform.sizeDelta = sizeDelta;
+            _rectTransform.sizeDelta = sizeDelta;
         }
         #endregion
 
@@ -1565,7 +1565,7 @@ namespace Gooey
             x -= _parent.PivotHorizontal * (_parent.RectTransform.rect.width / 2f);
             x -= (_parent.Centre - reference.Centre).x / s;
 
-            RectTransform.localPosition = new Vector3(x, RectTransform.localPosition.y, RectTransform.localPosition.z);
+            _rectTransform.localPosition = new Vector3(x, _rectTransform.localPosition.y, _rectTransform.localPosition.z);
         }
 
         private void TickPositionVertical()
@@ -1594,7 +1594,7 @@ namespace Gooey
             y -= _parent.PivotVertical * (_parent.RectTransform.rect.height / 2f);
             y -= (_parent.Centre - reference.Centre).y / s;
 
-            RectTransform.localPosition = new Vector3(RectTransform.localPosition.x, y, RectTransform.localPosition.z);
+            _rectTransform.localPosition = new Vector3(_rectTransform.localPosition.x, y, _rectTransform.localPosition.z);
         }
         #endregion
 
@@ -1919,12 +1919,12 @@ namespace Gooey
 
             void ConstrainPositionLeft()
             {
-                RectTransform.position += GetConstraintLeft();
+                _rectTransform.position += GetConstraintLeft();
             }
 
             void ConstrainPositionRight()
             {
-                RectTransform.position += GetConstraintRight();
+                _rectTransform.position += GetConstraintRight();
             }
 
             void ConstrainPositionBoth()
@@ -1938,13 +1938,13 @@ namespace Gooey
 
                 if (constraintLeft == Vector3.zero)
                 {
-                    RectTransform.position += constraintRight;
-                    RectTransform.position += (GetConstraintLeft() / 2f);
+                    _rectTransform.position += constraintRight;
+                    _rectTransform.position += (GetConstraintLeft() / 2f);
                     return;
                 }
 
-                RectTransform.position += constraintLeft;
-                RectTransform.position += (GetConstraintRight() / 2f);
+                _rectTransform.position += constraintLeft;
+                _rectTransform.position += (GetConstraintRight() / 2f);
             }
 
             switch (_positionConstraintHorizontal)
@@ -1998,12 +1998,12 @@ namespace Gooey
 
             void ConstrainPositionBottom()
             {
-                RectTransform.position += GetConstraintBottom();
+                _rectTransform.position += GetConstraintBottom();
             }
 
             void ConstrainPositionTop()
             {
-                RectTransform.position += GetConstraintTop();
+                _rectTransform.position += GetConstraintTop();
             }
 
             void ConstrainPositionBoth()
@@ -2017,13 +2017,13 @@ namespace Gooey
 
                 if (constraintBottom == Vector3.zero)
                 {
-                    RectTransform.position += constraintTop;
-                    RectTransform.position += (GetConstraintBottom() / 2f);
+                    _rectTransform.position += constraintTop;
+                    _rectTransform.position += (GetConstraintBottom() / 2f);
                     return;
                 }
 
-                RectTransform.position += constraintBottom;
-                RectTransform.position += (GetConstraintTop() / 2f);
+                _rectTransform.position += constraintBottom;
+                _rectTransform.position += (GetConstraintTop() / 2f);
             }
 
             switch (_positionConstraintVertical)
@@ -2991,7 +2991,7 @@ namespace Gooey
                 return;
 
             BoxCollider.center = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
-            BoxCollider.size = new Vector3(RectTransform.rect.size.x, RectTransform.rect.size.y, BoxCollider.size.z);
+            BoxCollider.size = new Vector3(_rectTransform.rect.size.x, _rectTransform.rect.size.y, BoxCollider.size.z);
         }
 
         private void TickBoxCollider2D()
@@ -3000,7 +3000,7 @@ namespace Gooey
                 return;
             
             BoxCollider2D.offset = _rectTransform.worldToLocalMatrix * (Centre - Pivot);
-            BoxCollider2D.size = RectTransform.rect.size;
+            BoxCollider2D.size = _rectTransform.rect.size;
         }
         #endregion
     }
