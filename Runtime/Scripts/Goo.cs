@@ -2976,6 +2976,22 @@ namespace Gooey
                && -(Height / 2f) - tolerance <= bounds.VerticalMin
                && -(Width  / 2f) - tolerance <= bounds.HorizontalMin;
         }
+
+        public bool InBounds(Vector3 position, float tolerance = 0f)
+        {
+            position = Vector3.ProjectOnPlane(position, Forward);
+            
+            Vector3 horizontal = Vector3.ProjectOnPlane(position - Centre, Upward   );
+            Vector3 vertical   = Vector3.ProjectOnPlane(position - Centre, Rightward);
+
+            float x = (Vector3.Angle(horizontal, Rightward) <= 90 ? 1f : -1f) * horizontal.magnitude;
+            float y = (Vector3.Angle(vertical  , Upward   ) <= 90 ? 1f : -1f) * vertical  .magnitude;
+
+            return (Height / 2f) + tolerance >= y
+               &&  (Width  / 2f) + tolerance >= x
+               && -(Height / 2f) - tolerance <= y
+               && -(Width  / 2f) - tolerance <= x;
+        }
         #endregion
 
         #region BoxColliders
