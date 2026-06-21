@@ -341,11 +341,18 @@ namespace Gooey
 
         public void OnTransformParentChanged()
         {
+            if (!gameObject.activeInHierarchy)
+                return;
+
             ValidateParent();
             ValidateRoot();
             ValidateReferences();
 
-            Dirty = true;
+            DirtyPositionHorizontal = true;
+            DirtyPositionVertical   = true;
+
+            DirtySizeHorizontal     = true;
+            DirtySizeVertical       = true;
 
             Goo root = _root;
 
@@ -358,9 +365,16 @@ namespace Gooey
 
         public void OnTransformChildrenChanged()
         {
-            ValidateChildren();
+            if (!gameObject.activeInHierarchy)
+                return;
 
-            Dirty = true;
+            DirtySizeHorizontal |= SizeTypeHorizontal == SizeType.SHRINK;
+            DirtySizeVertical   |= SizeTypeVertical   == SizeType.SHRINK;
+
+            DirtyLayoutHorizontal |= LayoutHorizontalType != LayoutType.NONE;
+            DirtyLayoutVertical   |= LayoutVerticalType   != LayoutType.NONE;
+
+            ValidateChildren();
 
             Goo root = _root;
 
