@@ -344,23 +344,15 @@ namespace Gooey
             if (!gameObject.activeInHierarchy)
                 return;
 
-            ValidateParent();
-            ValidateRoot();
-            ValidateReferences();
-
             DirtyPositionHorizontal = true;
             DirtyPositionVertical   = true;
 
             DirtySizeHorizontal     = true;
             DirtySizeVertical       = true;
 
-            Goo root = _root;
-
-            if (root)
-                root.Tick();
-
-            if (_root)
-                _root.Tick();
+            ValidateParent();
+            ValidateRoot();
+            ValidateReferences();
         }
 
         public void OnTransformChildrenChanged()
@@ -375,14 +367,6 @@ namespace Gooey
             DirtyLayoutVertical   |= LayoutVerticalType   != LayoutType.NONE;
 
             ValidateChildren();
-
-            Goo root = _root;
-
-            if (root)
-                root.Tick();
-
-            if (_root)
-                _root.Tick();
         }
 
         public void OnDestroy()
@@ -391,7 +375,12 @@ namespace Gooey
                 return;
 
             _parent.Children.Remove(this);
-            _parent.Dirty = true;
+
+            _parent.DirtySizeHorizontal |= SizeTypeHorizontal == SizeType.SHRINK;
+            _parent.DirtySizeVertical   |= SizeTypeVertical   == SizeType.SHRINK;
+
+            _parent.DirtyLayoutHorizontal |= LayoutHorizontalType != LayoutType.NONE;
+            _parent.DirtyLayoutVertical   |= LayoutVerticalType   != LayoutType.NONE;
         }
         #endregion
 
