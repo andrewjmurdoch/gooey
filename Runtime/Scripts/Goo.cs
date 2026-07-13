@@ -3021,5 +3021,32 @@ namespace Gooey
             BoxCollider2D.size = _rectTransform.rect.size;
         }
         #endregion
+
+        #region Utilities
+        public Vector2 Difference(Vector3 position)
+        {
+            Vector3 projected           = Vector3.ProjectOnPlane(position - Pivot , Forward  );
+            Vector3 projectedHorizontal = Vector3.ProjectOnPlane(projected        , Upward   );
+            Vector3 projectedVertical   = Vector3.ProjectOnPlane(projected        , Rightward);
+
+            float x = (Vector3.Angle(projectedHorizontal, Rightward) <= 90 ? 1f : -1f) * projectedHorizontal.magnitude;
+            float y = (Vector3.Angle(projectedVertical  , Upward   ) <= 90 ? 1f : -1f) * projectedVertical  .magnitude;
+
+            return new Vector2(x, y);
+        }
+
+        public Vector2 Nomalize(Vector3 position)
+        {
+            Vector3 projected           = Vector3.ProjectOnPlane(position - Centre, Forward  );
+            Vector3 projectedHorizontal = Vector3.ProjectOnPlane(projected        , Upward   );
+            Vector3 projectedVertical   = Vector3.ProjectOnPlane(projected        , Rightward);
+
+            float x = (Vector3.Angle(projectedHorizontal, Rightward) <= 90 ? 1f : -1f) * projectedHorizontal.magnitude;
+            float y = (Vector3.Angle(projectedVertical  , Upward   ) <= 90 ? 1f : -1f) * projectedVertical  .magnitude;
+
+            return new Vector2(Mathf.InverseLerp(-Width  / 2f, Width  / 2f, x),
+                               Mathf.InverseLerp(-Height / 2f, Height / 2f, y));
+        }
+        #endregion
     }
 }
